@@ -2,956 +2,168 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ViVi's Space</title>
-<meta name="description" content="† ur digital angel † — ViVi is a music project bridging IRL and URL. New single ZOMBIE out now.">
-<meta property="og:title" content="ViVi's Space">
-<meta property="og:description" content="† ur digital angel † — ViVi is a music project bridging IRL and URL.">
-<meta property="og:image" content="https://hannahfaewyatt-collab.github.io/vivi-website/links/assets/vivi-pfp.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../">
+<title>ViVi Online // Club Lobby</title>
+<meta name="description" content="† ur digital angel † — ViVi is a music project bridging IRL and URL. Enter the neon club lobby.">
+<meta property="og:title" content="ViVi Online">
+<meta property="og:description" content="† ur digital angel † — music project bridging IRL and URL.">
+<meta property="og:image" content="https://hannahfaewyatt-collab.github.io/vivi-website/assets/media/vivi-pfp.jpg">
 <meta property="og:url" content="https://hannahfaewyatt-collab.github.io/vivi-website/links/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#050508">
+<link rel="icon" href="assets/logos/vivi-online-v-badge-chrome.svg" type="image/svg+xml">
+<link rel="canonical" href="../">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=VT323&display=swap" rel="stylesheet">
-<style>
-  /* ============ "custom layout" — teal glitter emo ============ */
-  :root {
-    --teal: #2de0c8;
-    --teal-hi: #9ffff2;
-    --teal-dk: #0b3f3a;
-    --head: #0f4d47;
-    --pink: #ff3fb0;
-    --text: #e9fffc;
-    --muted: #8ec9c1;
-    --line: #2de0c8;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    background: #021514 url("assets/gg/teal-bg.gif") repeat;
-    color: var(--text);
-    font: 11px/1.4 Verdana, Tahoma, Arial, sans-serif;
-    overflow-x: hidden;
-  }
-  a { color: var(--teal); text-decoration: none; }
-  a:hover { color: var(--pink); text-decoration: underline; }
-  img { max-width: 100%; }
-
-  .site { width: 800px; max-width: 100%; margin: 0 auto; background: #000; border-left: 1px solid var(--line); border-right: 1px solid var(--line); box-shadow: 0 0 30px rgba(0,0,0,.8); }
-
-  /* ---- header + nav, old-school social network style ---- */
-  .navbar { background: var(--teal); padding: 4px 8px; font-size: 10px; font-weight: bold; text-align: center; }
-  .navbar a { color: #002a26; }
-  .navbar a:hover { color: #fff; }
-  .navbar span { color: #0b6a62; margin: 0 4px; }
-
-  .marquee { overflow: hidden; white-space: nowrap; border-bottom: 1px solid var(--teal); background: #001a18; font: 22px/1 "VT323", monospace; color: var(--teal-hi); text-shadow: 0 0 6px var(--teal); padding: 6px 0; }
-  .marquee .track { display: inline-flex; animation: scroll 18s linear infinite; }
-  .marquee .track span { padding-right: 2em; }
-  @keyframes scroll { to { transform: translateX(-50%); } }
-
-  .cols { display: grid; grid-template-columns: 360px 1fr; gap: 14px; padding: 12px 10px 4px; }
-
-  /* ---- left column ---- */
-  /* MySpace-style profile box: name plate over the banner, big pfp + details */
-  .banner { border-bottom: 2px solid var(--teal); box-shadow: 0 4px 18px rgba(45,224,200,.35); background: #000; }
-  .banner img { display: block; width: 100%; height: 190px; object-fit: cover; object-position: 50% 35%; }
-  .pbox { position: relative; margin: 48px 0 12px; padding: 0 8px 8px; border: 1px solid var(--teal); background: linear-gradient(#001f1c, #000 60%); box-shadow: 0 0 14px rgba(45,224,200,.25); z-index: 2; }
-  .nameplate { display: flex; align-items: center; gap: 8px; margin: 4px 0 4px; min-height: 0; }
-  .name { font: 50px/1 "UnifrakturMaguntia", serif; margin: 0; color: #9ffff2; text-shadow: 0 0 10px rgba(159,255,242,.6), 0 0 2px #fff; }
-  .name-fangs { width: 34px; height: auto; filter: drop-shadow(0 0 6px rgba(45,224,200,.8)); }
-
-  .profile { display: grid; grid-template-columns: 100px 1fr; gap: 16px; align-items: start; }
-  .pfp { width: 100px; height: auto; display: block; }
-  .profile .info p { margin: 0 0 4px; }
-  .quote { color: var(--teal-hi); font: 17px/1.1 "VT323", monospace; white-space: nowrap; font-size: clamp(14px, 4.2vw, 17px); }
-  .pfp-wrap { position: relative; margin: 8px 0; }
-  .pfp-wrap .pfp { width: 100%; height: auto; }
-  .linkbox .contact-wrap { flex: 1 1 56%; min-width: 0; position: relative; }
-  .linkbox .contact-wrap .contact { height: 100%; }
-  .cheer-xh { position: absolute; right: 10px; top: 58%; margin-top: -40px; width: 80px; height: auto; pointer-events: none; filter: drop-shadow(0 0 4px rgba(45,224,200,.9)); animation: xhspin 6s linear infinite, xhpulse 1.2s ease-in-out infinite alternate; }
-  @keyframes xhspin { to { rotate: 360deg; } }
-  @keyframes xhpulse { from { scale: .9; opacity: .85; } to { scale: 1.05; opacity: 1; } }
-  .online-now { display: block; width: 95px; height: auto; margin: 6px auto 0; }
-  .online-now { animation: onflash 1s steps(1) infinite; }
-  @keyframes onflash { 50% { filter: grayscale(1) brightness(1.75) contrast(1.4) drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px rgba(255,255,255,.8)); } }
-  .profile .info p.login { margin-bottom: 2px; }
-  .profile .info b { color: var(--teal-hi); font-weight: bold; }
-  .profile .info .mood { margin: 0 0 6px; }
-  .mood b { color: var(--teal-hi); }
-
-  /* classic "Contacting X" box */
-  .ctable { border: 1px solid var(--teal); margin-bottom: 12px; }
-  .ctable h3 { margin: 0; padding: 3px 6px; background: var(--teal); color: #002a26; font-size: 11px; }
-  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--teal-dk); }
-  .contact a {
-    display: flex; align-items: center; gap: 6px; min-height: 30px; padding: 3px 6px;
-    background: #000; color: var(--text); font-weight: bold; line-height: 1.2;
-  }
-  .contact a:hover { background: #052a27; color: var(--pink); text-decoration: none; }
-  .contact .ico { width: 20px; height: 20px; flex: none; display: grid; place-items: center; background: #04312d; border: 1px solid var(--teal); color: var(--teal-hi); font: 18px/1 "VT323", monospace; }
-  .contact a.featured { grid-column: 1 / -1; min-height: 40px; background: #0a1414 url("assets/gg/turquoise-diamonds.gif"); background-size: 150px; color: #fff; text-shadow: 0 1px 2px #000, 0 0 4px #000; font-size: 14px; }
-  .contact a.featured .ico { background: var(--pink); border-color: #fff; color: #fff; }
-  .contact a.featured small { display: block; font-weight: normal; font-size: 10px; }
-  .contact a.featured .new { margin-left: auto; font: 15px "VT323", monospace; background: var(--pink); color: #fff; padding: 0 4px; animation: blink 1s steps(2) infinite; text-shadow: none; }
-  @keyframes blink { 50% { opacity: .15; } }
-
-
-  .itable { width: 100%; border: 1px solid var(--teal); border-collapse: collapse; margin-bottom: 12px; }
-  .itable caption { text-align: left; padding: 3px 26px 3px 6px; background: linear-gradient(90deg, #000080, #1084d0 70%, #2de0c8); color: #fff; font: bold 11px Tahoma, Verdana, sans-serif; position: relative; }
-  .itable caption::after { content: "✕"; position: absolute; right: 3px; top: 50%; transform: translateY(-50%); width: 16px; height: 14px; display: grid; place-items: center; background: #c0c0c0; color: #000; border: 1px outset #fff; font: bold 9px/1 Tahoma, sans-serif; }
-  .itable th, .itable td { border: 1px solid var(--teal-dk); padding: 5px 6px; vertical-align: top; text-align: left; }
-  .itable th { width: 84px; background: var(--head); color: var(--teal-hi); }
-
-  /* ---- right column ---- */
-  .player { --zg: #7dff3a; border: 1px solid var(--zg); background: linear-gradient(#071a03, #020a01); padding: 6px; margin-bottom: 12px; box-shadow: 0 0 12px rgba(125,255,58,.25); }
-  .player .label { color: #a8e88a; }
-  .player { position: relative; }
-  .zmode { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #2f6a1a; }
-  .zwrap > video, .zwrap > img { width: 100%; max-width: 300px; height: auto; border: 1px solid var(--zg); display: block; margin: 0 auto; }
-  .wire { display: block; width: 110px; height: auto; margin: 0 auto 4px; }
-  .mood .ball { width: 26px; height: auto; vertical-align: middle; margin-left: 4px; border-radius: 50%; mix-blend-mode: screen; animation: bob 2.4s ease-in-out infinite; filter: drop-shadow(0 0 6px rgba(45,224,200,.8)); }
-  @keyframes bob { 50% { transform: translateY(-6px) rotate(-6deg); } }
-  .linkbox { display: flex; align-items: stretch; background: var(--teal-dk); gap: 1px; }
-  .linkbox .contact { min-width: 0; grid-template-columns: 1fr; }
-  .sparkbar { flex: 0 0 18px; position: relative; overflow: hidden; background: #0a3a36 url("assets/gg/turquoise-diamonds.gif"); background-size: 90px; box-shadow: inset 0 0 8px rgba(0,0,0,.6), 0 0 10px rgba(45,224,200,.6); border-left: 1px solid var(--teal-hi); border-right: 1px solid var(--teal-hi); animation: sbscroll 3s linear infinite; }
-  @keyframes sbscroll { to { background-position: 0 90px; } }
-  @keyframes twinkle { 0%,100% { transform: scale(.4) rotate(0); opacity: .5; } 50% { transform: scale(1.1) rotate(45deg); opacity: 1; } }
-  .sparkbar i { position: absolute; left: 50%; width: 10px; height: 10px; margin-left: -5px; background: #fff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); filter: drop-shadow(0 0 3px #9ffff2); animation: twinkle 1.4s ease-in-out infinite; }
-  .sparkbar i:nth-child(1) { top: 8%; } .sparkbar i:nth-child(2) { top: 28%; animation-delay: .3s; } .sparkbar i:nth-child(3) { top: 48%; animation-delay: .6s; } .sparkbar i:nth-child(4) { top: 68%; animation-delay: .9s; } .sparkbar i:nth-child(5) { top: 88%; animation-delay: 1.2s; }
-  .linkbox .cheerbox { flex: 0 0 34%; position: relative; min-width: 0; }
-  .linkbox .cheer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; display: block; }
-  .cds { float: right; width: 56px; height: auto; margin: 0 0 4px 6px; border: 1px solid var(--teal-dk); border-radius: 3px; }
-  .meet { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .meet .gg { width: 90px; height: auto; border: 1px solid var(--teal); flex: none; transform: rotate(3deg); box-shadow: 0 0 10px rgba(45,224,200,.35); }
-  .player .bar { display: flex; align-items: center; gap: 8px; }
-  .player button { width: 36px; height: 36px; flex: none; cursor: pointer; background: #000; color: var(--zg); border: 2px solid var(--zg); font: 18px "VT323", monospace; }
-  .player button:hover { border-color: var(--pink); color: var(--pink); }
-  .player .meta { flex: 1; min-width: 0; }
-  .player .track { font-weight: bold; font-size: 12px; display: flex; align-items: center; gap: 6px; }
-  .player .track img { height: 22px; width: auto; filter: invert(1); }
-  .player .label { font-size: 10px; color: var(--muted); }
-  .wave { -webkit-tap-highlight-color: transparent; display: block; width: 100%; height: 40px; margin-top: 4px; cursor: pointer; }
-  .times { display: flex; justify-content: space-between; font: 14px/1 "VT323", monospace; color: #a8e88a; margin-top: 2px; }
-  @keyframes bar { from { height: 15%; } to { height: 100%; } }
-
-  .network { border: 1px solid var(--teal); padding: 10px; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; }
-  .network img { width: 90px; height: auto; }
-  .network strong { font-size: 15px; color: #fff; text-shadow: 0 0 6px var(--teal); }
-
-  .sect { margin-bottom: 12px; }
-  .sect h3 { margin: 0 0 6px; padding: 3px 4px 3px 6px; background: linear-gradient(90deg, #000080, #1084d0 70%, #2de0c8); border: 2px outset #c0c0c0; color: #fff; font: bold 11px Tahoma, Verdana, sans-serif; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-  .sect h3::after { content: "✕"; flex: none; width: 16px; height: 14px; display: grid; place-items: center; background: #c0c0c0; color: #000; border: 1px outset #fff; font: bold 9px/1 Tahoma, sans-serif; }
-  .sect h3 a { margin-left: auto; }
-  .sect h3 a { color: #fff; font-weight: normal; font-size: 10px; }
-  .sect .body { padding: 0 4px; }
-  .sect h4 { margin: 8px 0 3px; color: var(--pink); font-size: 11px; }
-  .sect p { margin: 0 0 6px; }
-
-  /* white-background glitter jpgs → inverted to glow on black */
-  .divider { display: block; width: 100%; height: auto; filter: invert(1) sepia(1) hue-rotate(130deg) saturate(3); margin: 4px 0 10px; }
-
-
-  .comments { width: 100%; border-collapse: collapse; }
-  .comments td { border: 1px solid var(--teal-dk); padding: 6px; vertical-align: top; }
-  .comments td.who { width: 96px; text-align: center; background: #031c1a; font-weight: bold; font-size: 10px; word-break: break-all; }
-  .comments td.who img { display: block; margin: 4px auto 0; width: 80px; height: auto; }
-  .comments td.who img.inv { filter: invert(1) sepia(1) hue-rotate(130deg) saturate(3); }
-  .comments .date { color: var(--muted); font-size: 10px; margin-bottom: 4px; }
-  .comments td.who img.sqpfp { border: 1px solid var(--teal); }
-  .comments td.who img.pxpfp { image-rendering: pixelated; border: 1px solid var(--teal); }
-  .comments .pic { display: block; margin-top: 6px; width: 220px; height: auto; }
-  .comments .pic.sm { width: 150px; }
-
-  .rules { border: 1px dashed var(--pink); padding: 8px 10px; margin-bottom: 12px; background: #0a0006; }
-  .rules h3 { margin: 0 0 6px; color: var(--pink); font: 20px/1 "VT323", monospace; text-align: center; }
-  .rules ol { margin: 0; padding-left: 20px; }
-  .rules li { margin-bottom: 3px; }
-  .rules li::marker { color: var(--teal); font-weight: bold; }
-  .kiss .cg { width: 36px; vertical-align: middle; }
-  .kiss { margin: 8px 0 0; text-align: center; font: 20px/1 "VT323", monospace; color: var(--pink); text-shadow: 0 0 6px rgba(255,63,176,.6); }
-
-  .gb-open { text-align: center; }
-  .gb-btn { font: bold 13px Verdana, sans-serif; background: var(--teal); color: #002a26; border: 2px solid #fff; padding: 9px 16px; cursor: pointer; box-shadow: 3px 3px 0 #0b6a62; }
-  .gb-btn:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 #0b6a62; }
-  #gbdialog { width: min(360px, calc(100vw - 32px)); border: 2px solid var(--teal); background: #000 url("assets/gg/turquoise-diamonds.gif"); background-size: 180px; color: #fff; padding: 18px 18px 16px; text-align: center; box-shadow: 0 0 0 4px #000, 0 0 30px rgba(45,224,200,.6); }
-  #gbdialog::backdrop { background: rgba(0,0,0,.7); }
-  #gbdialog > * { position: relative; }
-  #gbdialog::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.72); }
-  #gbdialog h2 { margin: 2px 0 12px; font: 30px/1 "VT323", monospace; color: var(--teal-hi); text-shadow: 0 0 8px rgba(45,224,200,.9); }
-  .gb-fangs { display: block; width: 96px; height: auto; margin: 0 auto; mix-blend-mode: screen; animation: popin .5s ease-out both .1s; }
-  @keyframes popin { from { transform: scale(.2) rotate(-12deg); opacity: 0; } 70% { transform: scale(1.15) rotate(4deg); opacity: 1; } to { transform: scale(1) rotate(0); } }
-  #gbform { display: grid; gap: 8px; }
-  #gbform input[type=email] { font: 15px Verdana, sans-serif; color: var(--text); background: #000; border: 1px solid var(--teal); padding: 9px; width: 100%; text-align: center; }
-  #gbform input:focus { outline: 2px solid var(--teal-hi); outline-offset: 0; }
-  #gbform button { font: bold 22px/1 Verdana, sans-serif; background: var(--teal); color: #002a26; border: 2px solid #fff; padding: 9px; cursor: pointer; }
-  #gbform button:disabled { opacity: .6; cursor: wait; }
-  .gb-x { position: absolute !important; top: 6px; right: 8px; background: none; border: 0; color: var(--teal-hi); font-size: 18px; cursor: pointer; z-index: 1; }
-  .hp { position: absolute; left: -9999px; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .gbmsg { margin: 8px 0 0; min-height: 1em; color: var(--teal-hi); font-weight: bold; }
-
-  /* ---- fake "scam" popup window: heaven.exe ---- */
-  #deskpop { width: min(420px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto; padding: 0 3px 3px; border: 2px outset #dfdfdf; background: #c0c0c0; box-shadow: 6px 6px 0 rgba(0,0,0,.6); animation: hvshake .45s ease-out; }
-  #deskpop { cursor: pointer; }
-  #deskpop::backdrop { background: rgba(0,0,0,.35); }
-  .dp-bar { display: flex; align-items: center; gap: 3px; margin: 0 -3px 3px; padding: 2px 3px 2px 6px; background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font: bold 11px/1.4 Tahoma, sans-serif; position: sticky; top: 0; z-index: 40; }
-  .dp-bar span { flex: 1; }
-  .dp-bar i, .dp-bar button { font-style: normal; width: 16px; height: 14px; display: grid; place-items: center; padding: 0; background: #c0c0c0; color: #000; border: 1px outset #fff; font: bold 9px/1 Tahoma, sans-serif; cursor: pointer; }
-  #secretpop { width: min(300px, calc(100vw - 32px)); padding: 0 3px 3px; border: 2px outset #dfdfdf; background: #c0c0c0; box-shadow: 6px 6px 0 rgba(0,0,0,.6), 0 0 30px rgba(45,224,200,.6); animation: hvshake .45s ease-out; }
-  #secretpop::backdrop { background: rgba(0,0,0,.45); }
-  .sp-body { margin-top: 3px; padding: 14px 12px 12px; text-align: center; background: #000 url("assets/gg/turquoise-diamonds.gif"); background-size: 140px; border: 2px inset #fff; position: relative; }
-  .sp-body::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.62); }
-  .sp-body > * { position: relative; }
-  .sp-fangs { width: 46px; height: auto; filter: drop-shadow(0 0 6px rgba(45,224,200,.9)); }
-  #secretpop h2 { margin: 6px 0 8px; font: 34px/1 "VT323", monospace; color: #9ffff2; text-shadow: 0 0 8px var(--teal), 0 0 2px #fff; animation: blink 1s steps(2) infinite; }
-  #secretpop p { margin: 0 0 4px; color: #fff; font: 13px Verdana, sans-serif; }
-  #secretpop p b { color: var(--pink); }
-  #secretpop .sp-small { color: var(--muted); font-size: 11px; }
-  .sp-ok { margin: 10px 3px 0; min-width: 80px; padding: 4px 12px; background: #c0c0c0; color: #000; border: 2px outset #fff; font: bold 12px Tahoma, sans-serif; }
-  .sp-ok:active { border-style: inset; }
-  #heaven { width: min(340px, calc(100vw - 32px)); padding: 0; border: 2px outset #dfdfdf; background: #c0c0c0; color: #000; font: 11px Tahoma, Verdana, sans-serif; box-shadow: 6px 6px 0 rgba(0,0,0,.6); animation: hvshake .45s ease-out; }
-  #heaven::backdrop { background: rgba(0,0,0,.35); }
-  @keyframes hvshake { 0% { transform: scale(.6); } 40% { transform: scale(1.05) rotate(-2deg); } 60% { transform: rotate(2deg); } 100% { transform: none; } }
-  .hv-bar img { width: 16px; height: 16px; flex: none; }
-  .hv-bar { display: flex; align-items: center; gap: 4px; padding: 3px 3px 3px 4px; background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font-weight: bold; }
-  .hv-bar > span:first-child { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .hv-btns i, .hv-x { display: inline-grid; place-items: center; width: 18px; height: 16px; background: #c0c0c0; color: #000; border: 1px outset #fff; font: bold 10px/1 Tahoma, sans-serif; font-style: normal; margin-left: 2px; }
-  .hv-x { cursor: pointer; padding: 0; }
-  .hv-body { position: relative; margin: 6px; border: 2px inset #fff; background: #000; }
-  .hv-body img { display: block; width: 100%; height: auto; }
-  .hv-text { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding-bottom: 10px; }
-  .hv-text h2, .hv-text p { margin: 0; font-family: "UnifrakturMaguntia", serif; font-weight: normal; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.45), 0 0 10px rgba(0,0,0,.25); }
-  .hv-text h2 { font-size: 34px; line-height: 1.05; }
-  .hv-text p { font-size: 28px; }
-  .hv-flash { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font: bold 11px Tahoma, sans-serif; color: #ff0; text-shadow: 1px 1px 0 #f00; animation: blink .7s steps(2) infinite; }
-  .hv-menu { padding: 2px 6px; border-bottom: 1px solid #808080; }
-  .hv-addr { display: flex; align-items: center; gap: 4px; padding: 3px 6px; }
-  .hv-addr span { flex: 1; min-width: 0; background: #fff; border: 2px inset #fff; padding: 1px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #00c; }
-  .hv-addr b { border: 2px outset #fff; padding: 0 5px; }
-  .hv-congrats { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px 6px 0; padding: 4px; text-align: center; font: bold 16px/1.1 Impact, "Arial Black", sans-serif; letter-spacing: .5px; color: #ff0; background: linear-gradient(90deg, #00d4c8, #1e6fe0, #00d4c8); background-size: 200% 100%; text-shadow: 2px 2px 0 #c00, 0 0 6px #000; animation: slide 1.2s linear infinite; }
-  .hv-congrats span { white-space: nowrap; font-size: 15px; }
-  .hv-congrats small { display: block; margin-top: 2px; font: bold 11px Tahoma, sans-serif; color: #fff; text-shadow: 1px 1px 0 #000; }
-  .hv-congrats img { width: 40px; height: auto; }
-  @keyframes slide { to { background-position: 200% 0; } }
-  .hv-down { text-align: center; font: bold 13px Tahoma, sans-serif; color: #c00; animation: blink .6s steps(2) infinite; padding: 2px 0 4px; }
-  .hv-arr { font-size: 22px; color: #c00; animation: nudge .5s ease-in-out infinite alternate; }
-  .hv-arr.flip { transform: scaleX(-1); animation-name: nudgeflip; }
-  @keyframes nudge { to { transform: translateX(6px); } }
-  @keyframes nudgeflip { from { transform: scaleX(-1); } to { transform: scaleX(-1) translateX(6px); } }
-  .hv-prog { display: flex; align-items: center; gap: 6px; padding: 0 8px 6px; font-size: 10px; }
-  .hv-prog .bar { flex: 1; height: 12px; border: 2px inset #fff; background: #fff; padding: 1px; }
-  .hv-prog .bar i { display: block; height: 100%; width: 87%; background: repeating-linear-gradient(90deg, #000080 0 8px, transparent 8px 10px); animation: load 2.5s steps(10) infinite; }
-  @keyframes load { from { width: 10%; } to { width: 87%; } }
-  .hv-status { display: flex; justify-content: space-between; padding: 2px 6px; border-top: 1px solid #808080; font-size: 10px; }
-  .hv-status span { border: 1px inset #fff; padding: 0 6px; }
-  .hv-actions { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 2px 6px 8px; }
-  .hv-actions a, .hv-actions button { min-width: 72px; padding: 5px 10px; background: #c0c0c0; color: #000; border: 2px outset #fff; font: bold 12px Tahoma, sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
-  .hv-actions a:active, .hv-actions button:active { border-style: inset; }
-  .hv-yes { outline: 1px dotted #000; outline-offset: -5px; }
-
-  .cg { width: 50px; height: auto; flex: none; image-rendering: pixelated; }
-  @keyframes bounce { to { transform: translateY(4px); } }
-
-  /* ViVi's Desktop: overlapping 2000s windows */
-  .wmp { position: absolute; left: 9%; top: 30%; width: 82%; z-index: 30; background: #c0c0c0; border: 2px outset #fff; box-shadow: 6px 8px 0 rgba(0,0,0,.65), 0 0 24px rgba(45,224,200,.5); padding: 0 3px 3px; animation: wmpin .5s ease-out both; }
-  @keyframes wmpin { from { transform: scale(.5) rotate(-4deg); opacity: 0; } 70% { transform: scale(1.04) rotate(1deg); opacity: 1; } to { transform: none; } }
-  .wmp-bar { display: flex; align-items: center; gap: 3px; margin: 0 -3px 3px; padding: 2px 3px 2px 5px; background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font: bold 10px/1.4 Tahoma, sans-serif; }
-  .wmp-bar span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .wmp-bar i, .wmp-bar button { font-style: normal; width: 15px; height: 13px; display: grid; place-items: center; padding: 0; background: #c0c0c0; color: #000; border: 1px outset #fff; font: bold 9px/1 Tahoma, sans-serif; cursor: pointer; }
-  .wmp-screen { background: #000; border: 2px inset #fff; }
-  .wmp-screen img { display: block; width: 100%; height: auto; }
-  .wmp-ctrl { display: flex; align-items: center; gap: 3px; margin-top: 3px; font: 9px Tahoma, sans-serif; }
-  .wmp-ctrl b { width: 18px; height: 15px; display: grid; place-items: center; border: 1px outset #fff; font-size: 8px; }
-  .wmp-ctrl .seek { flex: 1; height: 6px; border: 1px inset #fff; background: #fff; position: relative; }
-  .wmp-ctrl .seek i { position: absolute; left: 0; top: 0; bottom: 0; background: #000080; animation: seek 2.5s linear infinite; }
-  @keyframes seek { from { width: 0; } to { width: 100%; } }
-  .desktop { position: relative; aspect-ratio: 3 / 4.4; background: #001a3a url("assets/gg/cyber-bg.gif"); background-size: 180px; border: 2px inset #c0c0c0; overflow: hidden; }
-  .win { position: absolute; background: #c0c0c0; border: 2px outset #fff; box-shadow: 3px 3px 0 rgba(0,0,0,.6); padding: 0 2px 2px; }
-  .win .tb { display: flex; align-items: center; gap: 4px; margin: 0 -2px 2px; padding: 1px 2px 1px 4px; background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font: bold 9px/1.4 Tahoma, sans-serif; white-space: nowrap; }
-  .win .tb span { flex: 1; overflow: hidden; text-overflow: ellipsis; }
-  .win .tb i { font-style: normal; width: 12px; height: 11px; display: grid; place-items: center; background: #c0c0c0; color: #000; border: 1px outset #fff; font-size: 8px; }
-  .win img { display: block; width: 100%; height: auto; border: 1px inset #fff; }
-  img[src$="canva-skull.gif"], img[src$="canva-revolver.gif"], img[src$="canva-dollar.gif"] { filter: grayscale(1) sepia(1) hue-rotate(130deg) saturate(3) brightness(1.05) drop-shadow(0 0 4px rgba(45,224,200,.7)); }
-  .loose { position: absolute; height: auto; }
-  .w1 { left: 1%;  top: 0%;  width: 55%; z-index: 2; }
-  .w2 { left: 47%; top: 3%;  width: 51%; z-index: 1; }
-  .w3 { left: 6%;  top: 27%; width: 58%; z-index: 4; }
-  .w4 { left: 44%; top: 33%; width: 50%; z-index: 5; }
-  .w5 { left: 0%;  top: 41%; width: 45%; z-index: 3; }
-  .w6 { left: 54%; top: 45%; width: 43%; z-index: 4; }
-  .w7 { left: 16%; top: 58%; width: 60%; z-index: 6; }
-  .w8 { left: 2%;  top: 83%; width: 54%; z-index: 7; }
-  .w9 { left: 62%; top: 72%; width: 34%; z-index: 7; }
-  .w10 { left: 70%; top: 58%; width: 30%; z-index: 5; }
-  .l1 { left: 78%; top: 24%; width: 20%; z-index: 8; animation: bob 2.4s ease-in-out infinite; }
-  .l2 { left: 56%; top: 88%; width: 24%; z-index: 8; mix-blend-mode: screen; }
-  .l3 { left: 82%; top: 88%; width: 16%; z-index: 8; }
-  .desktop .l3 { filter: grayscale(1) sepia(1) hue-rotate(265deg) saturate(5) brightness(1.1) drop-shadow(0 0 6px rgba(255,63,176,.8)); }
-  .l4 { left: 38%; top: 47%; width: 14%; z-index: 7; mix-blend-mode: screen; }
-  .zwrap { position: relative; max-width: 300px; margin: 0 auto; }
-  .zmode .win.zr { position: absolute; right: -10px; top: -14px; width: 42%; margin: 0; z-index: 2; transform: rotate(3deg); }
-  .zmode .win.zr .tb { font-size: 8px; }
-  .zmode .win.zr img { display: block; width: 100%; height: auto; border: 1px inset #fff; }
-  .pbox .win.nv { position: absolute; right: 10px; top: -34px; width: 36%; max-width: 140px; margin: 0; z-index: 3; transform: rotate(3deg); }
-  .pbox .win.nv .tb { font-size: 8px; }
-  .pin-heart { position: absolute; right: 10px; top: 100px; width: 108px; height: auto; z-index: 2; transform: rotate(-8deg); filter: drop-shadow(0 0 6px rgba(255,63,176,.5)); pointer-events: none; }
-  @media (min-width: 761px) { .pin-heart { width: 72px; right: 6px; top: 96px; } }
-  .pbox .win.nv img { border: 1px inset #fff; }
-  .win.nv video, .win.nv img { display: block; width: 100%; height: auto; }
-  .l5 { left: 0%;  top: 72%; width: 15%; z-index: 8; border-radius: 50%; }
-  .desktop .c1 { left: 30%; top: 17%; width: 17%; z-index: 9; }
-  .desktop .c2 { left: 86%; top: 46%; width: 12%; z-index: 9; }
-  .desktop .c3 { left: 64%; top: 62%; width: 18%; z-index: 9; }
-  .desktop .c4 { left: 4%;  top: 66%; width: 22%; z-index: 9; }
-
-  .dump { padding: 4px 10px 16px; }
-  .rules-bottom .rules { max-width: 460px; margin: 0 auto; }
-  .dumpwin { position: static; max-width: 460px; margin: 0 auto; }
-  .dumpwin img { display: block; width: 100%; height: auto; border: 1px inset #fff; }
-  footer { text-align: center; padding: 14px 10px 20px; font-size: 10px; color: var(--muted); border-top: 1px solid var(--teal-dk); }
-  footer .divider { max-width: 300px; margin: 0 auto 8px; }
-  footer .links a { margin: 0 4px; }
-  footer .email { font-size: 12px; margin-top: 4px; }
-  .credits { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 12px 0 2px; }
-  .credit { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 130px; padding: 6px 10px; border: 1px solid var(--teal-dk); background: #001614; text-decoration: none; }
-  .credit:hover { border-color: var(--teal); text-decoration: none; }
-  .credit img { width: 56px; height: 56px; object-fit: cover; border: 1px solid var(--teal); margin-bottom: 4px; }
-  .credit .role { font: 14px/1 "VT323", monospace; color: var(--muted); letter-spacing: 1px; }
-  .credit .who { font: bold 12px Verdana, sans-serif; color: var(--teal-hi); }
-  /* secret MySpace-style demo player */
-  .secret-btn { background: none; border: 0; color: #1c3a37; font: 14px/1 serif; cursor: pointer; padding: 6px 10px; margin-top: 2px; }
-  .secret-btn:hover, .secret-btn:focus-visible { color: var(--teal-hi); text-shadow: 0 0 6px var(--teal); }
-  .msp { max-width: 320px; margin: 10px auto 0; text-align: left; background: #1a1a1a; border: 1px solid #555; font: 11px Verdana, Arial, sans-serif; color: #ddd; box-shadow: 0 0 18px rgba(45,224,200,.35); animation: popin .4s ease-out both; }
-  @keyframes popin { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
-  .msp-head { display: flex; align-items: baseline; gap: 6px; padding: 4px 6px; background: linear-gradient(#3b3b3b, #111); border-bottom: 1px solid #000; color: #bbb; }
-  .msp-logo { font: bold 13px Verdana, sans-serif; color: #fff; }
-  .msp-new { margin-left: auto; color: var(--pink); font-weight: bold; animation: blink 1s steps(2) infinite; }
-  .msp-now { display: flex; align-items: center; gap: 8px; padding: 8px 6px; background: #000; }
-  .msp-play { width: 30px; height: 30px; flex: none; border-radius: 50%; border: 1px solid #888; background: linear-gradient(#5a5a5a, #1c1c1c); color: #fff; font-size: 12px; cursor: pointer; }
-  .msp-play:hover { border-color: var(--teal); color: var(--teal-hi); }
-  .msp-meta { flex: 1; min-width: 0; }
-  .msp-title { color: #fff; font-weight: bold; margin-bottom: 4px; }
-  .msp-title small, .msp-list small { color: #999; font-weight: normal; }
-  .msp-bar { height: 6px; background: #333; border: 1px solid #555; cursor: pointer; }
-  .msp-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--teal), var(--teal-hi)); }
-  .msp-time { display: flex; justify-content: space-between; margin-top: 3px; color: #999; font-size: 10px; }
-  .msp-list { margin: 0; padding: 0; list-style: none; }
-  .msp-list li { display: flex; gap: 4px; padding: 4px 6px; border-top: 1px solid #2a2a2a; }
-  .msp-list li.on { background: #0b2e2a; color: #fff; }
-  .msp-list li b { margin-left: auto; font-weight: normal; color: #999; }
-  .msp-foot { padding: 4px 6px; border-top: 1px solid #2a2a2a; color: #777; font-size: 10px; text-align: center; }
-  footer .email a { color: var(--teal-hi); }
-
-  .trail { position: fixed; pointer-events: none; width: 10px; height: 10px; z-index: 99; animation: fall .8s linear forwards; }
-  @keyframes fall { to { transform: translateY(24px) scale(.2); opacity: 0; } }
-
-  /* ---- phone (Instagram in-app browser) ---- */
-  @media (max-width: 760px) {
-    body { font-size: 12px; }
-    .site { border: 0; }
-    .cols { grid-template-columns: 1fr; padding: 10px 10px 4px; }
-    .cols > section:last-child { padding-top: 0; }
-    .navbar .hide-sm { display: none; }
-    .banner img { height: 150px; }
-    .profile { grid-template-columns: 95px 1fr; }
-    .pfp { width: 95px; }
-    .sect h3, .ctable h3, .sect h4 { font-size: 12px; }
-    .contact a { min-height: 34px; }
-    .comments td.who { width: 82px; }
-    .comments td.who img { width: 64px; }
-    .comments .pic { width: 170px; }
-    .comments .pic.sm { width: 120px; }
-  }
-
-  /* old-school pixel Windows cursor */
-  html, body, * { cursor: url("assets/gg/cursor-arrow.png") 0 0, auto !important; }
-  a, a *, button, button *, canvas, label, [data-open-gb], .msp-bar, .hv-yes, #deskpop, #deskpop *, .secret-btn { cursor: url("assets/gg/cursor-hand.png") 10 0, pointer !important; }
-  input[type=email], input[type=text], textarea { cursor: text !important; }
-  .tapcur { position: fixed; z-index: 9999; width: 24px; height: auto; pointer-events: none; image-rendering: pixelated; filter: drop-shadow(1px 1px 0 rgba(0,0,0,.5)); animation: tapcur .7s steps(6) forwards; }
-  @keyframes tapcur { 0% { transform: translate(-2px, 6px) scale(.8); opacity: 0; } 20% { transform: none; opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Orbitron:wght@700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/club.css">
 </head>
 <body>
+<canvas id="view" aria-label="ViVi Online neon nightclub"></canvas>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="spark" viewBox="0 0 11 11" shape-rendering="crispEdges">
-      <rect x="5" y="0" width="1" height="11" fill="#9ffff2"/><rect x="0" y="5" width="11" height="1" fill="#9ffff2"/>
-      <rect x="4" y="4" width="3" height="3" fill="#fff"/>
-    </symbol>
-  </defs>
-</svg>
-
-<div class="site">
-  <nav class="navbar" aria-label="Profile sections">
-    <a href="#top">Home</a><span>|</span><a href="#music">Music</a><span>|</span><a href="#contact">Links</a><span>|</span><a href="#guestbook">Guestbook</a><span class="hide-sm">|</span><a class="hide-sm" href="#rules">Rules</a><span>|</span><a href="#comments">Comments</a>
-  </nav>
-  <div class="marquee" aria-hidden="true"><div class="track"><span>new single ZOMBIE out now ✦</span><span>new single ZOMBIE out now ✦</span><span>new single ZOMBIE out now ✦</span><span>new single ZOMBIE out now ✦</span><span>new single ZOMBIE out now ✦</span><span>new single ZOMBIE out now ✦</span><span>new single ZOMBIE out now ✦</span><span>new single ZOMBIE out now ✦</span></div></div>
-
-  <div class="banner">
-    <img src="assets/media/halo.gif" alt="" width="300" height="169">
+<div id="boot">
+  <div class="boot-card">
+    <img class="badge" src="assets/logos/vivi-online-v-badge-chrome.svg" alt="">
+    <img class="wordmark" src="assets/logos/vivi-online-wordmark-chrome.svg" alt="ViVi Online">
+    <p class="kicker">// SIGNAL: ONLINE</p>
+    <h1 class="chrome">Club Lobby</h1>
+    <div class="pixel-board" aria-hidden="true">
+      <span class="px heli">Clubbing</span>
+      <span class="px mag">Strobe</span>
+      <span class="px lime">Dance Floor</span>
+      <span class="px teal">2000s</span>
+      <span class="px blue">Fangs</span>
+      <span class="px peri">Spring Breakers</span>
+      <span class="px vio">Neon blacklight</span>
+    </div>
+    <p>† ur digital angel † · walk the floor, hit the stage, grab the links.</p>
+    <button type="button" id="startBtn">Press Start</button>
   </div>
-
-  <main class="cols" id="top">
-    <!-- ================= LEFT ================= -->
-    <section>
-      <div class="ctable linkbox" id="contact">
-        <div class="contact-wrap"><div class="contact" id="links"></div><img class="cheer-xh" src="assets/media/crosshair.png" alt=""></div>
-        <div class="sparkbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="cheerbox"><img class="cheer" src="assets/media/cheer.jpg" alt="ViVi in a cheer uniform with teal pom-poms" width="600" height="578"></div>
-      </div>
-
-
-      <div class="pbox">
-        <div class="nameplate"><h1 class="name">vivi</h1><img class="name-fangs" src="assets/gg/teal-drip-fangs-clear.gif" alt=""></div>
-        <div class="win nv">
-          <div class="tb"><span>snipelol.mp3</span><i>✕</i></div>
-          <img src="assets/media/nightvision.gif" alt="" width="300" height="160">
-        </div>
-        <img class="pin-heart" src="assets/media/pin-heart.gif" alt="" width="200" height="171">
-        <div class="profile">
-          <div class="pfp-col">
-            <div class="pfp-wrap"><img class="pfp" src="assets/vivi-pfp.jpg?v=3" alt="ViVi" width="500" height="500"></div>
-            <img class="online-now" src="assets/gg/online-now.jpg" alt="Online Now!" width="95" height="37">
-          </div>
-          <div class="info">
-            <p class="quote">"† ur digital angel †"</p>
-            <p>music project<br>bridging IRL &amp; URL</p>
-            <p>22 years old</p>
-            <p class="mood"><b>Mood:</b> silly <img class="ball" src="assets/media/sad-ball.jpg" alt="" width="240" height="228"></p>
-            <p class="login"><b>Last Login:</b> <span id="login"></span></p>
-          </div>
-        </div>
-      </div>
-
-      <img class="wire" src="assets/media/barbed-wire.gif" alt="" width="160" height="47">
-      <table class="itable">
-        <caption>ViVi's Interests</caption>
-        <tr><th>General</th><td>electric guitar, video games, dancing, cats :3</td></tr>
-        <tr><th>Music</th><td><img class="cds" src="assets/media/cds.jpg" alt="" width="200" height="141">Nine Inch Nails, Damon R., Deftones, New Order, Frost Children</td></tr>
-        <tr><th>Movies</th><td>Donnie Darko, The Virgin Suicides, mid90s</td></tr>
-      </table>
-
-    </section>
-
-    <!-- ================= RIGHT ================= -->
-    <section>
-      <div class="player" id="music">
-        <div class="bar" id="player">
-          <button type="button" id="play" aria-label="Play">▶</button>
-          <div class="meta">
-            <div class="track">ViVi — ZOMBIE <img src="assets/gg/attack-of-the-zombies.png" alt="" width="70" height="37"></div>
-            <div class="label">new single · out now</div>
-            <canvas class="wave" id="wave" aria-hidden="true"></canvas>
-            <div class="times"><span id="tcur">0:00</span><span id="tdur">2:58</span></div>
-          </div>
-        </div>
-        <audio id="zombieaudio" preload="metadata">
-          <source src="assets/audio/zombie.m4a" type="audio/mp4">
-          <source src="assets/audio/zombie.mp3" type="audio/mpeg">
-        </audio>
-        <div class="zmode">
-          <div class="zwrap">
-            <img src="assets/media/l4d2.gif" alt="" width="200" height="113">
-            <div class="win zr">
-              <div class="tb"><span>spitter_l4d2</span><i>✕</i></div>
-              <img src="assets/media/zombie-rage.gif" alt="" width="240" height="127">
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="sect" id="blog">
-        <h3>ViVi's Latest Blog Entry <a href="#contact">[Subscribe to this Blog]</a></h3>
-        <div class="body">
-          <p>just released my first single check it out lowk :&gt;</p>
-        </div>
-      </div>
-
-      <img class="divider" src="assets/gg/emo-stars-divider.jpg" alt="" width="579" height="88">
-
-      <div class="sect" id="guestbook">
-        <h3>✎ ViVi's Guestbook ✎</h3>
-        <div class="body gb-open">
-          <button type="button" class="gb-btn" data-open-gb>add me as a friend</button>
-        </div>
-      </div>
-
-      <div class="sect" id="comments">
-        <h3>ViVi's Friends Comments</h3>
-        <div class="body">
-          <p>Displaying <b style="color:var(--pink)">3</b> of 3 comments ( <a href="#comments">View All</a> | <a href="https://www.instagram.com/hannahfaewyatt/" target="_blank" rel="noopener">Add Comment</a> )</p>
-          <table class="comments">
-            <tr>
-              <td class="who"><a href="#comments">XxFangsxX</a><img class="sqpfp" src="assets/media/pfp-beanie.jpg" alt="" width="200" height="200"></td>
-              <td><div class="date">Nov 8 2026 11:58 PM</div>ts fire</td>
-            </tr>
-            <tr>
-              <td class="who"><a href="#comments">HD</a><img class="sqpfp" src="assets/media/pfp-panda.jpg" alt="" width="200" height="200"></td>
-              <td><div class="date">Nov 7 2026 3:03 AM</div>What ab that next drop tho 👀</td>
-            </tr>
-            <tr>
-              <td class="who"><a href="#comments">BubbleGum</a><img class="pxpfp" src="assets/media/angel-cat.jpg" alt="" width="200" height="200"></td>
-              <td><div class="date">Nov 6 2026 3:00 AM</div>aestheticccc</td>
-            </tr>
-          </table>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <section class="dump">
-    <div class="win dumpwin">
-      <div class="tb"><span>pic_dump.jpg</span><i>✕</i></div>
-      <img src="assets/media/pic-dump.jpg" alt="ViVi cheer pic dump" width="700" height="874">
-    </div>
-  </section>
-
-  <section class="dump rules-bottom">
-      <div class="rules" id="rules">
-        <h3>~*~ ViVi's Rules ~*~</h3>
-        <ol>
-          <li>no lurking!! sign my guestbook or i'll know :3</li>
-          <li>be nice or get bitten 🦇</li>
-        </ol>
-      </div>
-  </section>
-
-  <footer>
-    <img class="divider" src="assets/gg/heart-wings-divider.jpg" alt="" width="494" height="83">
-    <div class="links"><a href="#top">Top</a>|<a href="#music">Music</a>|<a href="#contact">Links</a>|<a href="#guestbook">Guestbook</a></div>
-    <p class="kiss"><img class="cg" src="assets/gg/canva-revolver.gif" alt="" width="135" height="132" style="transform:scaleX(-1)"> byte byte kiss kiss 💋 xoxo <img class="cg" src="assets/gg/canva-revolver.gif" alt="" width="135" height="132"></p>
-    <p>© <span id="yr"></span> ViVi · graphics from <a href="https://www.glitter-graphics.com" target="_blank" rel="noopener">glitter-graphics.com</a></p>
-    <p class="email">email: <a href="mailto:vivi.online.music@gmail.com">vivi.online.music@gmail.com</a></p>
-    <div class="credits">
-      <a class="credit" href="https://www.instagram.com/regina.gamboaf/" target="_blank" rel="noopener">
-        <img src="assets/media/credit-regina.jpg" alt="Regina Gamboa" width="160" height="160">
-        <span class="role">management</span>
-        <span class="who">Regina Gamboa</span>
-      </a>
-      <a class="credit" href="https://www.instagram.com/sam_ryann/" target="_blank" rel="noopener">
-        <img src="assets/media/credit-sam.jpg" alt="Sam Mahler" width="160" height="160">
-        <span class="role">creative direction</span>
-        <span class="who">Sam Mahler</span>
-      </a>
-    </div>
-    <button type="button" class="secret-btn" id="secretbtn" aria-expanded="false" aria-controls="secret">†</button>
-    <div class="msp" id="secret" hidden>
-      <div class="msp-head"><span class="msp-logo">ViVi</span><span>Music Player</span><span class="msp-new">secret demo!!</span></div>
-      <div class="msp-now">
-        <button type="button" class="msp-play" id="hdplay" aria-label="Play HD">▶</button>
-        <div class="msp-meta">
-          <div class="msp-title">HD <small>(demo)</small></div>
-          <div class="msp-bar" id="hdbar"><i id="hdfill"></i></div>
-          <div class="msp-time"><span id="hdcur">0:00</span><span>0:56</span></div>
-        </div>
-      </div>
-      <ol class="msp-list">
-        <li class="on"><span>1.</span> HD <small>(demo)</small></li>
-      </ol>
-      <div class="msp-foot">u found it. don't tell anyone †</div>
-      <audio id="hdaudio" preload="none">
-        <source src="assets/audio/hd-demo.m4a" type="audio/mp4">
-        <source src="assets/audio/hd-demo.mp3" type="audio/mpeg">
-      </audio>
-    </div>
-  </footer>
 </div>
 
-<dialog id="gbdialog" aria-labelledby="gbtitle">
-  <button type="button" class="gb-x" id="gbclose" aria-label="Close">✕</button>
-  <img class="gb-fangs" src="assets/gg/teal-drip-fangs.gif" alt="" width="190" height="285">
-  <h2 id="gbtitle">sign my guest book!</h2>
-  <form id="gbform" method="POST">
-    <label for="gbemail" class="sr">email</label>
-    <input id="gbemail" name="email" type="email" required maxlength="120" placeholder="ur.email@xoxo.com" autocomplete="email">
-    <input type="hidden" name="_subject" value="new ViVi guestbook signature ♡">
-    <input type="hidden" name="_template" value="table">
-    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button type="submit" aria-label="sign it">♡</button>
-  </form>
-  <p class="gbmsg" id="gbmsg" role="status"></p>
-</dialog>
+<div id="nogl" hidden>
+  <div class="boot-card">
+    <img class="wordmark" src="assets/logos/vivi-online-wordmark-chrome.svg" alt="ViVi Online">
+    <p class="kicker">// LOW SIGNAL</p>
+    <p>This lobby needs WebGL. Open Music, Links, Bio, or Lobby from a browser with 3D support.</p>
+  </div>
+</div>
 
-<dialog id="deskpop" aria-labelledby="dptitle">
-  <div class="dp-bar"><span id="dptitle">ViVi's Desktop</span><i aria-hidden="true">_</i><i aria-hidden="true">□</i><button type="button" id="dpclose" aria-label="Close">✕</button></div>
-        <div class="desktop">
-    <div class="wmp" id="wmp">
-      <div class="wmp-bar"><span>▶ vivi.wmv - Windows Media Player</span><i aria-hidden="true">_</i><i aria-hidden="true">□</i><button type="button" id="wmpx" aria-label="Close">✕</button></div>
-      <div class="wmp-screen"><img src="assets/media/vivi-clip.gif" alt="ViVi clip" width="300" height="187"></div>
-      <div class="wmp-ctrl" aria-hidden="true"><b>▶</b><b>❚❚</b><b>■</b><span class="seek"><i></i></span><span class="t">0:02</span></div>
+<div id="hud" hidden>
+  <header class="topbar">
+    <img class="mark" src="assets/logos/vivi-online-wordmark-chrome.svg" alt="ViVi Online">
+    <nav class="nav" aria-label="Artist hub">
+      <button type="button" class="hud-btn" data-open="music">Music</button>
+      <button type="button" class="hud-btn" data-open="links">Links</button>
+      <button type="button" class="hud-btn" data-open="bio">Bio</button>
+      <button type="button" class="hud-btn" data-open="lobby">Lobby</button>
+    </nav>
+  </header>
+
+  <div id="status">// SIGNAL: ONLINE <span class="px teal mini">FANGS</span> <span class="rec"><i></i> REC</span></div>
+
+  <div id="radarWrap" class="passthru">
+    <canvas id="radar" width="118" height="118" aria-hidden="true"></canvas>
+    <div id="radarLabel">MOTION TRACKER</div>
+  </div>
+
+  <div id="hint">WASD / ARROWS MOVE · SPACE JUMP · 1–4 DANCE · E OPEN STATION</div>
+  <div id="prompt" hidden>E · OPEN</div>
+
+  <div id="touch" hidden>
+    <div id="stick"><div id="knob"></div></div>
+    <button type="button" id="jumpBtn">JUMP</button>
+    <div class="touch-right">
+      <button type="button" data-emote="1">BOUNCE</button>
+      <button type="button" data-emote="2">SHUFFLE</button>
+      <button type="button" data-emote="3">BANG</button>
+      <button type="button" data-emote="4">HANDS</button>
     </div>
-    <div class="win w1"><div class="tb"><span>skull_tv.mpg</span><i>✕</i></div><img src="assets/collage/skulltv.jpg" alt="" width="480" height="383"></div>
-    <div class="win w2"><div class="tb"><span>void.bmp</span><i>✕</i></div><img src="assets/collage/blackorb.jpg" alt="" width="420" height="398"></div>
-    <div class="win w4"><div class="tb"><span>AngelS.gif</span><i>✕</i></div><img src="assets/collage/angels.jpg" alt="" width="339" height="91"></div>
-    <div class="win w5"><div class="tb"><span>depart.jpg</span><i>✕</i></div><img src="assets/collage/sadangel.jpg" alt="" width="330" height="248"></div>
-    <div class="win w6"><div class="tb"><span>orb.exe</span><i>✕</i></div><img src="assets/collage/orb.jpg" alt="" width="254" height="179"></div>
-    <div class="win w7"><div class="tb"><span>README.TXT</span><i>✕</i></div><img src="assets/collage/mosh.jpg" alt="" width="480" height="266"></div>
-    <div class="win w8"><div class="tb"><span>message.txt</span><i>✕</i></div><img src="assets/collage/trumpet.jpg" alt="" width="380" height="135"></div>
-    <div class="win w9"><div class="tb"><span>CYBER</span><i>✕</i></div><img src="assets/collage/sendable.jpg" alt="" width="260" height="261"></div>
-    <div class="win w10"><div class="tb"><span>angel_dream.gif</span><i>✕</i></div><img src="assets/gg/angel-dream.gif" alt="" width="320" height="256"></div>
-    <img class="loose l2" src="assets/gg/money-chain.jpg" alt="" width="230" height="175">
-    <img class="loose l3" src="assets/gg/cyber-heart.jpg" alt="" width="100" height="100">
-    <img class="loose l4" src="assets/collage/cross.jpg" alt="" width="200" height="231">
-    <img class="loose l5" src="assets/gg/warp.gif" alt="" width="100" height="100">
-    <img class="loose cg c1" src="assets/gg/canva-skull.gif" alt="" width="153" height="147">
-    <img class="loose cg c2" src="assets/gg/canva-computer.gif" alt="" width="84" height="90">
-    <img class="loose cg c3" src="assets/gg/canva-revolver.gif" alt="" width="135" height="132">
-    <img class="loose cg c4" src="assets/gg/canva-dollar.gif" alt="" width="159" height="93">
   </div>
-</dialog>
 
-<dialog id="secretpop" aria-labelledby="sptitle">
-  <div class="dp-bar"><span>secret.exe</span><button type="button" data-sp-close aria-label="Close">✕</button></div>
-  <div class="sp-body">
-    <img class="sp-fangs" src="assets/gg/teal-drip-fangs-clear.gif" alt="">
-    <h2 id="sptitle">u found a secret</h2>
-    <p id="spline">an unreleased demo: <b>HD</b></p>
-    <p class="sp-small">shhh... this stays between us †</p>
-    <button type="button" class="sp-ok" id="splisten">▶ listen</button>
-    <button type="button" class="sp-ok" data-sp-close>OK</button>
-  </div>
-</dialog>
-
-<dialog id="heaven" aria-labelledby="hvtitle">
-  <div class="hv-bar">
-    <img src="assets/gg/teal-skull.gif" alt="" width="16" height="16">
-    <span>heaven.exe - Microsoft Internet Explorer</span>
-    <span class="hv-btns" aria-hidden="true"><i>_</i><i>□</i></span>
-    <button type="button" class="hv-x" data-hv-close aria-label="Close">✕</button>
-  </div>
-  <div class="hv-menu" aria-hidden="true">File&nbsp; Edit&nbsp; View&nbsp; Favorites&nbsp; Tools&nbsp; Help</div>
-  <div class="hv-addr" aria-hidden="true">Address <span>http://www.heaven-online.net/claim_ur_wings.exe</span><b>Go</b></div>
-  <div class="hv-congrats"><img class="cg" src="assets/gg/canva-dollar.gif" alt="" width="159" height="93"><span>★CONGRATULATIONS!!★<small>u are visitor #1,000,000</small></span><img class="cg" src="assets/gg/canva-dollar.gif" alt="" width="159" height="93"></div>
-  <div class="hv-body">
-    <img src="assets/media/heaven.jpg" alt="" width="612" height="348">
-    <div class="hv-text">
-      <h2 id="hvtitle">heaven is online.</h2>
-      <p>climb up ?</p>
+  <section class="panel" data-panel="music" hidden>
+    <button type="button" class="close" data-close aria-label="Close">✕</button>
+    <h2 class="chrome">Stage Player</h2>
+    <p class="sub">// NOW SPINNING</p>
+    <div class="ipod">
+      <div class="ipod-screen">
+        <img src="assets/media/vivi-pfp.jpg" alt="ViVi">
+        <div>
+          <div id="nowTitle">ViVi — ZOMBIE</div>
+          <div id="nowSub" class="sub">new single</div>
+        </div>
+      </div>
+      <canvas id="viz" aria-hidden="true"></canvas>
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+      <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+      <div class="clickwheel" aria-label="iPod click wheel">
+        <button type="button" class="cw cw-menu" data-track="zombie">MENU</button>
+        <button type="button" class="cw cw-prev" data-track="zombie" aria-label="ZOMBIE">◀◀</button>
+        <button type="button" class="cw cw-next" data-track="hd" aria-label="HD demo">▶▶</button>
+        <button type="button" class="cw cw-play play-btn" id="playBtn">PLAY</button>
+        <button type="button" class="cw-center" id="wheelCenter" aria-label="Play or pause"></button>
+      </div>
     </div>
-    <span class="hv-flash">!! U HAVE BEEN CHOSEN !!</span>
-  </div>
-  <div class="hv-down" aria-hidden="true">CLICK YES TO ASCEND</div>
-  <div class="hv-actions">
-    <span class="hv-arr" aria-hidden="true">➤➤</span>
-    <button type="button" class="hv-yes">YES ↑</button>
-    <button type="button" data-hv-close>no</button>
-    <span class="hv-arr flip" aria-hidden="true">➤➤</span>
-  </div>
-  <div class="hv-prog" aria-hidden="true">downloading wings.exe… <span class="bar"><i></i></span> 87%</div>
-  <div class="hv-status" aria-hidden="true"><span>Done</span><span>🌐 Internet</span></div>
-</dialog>
+    <div class="track-list">
+      <button type="button" data-track="zombie" class="on">ZOMBIE · new single</button>
+      <button type="button" data-track="hd">HD · unreleased demo</button>
+    </div>
+    <div class="links">
+      <a class="link-btn" href="https://open.spotify.com/artist/5wxNlRPBX9SxWxK39dIuNM" target="_blank" rel="noopener"><span>SPOTIFY</span><small>listen</small></a>
+      <a class="link-btn" href="https://distrokid.com/hyperfollow/vivi35/fangs" target="_blank" rel="noopener"><span>FANGS PRE-SAVE</span><small>hyperfollow</small></a>
+    </div>
+    <audio id="audio" preload="metadata"></audio>
+  </section>
 
-<script>
-  /* ============================================================
-     EDIT YOUR LINKS HERE
-     - url: paste the real link (leave "" to hide a button)
-     - featured: true = big glitter button on top with NEW!
-     ============================================================ */
-  const LINKS = [
-    { label: "ZOMBIE", sub: "new single · Apple Music", icon: "♫", featured: true,
-      url: "https://music.apple.com/us/album/zombie-single/6824446240?uo=4&app=music&at=1001lry3&ct=dashboard" },
-    { label: "Spotify",      icon: "♪", url: "https://open.spotify.com/artist/5wxNlRPBX9SxWxK39dIuNM" },
-    { label: "Amazon Music", icon: "♪", url: "https://www.amazon.com/gp/product/B0HNK863LL/?tag=distrokid06-20" },
-    { label: "YouTube",      icon: "▶", url: "https://www.youtube.com/@Vivi.Onlinemusic" },
-    { label: "TikTok",       icon: "✦", url: "https://www.tiktok.com/@vivi._.online" },
-    { label: "Instagram",    icon: "†", url: "https://www.instagram.com/hannahfaewyatt/" },
-    { label: "Email ViVi",   icon: "✉", url: "" }, // e.g. "mailto:you@example.com"
-  ];
+  <section class="panel" data-panel="links" hidden>
+    <button type="button" class="close" data-close aria-label="Close">✕</button>
+    <h2 class="chrome">Links Terminal</h2>
+    <p class="sub">// OFFICIAL CHANNELS</p>
+    <div class="links" id="linkList"></div>
+  </section>
 
-  // GUESTBOOK: pops up after 4 seconds; emails get forwarded to ViVi via formsubmit.co.
-  // After activating FormSubmit you can swap the address for the random alias they give you.
-  const GUESTBOOK_ENDPOINT = "https://formsubmit.co/ajax/vivi.online.music@gmail.com";
-  // Popup timeline (ms after the page loads). Each shows once per visit and stacks on top of the last.
-  const DESKTOP_AT = 1000;               // ViVi's Desktop
-  const HEAVEN_AT = DESKTOP_AT + 7000;   // heaven.exe, 7s after the desktop
-  const GUESTBOOK_AT = HEAVEN_AT + 10000; // guestbook, 10s after heaven
+  <section class="panel" data-panel="bio" hidden>
+    <button type="button" class="close" data-close aria-label="Close">✕</button>
+    <h2 class="chrome">Profile Node</h2>
+    <p class="sub">† ur digital angel †</p>
+    <div class="bio-grid">
+      <img class="pfp" src="assets/media/vivi-pfp.jpg" alt="ViVi">
+      <p>ViVi is a music project bridging IRL &amp; URL. Dark electronic songs for late lobbies, neon rooms, and the space between a night out and a night online.</p>
+    </div>
+    <p class="interest"><b>GENERAL</b> · electric guitar, video games, dancing, cats :3</p>
+    <p class="interest"><b>MUSIC</b> · Nine Inch Nails, Damon R., Deftones, New Order, Frost Children</p>
+    <p class="interest"><b>MOVIES</b> · Donnie Darko, The Virgin Suicides, mid90s</p>
+    <div class="credits">
+      <a class="credit" href="https://www.instagram.com/regina.gamboaf/" target="_blank" rel="noopener">
+        <img src="assets/media/credit-regina.jpg" alt="Regina Gamboa">
+        <span>MANAGEMENT</span>
+        Regina Gamboa
+      </a>
+      <a class="credit" href="https://www.instagram.com/sam_ryann/" target="_blank" rel="noopener">
+        <img src="assets/media/credit-sam.jpg" alt="Sam Mahler">
+        <span>CREATIVE DIRECTION</span>
+        Sam Mahler
+      </a>
+    </div>
+  </section>
 
-  // The player plays ZOMBIE from the site's own audio file (assets/audio/zombie.m4a, mp3 fallback).
+  <section class="panel" data-panel="lobby" hidden>
+    <button type="button" class="close" data-close aria-label="Close">✕</button>
+    <h2 class="chrome">Lobby Chat</h2>
+    <p class="sub">// CLUB LOBBY · SIGN THE FEED</p>
+    <div class="feed" id="feed"></div>
+    <form id="chatForm">
+      <input id="chatName" maxlength="18" placeholder="GAMERTAG" autocomplete="nickname">
+      <textarea id="chatText" maxlength="180" placeholder="drop a message in the lobby" required></textarea>
+      <button type="submit" class="play-btn">SEND</button>
+    </form>
+  </section>
+</div>
 
-  const shown = LINKS.filter(l => l.url);
-  const isWeb = u => /^https?:/.test(u);
-  const mk = (l, cls) => {
-    const a = document.createElement("a");
-    a.href = l.url;
-    if (cls) a.className = cls;
-    if (isWeb(l.url)) { a.target = "_blank"; a.rel = "noopener"; }
-    return a;
-  };
-
-  const box = document.getElementById("links");
-  shown.forEach(l => {
-    const a = mk(l, l.featured ? "featured" : "");
-    const ico = document.createElement("span"); ico.className = "ico"; ico.textContent = l.icon;
-    const txt = document.createElement("span"); txt.textContent = l.label;
-    if (l.sub) { const s = document.createElement("small"); s.textContent = l.sub; txt.appendChild(s); }
-    a.append(ico, txt);
-    if (l.featured) { const n = document.createElement("span"); n.className = "new"; n.textContent = "NEW!"; a.appendChild(n); }
-    box.appendChild(a);
-  });
-
-  const d = new Date();
-  document.getElementById("login").textContent = d.toLocaleDateString("en-US");
-  document.getElementById("yr").textContent = d.getFullYear();
-
-  /* ---- realistic waveform: seeded peaks with a song-shaped envelope ---- */
-  const wave = document.getElementById("wave");
-  const wctx = wave.getContext("2d");
-  let DURATION = 178; // ZOMBIE is 2:58
-  // real loudness of ZOMBIE, measured from the song file (140 slices)
-  const peaks = [0.13,0.13,0.14,0.16,0.16,0.12,0.17,0.45,0.45,0.46,0.46,0.43,0.45,0.69,0.85,0.89,0.82,0.89,0.94,0.82,1.0,0.9,0.97,0.91,0.88,0.99,0.86,0.98,0.9,0.97,0.97,0.79,0.99,0.85,0.65,0.45,0.54,0.48,0.48,0.53,0.51,0.51,0.58,0.61,0.58,0.53,0.61,0.54,0.85,0.96,0.83,0.92,0.81,0.94,0.93,0.79,0.97,0.87,0.94,0.89,0.86,0.95,0.9,1.0,0.88,0.98,0.92,0.84,0.99,0.93,0.99,0.92,0.91,0.96,0.79,0.59,0.46,0.29,0.18,0.37,0.31,0.31,0.83,0.87,0.56,0.63,0.82,0.96,0.84,0.93,0.86,0.82,0.95,0.85,0.95,0.83,0.93,0.94,0.82,0.97,0.81,0.93,0.87,0.86,0.95,0.82,0.92,0.78,0.91,0.84,0.41,0.42,0.38,0.37,0.51,0.48,0.75,0.84,0.91,0.81,0.91,0.91,0.78,0.98,0.85,0.93,0.87,0.85,0.95,0.86,0.91,0.82,0.88,0.73,0.26,0.37,0.32,0.05,0.05,0.05];
-  const BARS = peaks.length;
-  let progress = 0, playing = false, lastT = 0;
-  const fmt = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
-  function drawWave(now = 0) {
-    const dpr = window.devicePixelRatio || 1;
-    const w = wave.clientWidth, h = wave.clientHeight;
-    if (wave.width !== Math.round(w * dpr)) { wave.width = Math.round(w * dpr); wave.height = Math.round(h * dpr); }
-    wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    wctx.clearRect(0, 0, w, h);
-    const n = Math.min(BARS, Math.floor(w / 3));
-    const bw = w / n, mid = h * .62;
-    for (let k = 0; k < n; k++) {
-      const pk = peaks[Math.floor(k * BARS / n)];
-      const played = k / n < progress;
-      const near = playing && Math.abs(k / n - progress) < .02;
-      const jig = near ? 1 + Math.sin(now / 60 + k) * .12 : 1;
-      const up = pk * (mid - 2) * jig, down = pk * (h - mid - 1) * .8 * jig;
-      wctx.fillStyle = played ? "#3dffc0" : "#1a5a4c";
-      wctx.fillRect(k * bw, mid - up, Math.max(1, bw - 1), up);
-      wctx.fillStyle = played ? "rgba(61,255,192,.45)" : "rgba(26,90,76,.6)";
-      wctx.fillRect(k * bw, mid + 1, Math.max(1, bw - 1), down);
-    }
-    if (progress > 0) { wctx.fillStyle = "#e0fff7"; wctx.fillRect(progress * w - 1, 0, 2, h); }
-    document.getElementById("tcur").textContent = fmt(progress * DURATION);
-  }
-  let tick = function (now) {
-    if (!playing) return;
-    if (lastT) progress += (now - lastT) / 1000 / DURATION;
-    lastT = now;
-    if (progress >= 1) progress = 0;
-    drawWave(now);
-    requestAnimationFrame(tick);
-  };
-  const player = document.getElementById("player");
-  const btn = document.getElementById("play");
-  const zau = document.getElementById("zombieaudio");
-  const setPlaying = on => {
-    if (on === playing) return;
-    playing = on;
-    player.classList.toggle("playing", on);
-    btn.textContent = on ? "❚❚" : "▶";
-    btn.setAttribute("aria-label", on ? "Pause" : "Play");
-    if (on) requestAnimationFrame(tick); else drawWave();
-  };
-  const START_AT = 104; // first play starts ZOMBIE at 1:44
-  let started = false;
-  const pauseHD = () => { const h = document.getElementById("hdaudio"); if (h && !h.paused) h.pause(); };
-  const playZombie = at => {
-    if (at != null) zau.currentTime = at;
-    pauseHD();
-    const pr = zau.play(); if (pr && pr.catch) pr.catch(() => {});
-  };
-  // tap the waveform: first time starts at 1:44, after that jumps to where you tapped
-  wave.addEventListener("click", e => {
-    const r = wave.getBoundingClientRect();
-    const at = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-    if (!started) { started = true; playZombie(START_AT); return; }
-    playZombie(at * DURATION);
-  });
-  btn.addEventListener("click", () => {
-    if (!started) { started = true; playZombie(START_AT); return; }
-    if (zau.paused) playZombie(); else zau.pause();
-  });
-  zau.addEventListener("loadedmetadata", () => { DURATION = zau.duration; document.getElementById("tdur").textContent = fmt(DURATION); });
-  zau.addEventListener("play", () => setPlaying(true));
-  zau.addEventListener("pause", () => setPlaying(false));
-  zau.addEventListener("ended", () => { progress = 0; setPlaying(false); });
-  // keep the waveform in sync with the real song position
-  tick = function (now) {
-    if (!playing) return;
-    progress = (zau.currentTime || 0) / (zau.duration || DURATION);
-    drawWave(now);
-    requestAnimationFrame(tick);
-  };
-  addEventListener("resize", () => drawWave());
-  drawWave();
-
-  // Make every clip move: if the phone blocks video autoplay (e.g. iPhone Low Power Mode),
-  // swap the clip for its GIF version, which always animates.
-  document.querySelectorAll("video[data-gif]").forEach(v => {
-    const toGif = () => {
-      if (!v.isConnected) return;
-      const img = document.createElement("img");
-      img.src = v.dataset.gif; img.alt = ""; img.width = v.width; img.height = v.height;
-      v.replaceWith(img);
-    };
-    v.muted = true;
-    const p = v.play();
-    if (p && p.catch) p.catch(toGif);
-    v.addEventListener("error", toGif);
-    setTimeout(() => { if (v.paused || v.currentTime === 0) toGif(); }, 2500);
-  });
-
-  document.getElementById("wmpx").addEventListener("click", () => { document.getElementById("wmp").hidden = true; });
-
-  const store = {
-    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch {} },
-  };
-  const dlg = document.getElementById("gbdialog");
-  const gb = document.getElementById("gbform");
-  const gbmsg = document.getElementById("gbmsg");
-  const openGB = () => { if (!dlg.open) { gbmsg.textContent = ""; dlg.showModal(); } };
-  document.querySelectorAll("[data-open-gb], a[href='#guestbook']").forEach(el =>
-    el.addEventListener("click", e => { e.preventDefault(); openGB(); }));
-  document.getElementById("gbclose").addEventListener("click", () => dlg.close());
-  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-  let seen = null; try { seen = sessionStorage.getItem("vivi-gb-seen"); } catch {}
-  const wantGB = !store.get("vivi-gb-signed") && !seen;
-
-  dlg.addEventListener("close", () => { try { sessionStorage.setItem("vivi-gb-seen", "1"); } catch {} });
-
-  const hv = document.getElementById("heaven");
-  hv.querySelectorAll("[data-hv-close]").forEach(b => b.addEventListener("click", () => hv.close()));
-  hv.querySelector(".hv-yes").addEventListener("click", () => hv.close());
-  hv.addEventListener("close", () => { try { sessionStorage.setItem("vivi-hv-seen", "1"); } catch {} });
-  let hvSeen = null; try { hvSeen = sessionStorage.getItem("vivi-hv-seen"); } catch {}
-
-  const dp = document.getElementById("deskpop");
-  // Tapping anywhere on ViVi's Desktop (or around it) makes the whole popup disappear.
-  // Taps are ignored for the first 2s after it appears, so nobody closes it by accident.
-  const DESKTOP_LOCK_MS = 2000;
-  let dpOpenedAt = 0;
-  dp.addEventListener("click", () => { if (Date.now() - dpOpenedAt >= DESKTOP_LOCK_MS) dp.close(); });
-  dp.addEventListener("cancel", e => { if (Date.now() - dpOpenedAt < DESKTOP_LOCK_MS) e.preventDefault(); });
-  dp.addEventListener("close", () => { try { sessionStorage.setItem("vivi-dt-seen", "1"); } catch {} });
-  let dtSeen = null; try { dtSeen = sessionStorage.getItem("vivi-dt-seen"); } catch {}
-
-  if (!dtSeen) setTimeout(() => { if (!dp.open) { dpOpenedAt = Date.now(); dp.showModal(); } }, DESKTOP_AT);
-  if (!hvSeen) setTimeout(() => { if (!hv.open) hv.showModal(); }, HEAVEN_AT);
-  if (wantGB) setTimeout(openGB, GUESTBOOK_AT);
-
-  gb.addEventListener("submit", async e => {
-    e.preventDefault();
-    const sbtn = gb.querySelector("button");
-    sbtn.disabled = true; gbmsg.textContent = "sending… ♡";
-    try {
-      const r = await fetch(GUESTBOOK_ENDPOINT, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(gb) });
-      if (!r.ok) throw new Error(r.status);
-      gb.reset(); store.set("vivi-gb-signed", "1");
-      gbmsg.textContent = "thx 4 signing!! ♡ byte byte kiss kiss XD";
-      setTimeout(() => dlg.close(), 2500);
-    } catch {
-      gbmsg.textContent = "oh noes it didn't send :( try again?";
-    } finally { sbtn.disabled = false; }
-  });
-
-  // secret HD demo: tap the tiny † at the very bottom
-  (() => {
-    const btn2 = document.getElementById("secretbtn"), box = document.getElementById("secret");
-    const au = document.getElementById("hdaudio"), pb = document.getElementById("hdplay");
-    const fill = document.getElementById("hdfill"), cur = document.getElementById("hdcur"), bar = document.getElementById("hdbar");
-    // "u found a secret" pops up once per visit when they scroll down to ViVi's Rules.
-    const sp = document.getElementById("secretpop");
-    sp.querySelectorAll("[data-sp-close]").forEach(x => x.addEventListener("click", () => sp.close()));
-    sp.addEventListener("close", () => { try { sessionStorage.setItem("vivi-secret-seen", "1"); } catch {} });
-    const startHD = () => {
-      box.hidden = false; btn2.setAttribute("aria-expanded", "true");
-      { const z = document.getElementById("zombieaudio"); if (z && !z.paused) z.pause(); }
-      return au.play();
-    };
-    const listenBtn = document.getElementById("splisten"), spline = document.getElementById("spline");
-    listenBtn.addEventListener("click", () => {
-      sp.close(); startHD();
-      box.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-    // Phones only let audio start after a tap, so on the visitor's first tap anywhere
-    // (e.g. closing a popup) we silently "unlock" the HD player. Then HD can start by itself later.
-    const unlock = () => {
-      removeEventListener("pointerup", unlock, true); removeEventListener("touchend", unlock, true);
-      if (!au.paused) return;
-      au.muted = true;
-      const pr = au.play();
-      const done = () => { if (au.muted) { au.pause(); au.currentTime = 0; au.muted = false; } };
-      if (pr && pr.then) pr.then(done, () => { au.muted = false; }); else done();
-    };
-    addEventListener("pointerup", unlock, true); addEventListener("touchend", unlock, true);
-    let spSeen = null; try { spSeen = sessionStorage.getItem("vivi-secret-seen"); } catch {}
-    const rulesEl = document.getElementById("rules");
-    if (!spSeen && rulesEl && "IntersectionObserver" in window) {
-      const io = new IntersectionObserver(entries => {
-        if (!entries.some(en => en.isIntersecting)) return;
-        const show = () => {
-          if (document.querySelector("dialog[open]")) { setTimeout(show, 1000); return; } // wait for other popups
-          if (sp.open) return;
-          sp.showModal();
-          // try to start HD automatically; if the phone blocks it, keep the "▶ listen" button
-          const pr = startHD();
-          const ok = () => { spline.innerHTML = "now playing: <b>HD</b> (unreleased demo)"; listenBtn.hidden = true; };
-          if (pr && pr.then) pr.then(ok, () => {}); else ok();
-        };
-        io.disconnect(); show();
-      }, { threshold: 0.3 });
-      io.observe(rulesEl);
-    }
-    btn2.addEventListener("click", () => {
-      box.hidden = !box.hidden; btn2.setAttribute("aria-expanded", String(!box.hidden));
-      if (!box.hidden) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-    pb.addEventListener("click", () => {
-      if (au.paused) {
-        { const z = document.getElementById("zombieaudio"); if (z && !z.paused) z.pause(); }
-        au.play();
-      }
-      else au.pause();
-    });
-    au.addEventListener("play", () => { pb.textContent = "❚❚"; pb.setAttribute("aria-label", "Pause HD"); });
-    au.addEventListener("pause", () => { pb.textContent = "▶"; pb.setAttribute("aria-label", "Play HD"); });
-    au.addEventListener("timeupdate", () => {
-      const d = au.duration || 56; fill.style.width = (au.currentTime / d * 100) + "%";
-      cur.textContent = Math.floor(au.currentTime / 60) + ":" + String(Math.floor(au.currentTime % 60)).padStart(2, "0");
-    });
-    au.addEventListener("ended", () => { au.currentTime = 0; });
-    bar.addEventListener("click", e => {
-      const r = bar.getBoundingClientRect(); const d = au.duration || 56;
-      au.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * d;
-      if (au.paused) au.play();
-    });
-  })();
-
-  // On touch screens there's no cursor, so flash a little pixel Windows arrow where you tap.
-  addEventListener("pointerdown", e => {
-    if (e.pointerType === "mouse") return;
-    const host = e.target.closest && e.target.closest("dialog[open]") || document.body;
-    const c = document.createElement("img");
-    c.src = "assets/gg/cursor-arrow.png"; c.alt = ""; c.className = "tapcur";
-    c.style.left = e.clientX + "px"; c.style.top = e.clientY + "px";
-    host.appendChild(c); setTimeout(() => c.remove(), 750);
-  }, { passive: true });
-
-  if (matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    let last = 0;
-    addEventListener("mousemove", e => {
-      const now = performance.now();
-      if (now - last < 45) return;
-      last = now;
-      const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      s.setAttribute("class", "trail");
-      s.innerHTML = '<use href="#spark"/>';
-      s.style.left = e.clientX - 5 + "px";
-      s.style.top = e.clientY - 5 + "px";
-      document.body.appendChild(s);
-      setTimeout(() => s.remove(), 800);
-    });
-  }
-</script>
+<script type="module" src="js/club.js"></script>
 </body>
 </html>
