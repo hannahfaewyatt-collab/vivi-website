@@ -2,18 +2,166 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ViVi's Space</title>
-<meta name="description" content="† ur digital angel † — ViVi is a music project bridging IRL and URL. New single ZOMBIE out now.">
-<meta property="og:title" content="ViVi's Space">
-<meta property="og:description" content="† ur digital angel † — new single ZOMBIE out now.">
-<meta property="og:image" content="https://hannahfaewyatt-collab.github.io/vivi-website/links/assets/vivi-pfp.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ViVi Online // Club Lobby</title>
+<meta name="description" content="† ur digital angel † — ViVi is a music project bridging IRL and URL. Enter the neon club lobby.">
+<meta property="og:title" content="ViVi Online">
+<meta property="og:description" content="† ur digital angel † — music project bridging IRL and URL.">
+<meta property="og:image" content="https://hannahfaewyatt-collab.github.io/vivi-website/assets/media/vivi-pfp.jpg">
 <meta property="og:url" content="https://hannahfaewyatt-collab.github.io/vivi-website/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<meta http-equiv="refresh" content="0; url=links/">
-<link rel="canonical" href="links/">
-<style>body{background:#000;color:#2de0c8;font:14px Verdana,sans-serif;text-align:center;padding:40px 16px}a{color:#2de0c8}</style>
+<meta name="theme-color" content="#050508">
+<link rel="icon" href="assets/logos/vivi-online-v-badge-chrome.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Orbitron:wght@700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/club.css">
 </head>
-<body><a href="links/">† enter ViVi's space †</a></body>
+<body>
+<canvas id="view" aria-label="ViVi Online neon nightclub"></canvas>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<div id="boot">
+  <div class="boot-card">
+    <img class="badge" src="assets/logos/vivi-online-v-badge-chrome.svg" alt="">
+    <img class="wordmark" src="assets/logos/vivi-online-wordmark-chrome.svg" alt="ViVi Online">
+    <p class="kicker">// SIGNAL: ONLINE</p>
+    <h1 class="chrome">Club Lobby</h1>
+    <div class="pixel-board" aria-hidden="true">
+      <span class="px heli">Clubbing</span>
+      <span class="px mag">Strobe</span>
+      <span class="px lime">Dance Floor</span>
+      <span class="px teal">2000s</span>
+      <span class="px blue">Fangs</span>
+      <span class="px peri">Spring Breakers</span>
+      <span class="px vio">Neon blacklight</span>
+    </div>
+    <p>† ur digital angel † · walk the floor, hit the stage, grab the links.</p>
+    <button type="button" id="startBtn">Press Start</button>
+  </div>
+</div>
+
+<div id="nogl" hidden>
+  <div class="boot-card">
+    <img class="wordmark" src="assets/logos/vivi-online-wordmark-chrome.svg" alt="ViVi Online">
+    <p class="kicker">// LOW SIGNAL</p>
+    <p>This lobby needs WebGL. Open Music, Links, Bio, or Lobby from a browser with 3D support.</p>
+  </div>
+</div>
+
+<div id="hud" hidden>
+  <header class="topbar">
+    <img class="mark" src="assets/logos/vivi-online-wordmark-chrome.svg" alt="ViVi Online">
+    <nav class="nav" aria-label="Artist hub">
+      <button type="button" class="hud-btn" data-open="music">Music</button>
+      <button type="button" class="hud-btn" data-open="links">Links</button>
+      <button type="button" class="hud-btn" data-open="bio">Bio</button>
+      <button type="button" class="hud-btn" data-open="lobby">Lobby</button>
+    </nav>
+  </header>
+
+  <div id="status">// SIGNAL: ONLINE <span class="px teal mini">FANGS</span> <span class="rec"><i></i> REC</span></div>
+
+  <div id="radarWrap" class="passthru">
+    <canvas id="radar" width="118" height="118" aria-hidden="true"></canvas>
+    <div id="radarLabel">MOTION TRACKER</div>
+  </div>
+
+  <div id="hint">WASD / ARROWS MOVE · SPACE JUMP · 1–4 DANCE · E OPEN STATION</div>
+  <div id="prompt" hidden>E · OPEN</div>
+
+  <div id="touch" hidden>
+    <div id="stick"><div id="knob"></div></div>
+    <button type="button" id="jumpBtn">JUMP</button>
+    <div class="touch-right">
+      <button type="button" data-emote="1">BOUNCE</button>
+      <button type="button" data-emote="2">SHUFFLE</button>
+      <button type="button" data-emote="3">BANG</button>
+      <button type="button" data-emote="4">HANDS</button>
+    </div>
+  </div>
+
+  <section class="panel" data-panel="music" hidden>
+    <button type="button" class="close" data-close aria-label="Close">✕</button>
+    <h2 class="chrome">Stage Player</h2>
+    <p class="sub">// NOW SPINNING</p>
+    <div class="ipod">
+      <div class="ipod-screen">
+        <img src="assets/media/vivi-pfp.jpg" alt="ViVi">
+        <div>
+          <div id="nowTitle">ViVi — ZOMBIE</div>
+          <div id="nowSub" class="sub">new single</div>
+        </div>
+      </div>
+      <canvas id="viz" aria-hidden="true"></canvas>
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+      <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+      <div class="clickwheel" aria-label="iPod click wheel">
+        <button type="button" class="cw cw-menu" data-track="zombie">MENU</button>
+        <button type="button" class="cw cw-prev" data-track="zombie" aria-label="ZOMBIE">◀◀</button>
+        <button type="button" class="cw cw-next" data-track="hd" aria-label="HD demo">▶▶</button>
+        <button type="button" class="cw cw-play play-btn" id="playBtn">PLAY</button>
+        <button type="button" class="cw-center" id="wheelCenter" aria-label="Play or pause"></button>
+      </div>
+    </div>
+    <div class="track-list">
+      <button type="button" data-track="zombie" class="on">ZOMBIE · new single</button>
+      <button type="button" data-track="hd">HD · unreleased demo</button>
+    </div>
+    <div class="links">
+      <a class="link-btn" href="https://open.spotify.com/artist/5wxNlRPBX9SxWxK39dIuNM" target="_blank" rel="noopener"><span>SPOTIFY</span><small>listen</small></a>
+      <a class="link-btn" href="https://distrokid.com/hyperfollow/vivi35/fangs" target="_blank" rel="noopener"><span>FANGS PRE-SAVE</span><small>hyperfollow</small></a>
+    </div>
+    <audio id="audio" preload="metadata"></audio>
+  </section>
+
+  <section class="panel" data-panel="links" hidden>
+    <button type="button" class="close" data-close aria-label="Close">✕</button>
+    <h2 class="chrome">Links Terminal</h2>
+    <p class="sub">// OFFICIAL CHANNELS</p>
+    <div class="links" id="linkList"></div>
+  </section>
+
+  <section class="panel" data-panel="bio" hidden>
+    <button type="button" class="close" data-close aria-label="Close">✕</button>
+    <h2 class="chrome">Profile Node</h2>
+    <p class="sub">† ur digital angel †</p>
+    <div class="bio-grid">
+      <img class="pfp" src="assets/media/vivi-pfp.jpg" alt="ViVi">
+      <p>ViVi is a music project bridging IRL &amp; URL. Dark electronic songs for late lobbies, neon rooms, and the space between a night out and a night online.</p>
+    </div>
+    <p class="interest"><b>GENERAL</b> · electric guitar, video games, dancing, cats :3</p>
+    <p class="interest"><b>MUSIC</b> · Nine Inch Nails, Damon R., Deftones, New Order, Frost Children</p>
+    <p class="interest"><b>MOVIES</b> · Donnie Darko, The Virgin Suicides, mid90s</p>
+    <div class="credits">
+      <a class="credit" href="https://www.instagram.com/regina.gamboaf/" target="_blank" rel="noopener">
+        <img src="assets/media/credit-regina.jpg" alt="Regina Gamboa">
+        <span>MANAGEMENT</span>
+        Regina Gamboa
+      </a>
+      <a class="credit" href="https://www.instagram.com/sam_ryann/" target="_blank" rel="noopener">
+        <img src="assets/media/credit-sam.jpg" alt="Sam Mahler">
+        <span>CREATIVE DIRECTION</span>
+        Sam Mahler
+      </a>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="lobby" hidden>
+    <button type="button" class="close" data-close aria-label="Close">✕</button>
+    <h2 class="chrome">Lobby Chat</h2>
+    <p class="sub">// CLUB LOBBY · SIGN THE FEED</p>
+    <div class="feed" id="feed"></div>
+    <form id="chatForm">
+      <input id="chatName" maxlength="18" placeholder="GAMERTAG" autocomplete="nickname">
+      <textarea id="chatText" maxlength="180" placeholder="drop a message in the lobby" required></textarea>
+      <button type="submit" class="play-btn">SEND</button>
+    </form>
+  </section>
+</div>
+
+<script type="module" src="js/club.js"></script>
+</body>
 </html>

@@ -1,19 +1,24 @@
-# Vivi Website
+# ViVi Online
 
-The Vivi website project.
+Interactive neon nightclub lobby for ViVi — a playable PS2-era club with a Halo-inspired HUD and a one-click artist hub.
 
-## Open in Claude Code
+## Routes
 
-From an Ubuntu terminal, type:
+- `/` — club lobby
+- `/links/` — same lobby (Instagram bio / GitHub Pages)
 
-```
-Vivi
-```
+GitHub Pages publishes the repo root. Shared files live at `/css`, `/js`, and `/assets`. The `/links/` page uses `<base href="../">` so those paths stay valid.
 
-This runs `cd ~/vivi && claude --dangerously-skip-permissions` (the shortcut is defined in `~/.bashrc`).
+## Controls
 
-## Link in bio (`/links`)
+- Desktop: WASD or arrows to walk, Space to jump, 1–4 for dance emotes, E to open a nearby station
+- Mobile: virtual stick, tap-to-move, jump and emote buttons
+- HUD: Music, Links, Bio, Lobby — also reachable by walking up to the glowing club stations
 
-`links/index.html` is a free, MySpace-style link-in-bio page for Instagram.
-Edit the `LINKS` list near the bottom of the file and paste in real URLs (buttons with an empty `url` are hidden).
-Once the site is hosted, use `https://<your-domain>/links/` as the Instagram bio link.
+## Audio
+
+The stage player uses `assets/audio/zombie.m4a` (mp3 fallback) and the HD demo. Playback drives the dancefloor, stage visualizer, and spotlights through the Web Audio analyser.
+
+## Brand
+
+Direction A: Void Black `#050508`, Java Teal `#19E3D5`, Persian Blue `#1A35C4`, Heliotrope `#9B5CFF`, with a light acid-lime `#7DFF3A` chrome accent. Orbitron for headlines, Chakra Petch for HUD copy, Press Start 2P for arcade keywords. Signal Red is only the tiny REC light.
