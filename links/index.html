@@ -7,7 +7,7 @@
 <meta name="description" content="† ur digital angel † — ViVi is a music project bridging IRL and URL. New single ZOMBIE out now.">
 <meta property="og:title" content="ViVi's Space">
 <meta property="og:description" content="† ur digital angel † — ViVi is a music project bridging IRL and URL.">
-<meta property="og:image" content="https://hannahfaewyatt-collab.github.io/vivi-website/links/assets/vivi-pfp.jpg">
+<meta property="og:image" content="https://hannahfaewyatt-collab.github.io/vivi-website/links/assets/vivi-pfp.jpg?v=5">
 <meta property="og:url" content="https://hannahfaewyatt-collab.github.io/vivi-website/links/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
@@ -58,17 +58,18 @@
   /* MySpace-style profile box: name plate over the banner, big pfp + details */
   .banner { border-bottom: 2px solid var(--teal); box-shadow: 0 4px 18px rgba(45,224,200,.35); background: #000; }
   .banner img { display: block; width: 100%; height: 190px; object-fit: cover; object-position: 50% 35%; }
-  .pbox { position: relative; margin: 48px 0 12px; padding: 0 8px 8px; border: 1px solid var(--teal); background: linear-gradient(#001f1c, #000 60%); box-shadow: 0 0 14px rgba(45,224,200,.25); z-index: 2; }
+  .pbox { position: relative; margin: 48px 0 12px; padding: 0 8px 18px; border: 1px solid var(--teal); background: linear-gradient(#001f1c, #000 60%); box-shadow: 0 0 14px rgba(45,224,200,.25); z-index: 2; }
   .nameplate { display: flex; align-items: center; gap: 8px; margin: 4px 0 4px; min-height: 0; }
   .name { font: 50px/1 "UnifrakturMaguntia", serif; margin: 0; color: #9ffff2; text-shadow: 0 0 10px rgba(159,255,242,.6), 0 0 2px #fff; }
   .name-fangs { width: 34px; height: auto; filter: drop-shadow(0 0 6px rgba(45,224,200,.8)); }
 
-  .profile { display: grid; grid-template-columns: 100px 1fr; gap: 16px; align-items: start; }
-  .pfp { width: 100px; height: auto; display: block; }
+  .profile { display: grid; grid-template-columns: 168px 1fr; gap: 12px; align-items: start; }
+  .pfp { width: 168px; height: auto; aspect-ratio: 1320 / 1062; object-fit: contain; object-position: center; display: block; }
+  .profile .info { min-width: 0; }
   .profile .info p { margin: 0 0 4px; }
   .quote { color: var(--teal-hi); font: 17px/1.1 "VT323", monospace; white-space: nowrap; font-size: clamp(14px, 4.2vw, 17px); }
   .pfp-wrap { position: relative; margin: 8px 0; }
-  .pfp-wrap .pfp { width: 100%; height: auto; }
+  .pfp-wrap .pfp { width: 100%; height: auto; aspect-ratio: 1320 / 1062; object-fit: contain; object-position: center; }
   .linkbox .contact-wrap { flex: 1 1 56%; min-width: 0; position: relative; }
   .linkbox .contact-wrap .contact { height: 100%; }
   .cheer-xh { position: absolute; right: 10px; top: 58%; margin-top: -40px; width: 80px; height: auto; pointer-events: none; filter: drop-shadow(0 0 4px rgba(45,224,200,.9)); animation: xhspin 6s linear infinite, xhpulse 1.2s ease-in-out infinite alternate; }
@@ -297,8 +298,8 @@
   .zmode .win.zr img { display: block; width: 100%; height: auto; border: 1px inset #fff; }
   .pbox .win.nv { position: absolute; right: 10px; top: -34px; width: 36%; max-width: 140px; margin: 0; z-index: 3; transform: rotate(3deg); }
   .pbox .win.nv .tb { font-size: 8px; }
-  .pin-heart { position: absolute; right: 10px; top: 100px; width: 108px; height: auto; z-index: 2; transform: rotate(-8deg); filter: drop-shadow(0 0 6px rgba(255,63,176,.5)); pointer-events: none; }
-  @media (min-width: 761px) { .pin-heart { width: 72px; right: 6px; top: 96px; } }
+  .pin-heart { position: absolute; right: 6px; top: 198px; width: 68px; height: auto; z-index: 2; transform: rotate(-8deg); filter: drop-shadow(0 0 6px rgba(255,63,176,.5)); pointer-events: none; }
+  @media (min-width: 761px) { .pin-heart { width: 56px; right: 4px; top: 186px; } }
   .pbox .win.nv img { border: 1px inset #fff; }
   .win.nv video, .win.nv img { display: block; width: 100%; height: auto; }
   .l5 { left: 0%;  top: 72%; width: 15%; z-index: 8; border-radius: 50%; }
@@ -356,8 +357,9 @@
     .cols > section:last-child { padding-top: 0; }
     .navbar .hide-sm { display: none; }
     .banner img { height: 150px; }
-    .profile { grid-template-columns: 95px 1fr; }
-    .pfp { width: 95px; }
+    .profile { grid-template-columns: 148px 1fr; }
+    .pfp { width: 148px; height: auto; aspect-ratio: 1320 / 1062; object-fit: contain; }
+    .pin-heart { width: 62px; top: 206px; right: 4px; }
     .sect h3, .ctable h3, .sect h4 { font-size: 12px; }
     .contact a { min-height: 34px; }
     .comments td.who { width: 82px; }
@@ -418,7 +420,7 @@
         <img class="pin-heart" src="assets/media/pin-heart.gif" alt="" width="200" height="171">
         <div class="profile">
           <div class="pfp-col">
-            <div class="pfp-wrap"><img class="pfp" src="assets/vivi-pfp.jpg?v=3" alt="ViVi" width="500" height="500"></div>
+            <div class="pfp-wrap"><img class="pfp" src="assets/vivi-pfp.jpg?v=5" alt="ViVi" width="1320" height="1062"></div>
             <img class="online-now" src="assets/gg/online-now.jpg" alt="Online Now!" width="95" height="37">
           </div>
           <div class="info">
