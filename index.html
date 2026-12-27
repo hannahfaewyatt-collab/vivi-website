@@ -71,121 +71,140 @@
     }
   }
   </script>
-  <script>
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.documentElement.classList.add("is-booting");
-    }
-  </script>
   <noscript>
     <style>
-      #boot { display: none !important; }
-      html.is-booting, html.is-booting body { overflow: auto; }
+      .lid { transform: none !important; }
+      .intro-skip { display: none !important; }
     </style>
   </noscript>
 </head>
-<body>
-  <a class="skip" href="#channels">Skip to links</a>
+<body class="console-page">
+  <a class="skip" href="#ds-menu">Skip to DS menu</a>
+  <h1 class="sr-only">ViVi Online — electroclash and dark pop. New single fangs.</h1>
 
-  <div class="world" aria-hidden="true">
-    <div class="grain"></div>
-    <div class="scanlines"></div>
-  </div>
-  <img class="sticker st-angel" src="archive/assets/gg/angel-dream.gif" alt="" width="78" height="62">
-  <img class="sticker st-halo" src="archive/assets/media/halo.gif" alt="" width="92" height="52">
-  <img class="sticker st-skull" src="archive/assets/gg/teal-skull.gif" alt="" width="42" height="42">
-  <img class="sticker st-heart" src="archive/assets/media/pin-heart.gif" alt="" width="54" height="46">
-  <img class="sticker st-diamonds" src="archive/assets/gg/turquoise-diamonds.gif" alt="" width="72" height="72">
+  <div class="stage" id="stage">
+    <div class="scene">
+      <div class="rig-center">
+      <div class="rig" id="rig">
+        <div class="device" id="device">
+          <div class="half base">
+            <div class="clip">
+              <div class="sheet">
+                <img class="photo" src="assets/real-3ds.png" alt="Aqua teal Nintendo 3DS" width="2048" height="1152">
 
-  <div id="boot" class="boot" role="dialog" aria-modal="true" aria-label="ViVi Online 3DS boot. Tap to enter." tabindex="0">
-    <div class="ds">
-      <img class="ds-photo" src="assets/real-3ds.png" alt="Aqua teal Nintendo 3DS" width="2048" height="1152">
-      <div class="lcd top-lcd">
-        <video id="boot-video" class="boot-video" poster="assets/boot-poster.jpg" muted playsinline loop autoplay preload="auto">
-          <source src="assets/vivi-boot-wide.mp4" type="video/mp4">
-        </video>
-        <div class="lcd-scan"></div>
-        <div class="lcd-glitch"></div>
-        <img class="top-vv" src="assets/vv-logo-only-teal-transparent.png" alt="" width="180" height="180">
-      </div>
-      <div class="lcd bot-lcd">
-        <div>
-          <img class="bot-vv" src="assets/vv-logo-only-teal-transparent.png" alt="" width="120" height="120">
-          <p class="bot-status">ONLINE // PRESS START</p>
-          <p class="bot-enter">tap to enter</p>
+                <div class="lcd bot-lcd" id="ds-menu">
+                  <div class="ds-home" id="ds-home">
+                    <div class="ds-status" aria-hidden="true">
+                      <span class="wifi"><i></i><i></i><i></i></span>
+                      <time id="ds-clock">12:00</time>
+                      <span class="batt"><b></b></span>
+                    </div>
+                    <nav class="ds-grid" aria-label="ViVi Online links">
+                      <a class="tile tile-fangs" href="https://open.spotify.com/track/0QWqrYIEzzT1ttLpJmGDnh" target="_blank" rel="noopener noreferrer" aria-label="fangs on Spotify">
+                        <img src="assets/icon-spotify.png" alt="">
+                        <span>fangs</span>
+                      </a>
+                      <a class="tile" href="https://soundcloud.com/hannahhhhhhhhhhhhh" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud">
+                        <img src="assets/icon-soundcloud.png" alt="">
+                        <span class="label-full">SoundCloud</span><span class="label-short">Sound</span>
+                      </a>
+                      <a class="tile" href="https://www.youtube.com/channel/UCQceMAzH7E44PkgUksLIlAg" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                        <img src="assets/icon-youtube.png" alt="">
+                        <span class="label-full">YouTube</span><span class="label-short">YouTube</span>
+                      </a>
+                      <a class="tile" href="https://www.instagram.com/vivi___online/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <img src="assets/icon-instagram.png" alt="">
+                        <span class="label-full">Instagram</span><span class="label-short">Insta</span>
+                      </a>
+                      <a class="tile" href="https://www.tiktok.com/@vivi___online1" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                        <img src="assets/icon-tiktok.png" alt="">
+                        <span>TikTok</span>
+                      </a>
+                      <a class="tile" href="https://music.apple.com/us/album/zombie-single/6824446240?uo=4&amp;app=music&amp;at=1001lry3&amp;ct=dashboard" target="_blank" rel="noopener noreferrer" aria-label="Apple Music">
+                        <img src="assets/icon-apple-music.png" alt="">
+                        <span>Apple</span>
+                      </a>
+                      <a class="tile" href="archive/" aria-label="Archive">
+                        <img src="assets/icon-archive.png" alt="">
+                        <span>Archive</span>
+                      </a>
+                      <button class="tile tile-explore" id="explore-open" type="button" aria-label="Explore">
+                        <span class="explore-glyph" aria-hidden="true">✦</span>
+                        <span>Explore</span>
+                      </button>
+                    </nav>
+                  </div>
+
+                  <div class="ds-explore" id="ds-explore" hidden>
+                    <div class="explore-top">
+                      <button class="ds-back" id="explore-home" type="button">◀ HOME</button>
+                      <span>EXPLORE</span>
+                    </div>
+                    <a class="explore-fangs" href="https://open.spotify.com/track/0QWqrYIEzzT1ttLpJmGDnh" target="_blank" rel="noopener noreferrer">
+                      <img src="archive/assets/gg/teal-drip-fangs-clear.gif" alt="">
+                      <span>
+                        <strong>fangs</strong>
+                        <em>Listen on Spotify</em>
+                      </span>
+                    </a>
+                    <div class="gif-row" aria-hidden="true">
+                      <img src="archive/assets/gg/angel-dream.gif" alt="">
+                      <img src="archive/assets/gg/teal-skull.gif" alt="">
+                      <img src="archive/assets/gg/turquoise-diamonds.gif" alt="">
+                      <img src="archive/assets/media/pin-heart.gif" alt="">
+                    </div>
+                    <div class="explore-links">
+                      <a href="archive/">ARCHIVE</a>
+                      <a href="blog/">BLOG</a>
+                    </div>
+                  </div>
+                </div>
+
+                <button class="circle-pad" id="circle-pad" type="button" aria-label="Circle Pad. Drag or use arrow keys to pan the party video.">
+                  <span class="knob" id="knob"></span>
+                </button>
+
+                <a class="blog-bar" href="blog/">BLOG</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="half lid" id="lid">
+            <div class="lid-front">
+              <div class="clip">
+                <div class="sheet">
+                  <img class="photo" src="assets/real-3ds.png" alt="" width="2048" height="1152">
+                  <div class="lcd top-lcd">
+                    <video id="party" class="party" poster="assets/boot-poster.jpg" muted playsinline loop autoplay preload="auto">
+                      <source src="assets/vivi-boot-wide.mp4" type="video/mp4">
+                    </video>
+                    <span class="top-vv" aria-hidden="true">
+                      <img src="assets/vv-logo-only-teal-transparent.png" alt="" width="64" height="64">
+                    </span>
+                    <div class="lcd-scan" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="lid-back" aria-hidden="true">
+              <div class="outer-lid">
+                <span class="lid-shine"></span>
+                <span class="lid-cam"></span>
+                <span class="lid-cam lid-cam-b"></span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+      </div>
     </div>
+
+    <button class="reset-view" id="reset-view" type="button">RESET</button>
+    <p class="hint" id="hint">drag the black stage to tilt · circle pad pans the party</p>
   </div>
 
-  <div class="hub">
-    <header class="mast">
-      <img src="assets/vv-logo-only-teal-transparent.png" alt="ViVi Online VV emblem" width="72" height="72">
-      <h1>ViVi Online</h1>
-      <p class="sub">electroclash · dark pop · LA</p>
-    </header>
-
-    <main>
-      <a class="hero" href="https://open.spotify.com/track/0QWqrYIEzzT1ttLpJmGDnh" target="_blank" rel="noopener noreferrer">
-        <p class="kicker">NEW SINGLE // OUT NOW</p>
-        <div class="hero-row">
-          <img class="fangs-gif" src="archive/assets/gg/teal-drip-fangs-clear.gif" alt="" width="54" height="80">
-          <img class="orb" src="assets/icon-spotify.png" alt="" width="108" height="108">
-          <span>
-            <h2>fangs</h2>
-          </span>
-        </div>
-        <span class="pill">Listen to "fangs" on Spotify</span>
-      </a>
-
-      <img class="divider wire" src="archive/assets/media/barbed-wire.gif" alt="" width="220" height="64">
-
-      <nav id="channels" class="orbs" aria-label="ViVi Online links">
-        <a class="orb-link" href="https://open.spotify.com/artist/5wxNlRPBX9SxWxK39dIuNM" target="_blank" rel="noopener noreferrer">
-          <img src="assets/icon-spotify.png" alt="" width="92" height="92">
-          <span>Spotify</span>
-        </a>
-        <a class="orb-link" href="https://music.apple.com/us/album/zombie-single/6824446240?uo=4&amp;app=music&amp;at=1001lry3&amp;ct=dashboard" target="_blank" rel="noopener noreferrer">
-          <img src="assets/icon-apple-music.png" alt="" width="92" height="92">
-          <span>Apple Music</span>
-        </a>
-        <a class="orb-link" href="https://soundcloud.com/hannahhhhhhhhhhhhh" target="_blank" rel="noopener noreferrer">
-          <img src="assets/icon-soundcloud.png" alt="" width="92" height="92">
-          <span>SoundCloud</span>
-        </a>
-        <a class="orb-link" href="https://www.youtube.com/channel/UCQceMAzH7E44PkgUksLIlAg" target="_blank" rel="noopener noreferrer">
-          <img src="assets/icon-youtube.png" alt="" width="92" height="92">
-          <span>YouTube</span>
-        </a>
-        <a class="orb-link" href="https://www.instagram.com/vivi___online/" target="_blank" rel="noopener noreferrer">
-          <img src="assets/icon-instagram.png" alt="" width="92" height="92">
-          <span>Instagram</span>
-        </a>
-        <a class="orb-link" href="https://www.tiktok.com/@vivi___online1" target="_blank" rel="noopener noreferrer">
-          <img src="assets/icon-tiktok.png" alt="" width="92" height="92">
-          <span>TikTok</span>
-        </a>
-        <a class="orb-link" href="archive/">
-          <img src="assets/icon-archive.png" alt="" width="92" height="92">
-          <span>Archive</span>
-        </a>
-      </nav>
-
-      <p class="bio">ViVi Online is Hannah Fae Wyatt — electroclash, dark pop, and indie sleaze from Los Angeles. New single fangs is out now.</p>
-      <img class="divider" src="archive/assets/gg/cross-divider.gif" alt="" width="360" height="128">
-    </main>
-  </div>
-
-  <footer class="dock">
-    <div class="dock-inner">
-      <span class="badge">heaven is online.</span>
-      <a class="mail" href="mailto:vivi.online.music@gmail.com">booking</a>
-      <a class="archive-link" href="archive/">
-        <img src="assets/icon-archive.png" alt="" width="28" height="28">
-        archive
-      </a>
-      <button class="replay" id="replay" type="button">REPLAY 3DS BOOT</button>
-    </div>
-  </footer>
+  <canvas class="grain" id="grain" aria-hidden="true"></canvas>
+  <div class="halation" aria-hidden="true"></div>
 
   <script src="assets/boot.js" defer></script>
 </body>
