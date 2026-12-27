@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Blog | ViVi Online</title>
+  <meta name="description" content="Notes from ViVi Online — electroclash, dark pop, and the new single fangs from Los Angeles.">
+  <link rel="canonical" href="https://vivi-online.com/blog/">
+  <meta name="theme-color" content="#00d4c8">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Blog | ViVi Online">
+  <meta property="og:description" content="Notes from ViVi Online — electroclash, dark pop, and the new single fangs.">
+  <meta property="og:image" content="https://vivi-online.com/assets/og.jpg">
+  <meta property="og:url" content="https://vivi-online.com/blog/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blog | ViVi Online">
+  <meta name="twitter:image" content="https://vivi-online.com/assets/og.jpg">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/vv-logo-only-teal-transparent.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="blog-page">
+  <div class="halation" aria-hidden="true"></div>
+  <canvas class="grain" id="grain" aria-hidden="true"></canvas>
+  <main class="blog-wrap">
+    <span class="mark" aria-hidden="true">
+      <img src="../assets/vv-logo-only-teal-transparent.png" alt="" width="64" height="64">
+    </span>
+    <h1>BLOG</h1>
+    <a class="back" href="../">◀ BACK TO 3DS</a>
+
+    <article class="note">
+      <h2>fangs is out</h2>
+      <p>The new single is streaming now. <a href="https://open.spotify.com/track/0QWqrYIEzzT1ttLpJmGDnh" target="_blank" rel="noopener noreferrer">Listen to fangs on Spotify</a>.</p>
+    </article>
+
+    <article class="note">
+      <h2>heaven is online</h2>
+      <p>ViVi Online is Hannah Fae Wyatt — electroclash, dark pop, and indie sleaze from Los Angeles. Booking: <a href="mailto:vivi.online.music@gmail.com">vivi.online.music@gmail.com</a>.</p>
+    </article>
+
+    <article class="note">
+      <h2>the old site</h2>
+      <p>The MySpace archive still lives at <a href="../archive/">/archive/</a>.</p>
+    </article>
+  </main>
+  <script>
+    (function () {
+      var grain = document.getElementById("grain");
+      if (!grain) return;
+      var ctx = grain.getContext("2d");
+      function draw() {
+        var w = grain.width = Math.max(1, Math.floor(window.innerWidth / 2));
+        var h = grain.height = Math.max(1, Math.floor(window.innerHeight / 2));
+        var img = ctx.createImageData(w, h);
+        for (var i = 0; i < img.data.length; i += 4) {
+          var v = (Math.random() * 255) | 0;
+          img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+          img.data[i + 3] = 24;
+        }
+        ctx.putImageData(img, 0, 0);
+        setTimeout(draw, 80);
+      }
+      draw();
+    })();
+  </script>
+</body>
+</html>

@@ -1,19 +1,19 @@
-# Vivi Website
+# ViVi Online
 
-The Vivi website project.
+Official site for **ViVi Online** (Hannah Fae Wyatt) — electroclash, dark pop, and indie sleaze from Los Angeles.
 
-## Open in Claude Code
+## Live pages
 
-From an Ubuntu terminal, type:
+- `/` — current site: aqua handheld boot sequence, then the Frutiger Aero channel hub
+- `/links/` — redirects to `/` so existing Instagram bio links keep working
+- `/archive/` — the previous MySpace-style site, preserved intact
 
-```
-Vivi
-```
+## Edit links
 
-This runs `cd ~/vivi && claude --dangerously-skip-permissions` (the shortcut is defined in `~/.bashrc`).
+Streaming and social URLs live as static anchors in `index.html`, so crawlers and instant loads can see them without JavaScript.
 
-## Link in bio (`/links`)
+## Hosting
 
-`links/index.html` is a free, MySpace-style link-in-bio page for Instagram.
-Edit the `LINKS` list near the bottom of the file and paste in real URLs (buttons with an empty `url` are hidden).
-Once the site is hosted, use `https://<your-domain>/links/` as the Instagram bio link.
+GitHub Pages deploys from `main` via `.github/workflows/pages.yml`.
+
+The custom domain is `vivi-online.com`. The deployed root includes a `CNAME` file with that hostname, and canonical, Open Graph, sitemap, and robots URLs use `https://vivi-online.com/`.
