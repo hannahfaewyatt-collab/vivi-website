@@ -3,18 +3,6 @@
   const login = document.getElementById("login");
   if (login) login.textContent = new Date().toLocaleDateString("en-US");
 
-  const fangsSpotify = document.querySelector(".cta-spotify");
-  if (fangsSpotify) {
-    let glowTimer = 0;
-    const flashGlow = () => {
-      fangsSpotify.classList.add("is-glow");
-      clearTimeout(glowTimer);
-      glowTimer = setTimeout(() => fangsSpotify.classList.remove("is-glow"), 500);
-    };
-    fangsSpotify.addEventListener("pointerdown", flashGlow);
-    fangsSpotify.addEventListener("click", flashGlow);
-  }
-
   const songPlayer = ({ wave: waveId, box, play, audio, cur, dur, seconds, start, name, peaks }) => {
     const wave = document.getElementById(waveId);
     if (!wave) return;
@@ -231,9 +219,9 @@
       await loadYT();
       yt = new YT.Player("ytcover", {
         host: "https://www.youtube-nocookie.com", width: "100%", height: "100%", videoId: SONGS[0].id,
-        playerVars: { autoplay: 1, controls: 0, disablekb: 1, playsinline: 1, rel: 0, iv_load_policy: 3 },
+        playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, playsinline: 1, rel: 0, iv_load_policy: 3 },
         events: {
-          onReady: () => { ready = true; yt.getIframe().title = "ViVi Online music player"; yt.setVolume(+vol.value); yt.playVideo(); },
+          onReady: () => { ready = true; yt.getIframe().title = "ViVi Online music player"; yt.mute(); yt.setVolume(+vol.value); yt.playVideo(); },
           onStateChange: ({ data }) => {
             playing = data === 1;
             play.textContent = playing ? "❚❚" : "▶";
@@ -255,6 +243,7 @@
       mute.setAttribute("aria-label", on ? "Unmute" : "Mute"); if (on) yt.mute(); else yt.unMute();
     });
     vol.addEventListener("input", () => { if (ready) yt.setVolume(+vol.value); });
+    boot();
   }
 
   const mv = document.getElementById("mv");

@@ -1,4 +1,4 @@
-/* Shared ViVi Online behavior: looping media, reduced motion, footer mark. */
+/* Shared ViVi Online behavior: looping media, reduced motion. */
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const yr = document.getElementById("yr");
@@ -64,42 +64,6 @@
     }, { rootMargin: "180px 0px", threshold: 0.01 });
     io.observe(video);
   });
-
-  const logo = document.getElementById("wlogo");
-  if (logo) {
-    const ctx = logo.getContext("2d");
-    const img = new Image();
-    const N = 44;
-    img.onload = () => {
-      ctx.drawImage(img, 0, 0, N, N);
-      if (reduce) return;
-      const src = ctx.getImageData(0, 0, N, N).data;
-      const px = [];
-      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-        const i = (y * N + x) * 4;
-        if (src[i + 3]) px.push({ x, y, c: `rgba(${src[i]},${src[i + 1]},${src[i + 2]},`, a: src[i + 3] / 255, t: Math.random() * .5 + y / N * .2, dx: Math.random() * 14 - 7, dy: -4 - Math.random() * 12 });
-      }
-      const HOLD = 2200, OUT = 1300, GONE = 500, BACK = 1300, ALL = HOLD + OUT + GONE + BACK;
-      let last = -1, timer = 0;
-      const draw = () => {
-        const t = performance.now() % ALL;
-        const p = t < HOLD ? 0 : t < HOLD + OUT ? (t - HOLD) / OUT : t < HOLD + OUT + GONE ? 1 : 1 - (t - HOLD - OUT - GONE) / BACK;
-        if (p === last) return;
-        last = p; ctx.clearRect(0, 0, N, N);
-        for (const q of px) {
-          const k = Math.min(1, Math.max(0, (p - q.t) / .3));
-          if (k === 1) continue;
-          ctx.fillStyle = q.c + q.a * (k > .66 ? .35 : k > .33 ? .7 : 1) + ")";
-          ctx.fillRect(Math.round(q.x + q.dx * k), Math.round(q.y + q.dy * k), 1, 1);
-        }
-      };
-      new IntersectionObserver(([en]) => {
-        clearInterval(timer);
-        if (en.isIntersecting) timer = setInterval(draw, 70);
-      }).observe(logo);
-    };
-    img.src = "/assets/media/w-logo-teal.png";
-  }
 
   const wings = document.getElementById("wings");
   if (wings) {
