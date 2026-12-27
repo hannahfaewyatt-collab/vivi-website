@@ -9,7 +9,6 @@ The homepage lives at `/`. Instagram and TikTok bio links that still point at `/
 - `/` homepage
 - `/music/` FANGS and ZOMBIE
 - `/shows/` live dates
-- `/epk/` press kit
 - `/links/` redirects to `/`
 
 ## Guestbook
