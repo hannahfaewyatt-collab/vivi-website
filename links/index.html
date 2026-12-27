@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-66W5H2P6KW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-66W5H2P6KW');
+</script>
 <title>ViVi's Space | ViVi music: FANGS, ZOMBIE &amp; all links</title>
 <link rel="canonical" href="https://vivi-online.com/links/">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
@@ -1167,6 +1175,39 @@
       clearInterval(timer);
       if (en.isIntersecting) timer = setInterval(() => paint(++f), 110);
     }).observe(cv);
+  })();
+</script>
+<script>
+  /* GA4: outbound taps + guestbook submits. Does not change links, forms, or animations. */
+  (() => {
+    const track = (name, params) => { if (typeof gtag === "function") gtag("event", name, params); };
+    const labelFor = a => {
+      const aria = (a.getAttribute("aria-label") || "").trim();
+      if (aria) return aria;
+      const title = (a.getAttribute("title") || "").trim();
+      if (title) return title;
+      const text = (a.innerText || a.textContent || "").replace(/\s+/g, " ").trim();
+      if (text) return text.slice(0, 120);
+      try { return new URL(a.href, location.href).hostname; } catch { return a.getAttribute("href") || ""; }
+    };
+    const outboundUrl = a => {
+      const raw = a.getAttribute("href") || "";
+      if (!raw || raw.charAt(0) === "#" || raw.indexOf("javascript:") === 0) return "";
+      if (raw.indexOf("mailto:") === 0 || raw.indexOf("tel:") === 0) return a.href || raw;
+      try {
+        const u = new URL(a.href, location.href);
+        return u.origin === location.origin ? "" : u.href;
+      } catch { return ""; }
+    };
+    document.addEventListener("click", e => {
+      const a = e.target.closest && e.target.closest("a[href]");
+      if (!a) return;
+      const url = outboundUrl(a);
+      if (!url) return;
+      track("outbound_click", { link_label: labelFor(a), link_url: url, transport_type: "beacon" });
+    }, true);
+    const gb = document.getElementById("gbform");
+    if (gb) gb.addEventListener("submit", () => track("guestbook_submit", { form_name: "guestbook" }));
   })();
 </script>
 </body>
