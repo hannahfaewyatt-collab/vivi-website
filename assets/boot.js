@@ -1,7 +1,9 @@
 (function () {
   var stage = document.getElementById("stage");
   var rig = document.getElementById("rig");
+  var device = document.getElementById("device");
   var lid = document.getElementById("lid");
+  var topLcd = document.getElementById("top-lcd");
   var party = document.getElementById("party");
   var club = document.getElementById("club");
   var gif = document.getElementById("explore-gif");
@@ -31,6 +33,8 @@
   var targetY = 0;
   var introDone = false;
   var exploring = false;
+  var homeTimers = [];
+  var glitchTimer = null;
 
   var panX = 0;
   var panY = 0;
@@ -179,36 +183,105 @@
     syncPlayer();
   }
 
+  function playVideo(video) {
+    if (!video) return;
+    var play = video.play();
+    if (play && play.catch) play.catch(function () {});
+  }
+
+  function playBoth() {
+    playVideo(party);
+    playVideo(club);
+  }
+
+  function clearHomeLoop() {
+    for (var i = 0; i < homeTimers.length; i++) window.clearTimeout(homeTimers[i]);
+    homeTimers = [];
+    if (glitchTimer) {
+      window.clearTimeout(glitchTimer);
+      glitchTimer = null;
+    }
+    if (topLcd) topLcd.classList.remove("is-glitching");
+  }
+
+  function later(ms, fn) {
+    homeTimers.push(window.setTimeout(fn, ms));
+  }
+
+  function pulseGlitch() {
+    if (!topLcd || reduce || exploring) return;
+    topLcd.classList.remove("is-glitching");
+    void topLcd.offsetWidth;
+    topLcd.classList.add("is-glitching");
+    if (glitchTimer) window.clearTimeout(glitchTimer);
+    glitchTimer = window.setTimeout(function () {
+      if (topLcd) topLcd.classList.remove("is-glitching");
+      glitchTimer = null;
+    }, 740);
+  }
+
+  function runHomeLoop() {
+    clearHomeLoop();
+    if (exploring || !topLcd) return;
+    topLcd.classList.remove("is-explore");
+    topLcd.classList.remove("is-gaming");
+    playBoth();
+    later(1900, pulseGlitch);
+    later(3600, function () {
+      if (exploring || !topLcd) return;
+      pulseGlitch();
+      topLcd.classList.add("is-gaming");
+      later(1500, function () {
+        if (exploring || !topLcd) return;
+        pulseGlitch();
+        topLcd.classList.remove("is-gaming");
+        later(900, runHomeLoop);
+      });
+    });
+  }
+
+  function fillDevice() {
+    if (!device) return;
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    var width = Math.min((vw * 0.97) / 0.4497, (vh * 0.96) / 0.4731);
+    device.style.setProperty("--device-fill", width.toFixed(1) + "px");
+    document.documentElement.classList.add("is-filled");
+  }
+
   function showParty() {
     exploring = false;
-    if (club) {
-      club.pause();
-      club.hidden = true;
+    if (topLcd) {
+      topLcd.classList.remove("is-explore");
+      topLcd.classList.remove("is-gaming");
     }
     if (gif) gif.hidden = true;
     if (partyVv) partyVv.hidden = false;
-    if (party) {
-      party.hidden = false;
-      var play = party.play();
-      if (play && play.catch) play.catch(function () {});
-    }
+    playBoth();
+    runHomeLoop();
   }
 
   function showClub() {
     exploring = true;
-    if (party) party.pause();
-    if (party) party.hidden = true;
-    if (club) {
-      club.hidden = false;
-      var play = club.play();
-      if (play && play.catch) play.catch(function () {});
+    clearHomeLoop();
+    if (topLcd) {
+      topLcd.classList.remove("is-gaming");
+      topLcd.classList.add("is-explore");
     }
+    playBoth();
     if (gif) gif.hidden = false;
     if (partyVv) partyVv.hidden = true;
   }
 
+  function clearZoom() {
+    if (!bot || !zoom) return;
+    bot.classList.remove("is-zoomed");
+    zoom.style.transformOrigin = "50% 50%";
+  }
+
   function enterExplore() {
     if (!home || !explore) return;
+    clearZoom();
     home.hidden = true;
     explore.hidden = false;
     showClub();
@@ -217,6 +290,7 @@
 
   function leaveExplore() {
     stopFangs();
+    clearZoom();
     if (explore) explore.hidden = true;
     if (home) home.hidden = false;
     showParty();
@@ -232,6 +306,7 @@
     rotY = 0;
     applyRig();
     document.documentElement.classList.add("is-open");
+    fillDevice();
   }
 
   function controlAt(x, y, slop) {
@@ -348,10 +423,11 @@
     zoom.style.transformOrigin = x.toFixed(2) + "% " + y.toFixed(2) + "%";
   }
 
-  if (party) {
-    var playParty = party.play();
-    if (playParty && playParty.catch) playParty.catch(function () {});
-  }
+  playBoth();
+  runHomeLoop();
+  window.addEventListener("resize", function () {
+    if (introDone) fillDevice();
+  });
 
   loadFangsBlob();
   tickClock();
@@ -369,7 +445,7 @@
 
   var routed = null;
   function interactiveTarget(el) {
-    return el && el.closest && el.closest("a, button, input, .circle-pad, .tile, .ds-back, .blog-bar");
+    return el && el.closest && el.closest("a, button, input, .circle-pad, .tile, .ds-back, .blog-bar, .archive-bar");
   }
   function overPad(x, y) {
     if (!pad) return false;
@@ -528,11 +604,13 @@
 
   if (fineHover && bot && zoom) {
     bot.addEventListener("pointerenter", function (e) {
+      if (exploring) return;
       if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
       bot.classList.add("is-zoomed");
       trackZoom(e);
     });
     bot.addEventListener("pointermove", function (e) {
+      if (exploring) return;
       if ((e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") || !bot.classList.contains("is-zoomed")) return;
       trackZoom(e);
     });

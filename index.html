@@ -38,7 +38,10 @@
   <link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet">
   <link rel="preload" href="assets/real-3ds.png" as="image">
   <link rel="preload" href="assets/vivi-boot-wide.mp4" as="video" type="video/mp4">
+  <link rel="preload" href="assets/explore-club.mp4" as="video" type="video/mp4">
   <link rel="preload" href="assets/icon-explore.png" as="image">
+  <link rel="preload" href="assets/blog-snipelol.gif" as="image">
+  <link rel="preload" href="archive/assets/vivi-pfp.jpg" as="image">
   <link rel="stylesheet" href="assets/site.css">
 
   <script type="application/ld+json">
@@ -113,8 +116,8 @@
                         <img src="assets/icon-youtube.png" alt="">
                         <span class="label-full">YouTube</span><span class="label-short">YouTube</span>
                       </a>
-                      <a class="tile" href="https://www.instagram.com/vivi___online/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                        <img src="assets/icon-instagram.png" alt="">
+                      <a class="tile tile-photo" href="https://www.instagram.com/vivi___online/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <img src="archive/assets/vivi-pfp.jpg" alt="">
                         <span class="label-full">Instagram</span><span class="label-short">Insta</span>
                       </a>
                       <a class="tile" href="https://www.tiktok.com/@vivi___online1" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
@@ -125,9 +128,9 @@
                         <img src="assets/icon-apple-music.png" alt="">
                         <span>Apple</span>
                       </a>
-                      <a class="tile" href="archive/" aria-label="Archive">
-                        <img src="assets/icon-archive.png" alt="">
-                        <span>Archive</span>
+                      <a class="tile tile-gif" href="blog/" aria-label="Blog">
+                        <img src="assets/blog-snipelol.gif" alt="">
+                        <span>Blog</span>
                       </a>
                       <button class="tile tile-explore" id="explore-open" type="button" aria-label="Explore">
                         <img src="assets/icon-explore.png" alt="">
@@ -161,10 +164,10 @@
                 </div>
 
                 <button class="circle-pad" id="circle-pad" type="button" aria-label="Circle Pad. Drag or use arrow keys to pan the party video.">
-                  <span class="knob" id="knob"></span>
+                  <span class="knob" id="knob"><span class="drag-label">DRAG</span></span>
                 </button>
 
-                <a class="blog-bar" href="blog/">BLOG</a>
+                <a class="blog-bar archive-bar" href="archive/">ARCHIVE</a>
               </div>
             </div>
           </div>
@@ -174,13 +177,15 @@
               <div class="clip">
                 <div class="sheet">
                   <img class="photo" src="assets/real-3ds.png" alt="" width="2048" height="1152">
-                  <div class="lcd top-lcd">
-                    <video id="party" class="party" poster="assets/boot-poster.jpg" muted playsinline loop autoplay preload="auto">
-                      <source src="assets/vivi-boot-wide.mp4" type="video/mp4">
-                    </video>
-                    <video id="club" class="party" muted playsinline loop preload="auto" hidden>
-                      <source src="assets/explore-club.mp4" type="video/mp4">
-                    </video>
+                  <div class="lcd top-lcd" id="top-lcd">
+                    <div class="screen-feed" id="screen-feed">
+                      <video id="party" class="party" poster="assets/boot-poster.jpg" muted playsinline loop autoplay preload="auto">
+                        <source src="assets/vivi-boot-wide.mp4" type="video/mp4">
+                      </video>
+                      <video id="club" class="party club-feed" muted playsinline loop autoplay preload="auto">
+                        <source src="assets/explore-club.mp4" type="video/mp4">
+                      </video>
+                    </div>
                     <img class="party-vv" id="party-vv" src="assets/vv-halation-teal-transparent.png" alt="">
                     <img class="explore-gif" id="explore-gif" src="archive/assets/gg/teal-drip-fangs-clear.gif" alt="" hidden>
                   </div>
