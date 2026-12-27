@@ -2,7 +2,10 @@
   var stage = document.getElementById("stage");
   var rig = document.getElementById("rig");
   var lid = document.getElementById("lid");
-  var video = document.getElementById("party");
+  var party = document.getElementById("party");
+  var club = document.getElementById("club");
+  var gif = document.getElementById("explore-gif");
+  var partyVv = document.getElementById("party-vv");
   var pad = document.getElementById("circle-pad");
   var knob = document.getElementById("knob");
   var resetBtn = document.getElementById("reset-view");
@@ -11,16 +14,23 @@
   var exploreHome = document.getElementById("explore-home");
   var home = document.getElementById("ds-home");
   var explore = document.getElementById("ds-explore");
+  var bot = document.getElementById("ds-menu");
+  var zoom = document.getElementById("ds-zoom");
   var grain = document.getElementById("grain");
+  var audio = document.getElementById("fangs-audio");
+  var toggle = document.getElementById("fangs-toggle");
+  var seek = document.getElementById("fangs-seek");
+  var timeEl = document.getElementById("fangs-time");
+  var eq = document.getElementById("fangs-eq");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fineHover = true;
 
   var rotX = 0;
   var rotY = 0;
   var targetX = 0;
   var targetY = 0;
-  var ambient = true;
-  var open = false;
   var introDone = false;
+  var exploring = false;
 
   var panX = 0;
   var panY = 0;
@@ -29,7 +39,16 @@
   var padActive = false;
   var keys = { x: 0, y: 0 };
 
+  var audioCtx = null;
+  var analyser = null;
+  var freq = null;
+  var seeking = false;
+
   function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+
+  function activeVideo() {
+    return exploring && club ? club : party;
+  }
 
   function applyRig() {
     if (!rig) return;
@@ -37,12 +56,15 @@
   }
 
   function applyVideo() {
+    var video = activeVideo();
     if (!video) return;
     var tiltX = panY * -0.7;
     var tiltY = panX * 0.85;
-    video.style.transform =
+    var transform =
       "translate(-50%, -50%) translate(" + panX.toFixed(2) + "%, " + panY.toFixed(2) + "%) scale(1.18) rotateX(" +
       tiltX.toFixed(2) + "deg) rotateY(" + tiltY.toFixed(2) + "deg)";
+    if (party) party.style.transform = transform;
+    if (club) club.style.transform = transform;
   }
 
   function setKnob(nx, ny) {
@@ -60,27 +82,169 @@
     clock.textContent = (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
   }
 
+  function fmt(sec) {
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    var m = Math.floor(sec / 60);
+    var s = Math.floor(sec % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function syncPlayer() {
+    if (!audio) return;
+    var dur = audio.duration;
+    var cur = audio.currentTime || 0;
+    if (timeEl) timeEl.textContent = fmt(cur) + " / " + fmt(dur);
+    if (seek && !seeking && isFinite(dur) && dur > 0) {
+      seek.value = String(Math.round((cur / dur) * 1000));
+    }
+    if (toggle) {
+      var paused = audio.paused;
+      toggle.textContent = paused ? "▶" : "❚❚";
+      toggle.setAttribute("aria-label", paused ? "Play fangs" : "Pause fangs");
+    }
+    if (explore) explore.classList.toggle("is-playing", !audio.paused);
+  }
+
+  function ensureGraph() {
+    if (!audio || audioCtx) return;
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    try {
+      audioCtx = new Ctx();
+      var src = audioCtx.createMediaElementSource(audio);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 64;
+      src.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      freq = new Uint8Array(analyser.frequencyBinCount);
+    } catch (err) {
+      audioCtx = null;
+      analyser = null;
+    }
+  }
+
+  function drawEq() {
+    if (!eq || !analyser || !freq || !audio || audio.paused) return;
+    analyser.getByteFrequencyData(freq);
+    var bars = eq.children;
+    for (var i = 0; i < bars.length; i++) {
+      var v = freq[i + 1] || 0;
+      bars[i].style.height = Math.max(16, Math.round((v / 255) * 100)) + "%";
+    }
+  }
+
+  var fangsBlob = null;
+  var fangsFetch = null;
+  function loadFangsBlob() {
+    if (fangsBlob || fangsFetch || !window.fetch) return fangsFetch;
+    fangsFetch = fetch("assets/fangs.mp3").then(function (res) { return res.blob(); }).then(function (blob) {
+      fangsBlob = URL.createObjectURL(blob);
+      return fangsBlob;
+    }).catch(function () { fangsFetch = null; });
+    return fangsFetch;
+  }
+
+  function playFangs() {
+    if (!audio) return;
+    ensureGraph();
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    function start() {
+      var play = audio.play();
+      if (play && play.catch) play.catch(function () {});
+      syncPlayer();
+    }
+    if (fangsBlob) {
+      if (audio.src !== fangsBlob) audio.src = fangsBlob;
+      start();
+      return;
+    }
+    start();
+    var pending = loadFangsBlob();
+    if (pending) {
+      pending.then(function () {
+        if (!exploring || !fangsBlob) return;
+        var at = audio.currentTime || 0;
+        var wasPaused = audio.paused;
+        audio.src = fangsBlob;
+        audio.currentTime = at;
+        if (!wasPaused) start();
+      });
+    }
+  }
+
+  function stopFangs() {
+    if (!audio) return;
+    audio.pause();
+    try { audio.currentTime = 0; } catch (err) {}
+    syncPlayer();
+  }
+
+  function showParty() {
+    exploring = false;
+    if (club) {
+      club.pause();
+      club.hidden = true;
+    }
+    if (gif) gif.hidden = true;
+    if (partyVv) partyVv.hidden = false;
+    if (party) {
+      party.hidden = false;
+      var play = party.play();
+      if (play && play.catch) play.catch(function () {});
+    }
+  }
+
+  function showClub() {
+    exploring = true;
+    if (party) party.pause();
+    if (party) party.hidden = true;
+    if (club) {
+      club.hidden = false;
+      var play = club.play();
+      if (play && play.catch) play.catch(function () {});
+    }
+    if (gif) gif.hidden = false;
+    if (partyVv) partyVv.hidden = true;
+  }
+
+  function enterExplore() {
+    if (!home || !explore) return;
+    home.hidden = true;
+    explore.hidden = false;
+    showClub();
+    playFangs();
+  }
+
+  function leaveExplore() {
+    stopFangs();
+    if (explore) explore.hidden = true;
+    if (home) home.hidden = false;
+    showParty();
+  }
+
   function finishIntro() {
     if (introDone) return;
     introDone = true;
-    open = true;
     if (lid) lid.classList.add("is-open");
     targetX = 0;
     targetY = 0;
+    rotX = 0;
+    rotY = 0;
+    applyRig();
     document.documentElement.classList.add("is-open");
   }
 
   function controlAt(x, y, slop) {
-    var nodes = document.querySelectorAll("a, button");
+    var nodes = document.querySelectorAll("a, button, input");
     var best = null;
     var bestArea = Infinity;
-    var pad = slop || 0;
+    var padSlop = slop || 0;
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
       if (el.closest("[hidden]")) continue;
       var r = el.getBoundingClientRect();
       if (r.width < 2 || r.height < 2) continue;
-      if (x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad) {
+      if (x >= r.left - padSlop && x <= r.right + padSlop && y >= r.top - padSlop && y <= r.bottom + padSlop) {
         var area = r.width * r.height;
         if (area < bestArea) {
           best = el;
@@ -108,35 +272,28 @@
       finishIntro();
       return;
     }
-    rotY = -8;
-    rotX = 6;
-    targetY = -8;
-    targetX = 6;
+    rotY = -12;
+    rotX = 8;
+    targetY = 18;
+    targetX = -6;
     applyRig();
     window.setTimeout(function () {
-      targetY = 22;
-      targetX = -8;
-    }, 700);
-    window.setTimeout(function () {
-      if (lid) lid.classList.add("is-open");
-      document.documentElement.classList.add("is-open");
       targetY = 0;
       targetX = 0;
-    }, 2100);
-    window.setTimeout(finishIntro, 3700);
+    }, 180);
+    window.setTimeout(finishIntro, 960);
   }
 
-  function loop(t) {
-    if (!reduce && ambient && introDone && !stage.classList.contains("is-dragging")) {
-      var ax = Math.sin(t / 1400) * 2.2;
-      var ay = Math.cos(t / 1800) * 3.2;
-      rotX += ((targetX + ax) - rotX) * 0.06;
-      rotY += ((targetY + ay) - rotY) * 0.06;
-    } else {
-      rotX += (targetX - rotX) * 0.12;
-      rotY += (targetY - rotY) * 0.12;
+  function loop() {
+    if (!introDone) {
+      rotX += (targetX - rotX) * 0.18;
+      rotY += (targetY - rotY) * 0.18;
+      applyRig();
+    } else if (rotX !== 0 || rotY !== 0) {
+      rotX = 0;
+      rotY = 0;
+      applyRig();
     }
-    applyRig();
 
     var wantX = padActive ? panTX : keys.x;
     var wantY = padActive ? panTY : keys.y;
@@ -150,6 +307,7 @@
     panY += (wantY - panY) * 0.18;
     applyVideo();
     if (!padActive) setKnob(panX / 7.2, panY / 7.2);
+    drawEq();
 
     requestAnimationFrame(loop);
   }
@@ -173,24 +331,35 @@
         data[i] = v;
         data[i + 1] = v;
         data[i + 2] = v;
-        data[i + 3] = 118;
+        data[i + 3] = 24;
       }
       ctx.putImageData(img, 0, 0);
-      if (!reduce) window.setTimeout(draw, 70);
+      if (!reduce) window.setTimeout(draw, 90);
     }
     draw();
   }
 
-  if (video) {
-    var play = video.play();
-    if (play && play.catch) play.catch(function () {});
+  function trackZoom(e) {
+    if (!bot || !zoom) return;
+    var r = bot.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return;
+    var x = clamp((e.clientX - r.left) / r.width, 0, 1) * 100;
+    var y = clamp((e.clientY - r.top) / r.height, 0, 1) * 100;
+    zoom.style.transformOrigin = x.toFixed(2) + "% " + y.toFixed(2) + "%";
   }
 
+  if (party) {
+    var playParty = party.play();
+    if (playParty && playParty.catch) playParty.catch(function () {});
+  }
+
+  loadFangsBlob();
   tickClock();
   window.setInterval(tickClock, 15000);
   startIntro();
   startGrain();
   requestAnimationFrame(loop);
+  syncPlayer();
 
   if (stage) {
     stage.addEventListener("click", function () {
@@ -198,10 +367,9 @@
     });
   }
 
-  var drag = null;
   var routed = null;
   function interactiveTarget(el) {
-    return el && el.closest && el.closest("a, button, .circle-pad, .tile, .ds-back, .blog-bar");
+    return el && el.closest && el.closest("a, button, input, .circle-pad, .tile, .ds-back, .blog-bar");
   }
   function overPad(x, y) {
     if (!pad) return false;
@@ -229,31 +397,13 @@
         routed = { id: e.pointerId, kind: "control", el: control, native: interactiveTarget(e.target) };
         return;
       }
-      if (interactiveTarget(e.target)) return;
-      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, rx: targetX, ry: targetY };
-      ambient = false;
-      stage.classList.add("is-dragging");
-      stage.setPointerCapture(e.pointerId);
     });
     stage.addEventListener("pointermove", function (e) {
       if (padActive && routed && routed.kind === "pad" && e.pointerId === routed.id) {
         padFromEvent(e);
-        return;
       }
-      if (drag && e.pointerId === drag.id) {
-        targetY = clamp(drag.ry + (e.clientX - drag.x) * 0.18, -28, 28);
-        targetX = clamp(drag.rx - (e.clientY - drag.y) * 0.14, -18, 18);
-        return;
-      }
-      if (!introDone || drag || padActive || reduce) return;
-      if (controlAt(e.clientX, e.clientY, 8) || overPad(e.clientX, e.clientY)) return;
-      var nx = (e.clientX / window.innerWidth - 0.5) * 2;
-      var ny = (e.clientY / window.innerHeight - 0.5) * 2;
-      targetY = nx * 7;
-      targetX = ny * -5;
-      ambient = false;
     });
-    function endDrag(e) {
+    function endPointer(e) {
       if (routed && (!e || e.pointerId === routed.id)) {
         if (routed.kind === "pad") {
           padActive = false;
@@ -265,28 +415,19 @@
         }
         routed = null;
       }
-      if (!drag || (e && e.pointerId !== drag.id)) return;
-      drag = null;
-      stage.classList.remove("is-dragging");
-      ambient = true;
     }
-    stage.addEventListener("pointerup", endDrag);
-    stage.addEventListener("pointercancel", endDrag);
-    stage.addEventListener("pointerleave", function () {
-      if (!drag && !padActive) {
-        targetX = 0;
-        targetY = 0;
-        ambient = true;
-      }
-    });
+    stage.addEventListener("pointerup", endPointer);
+    stage.addEventListener("pointercancel", endPointer);
   }
 
   if (resetBtn) {
     resetBtn.addEventListener("click", function (e) {
       e.stopPropagation();
-      targetX = 0;
-      targetY = 0;
-      ambient = true;
+      finishIntro();
+      panTX = 0;
+      panTY = 0;
+      keys.x = 0;
+      keys.y = 0;
     });
   }
 
@@ -341,18 +482,63 @@
     if (k === "arrowup" || k === "w" || k === "arrowdown" || k === "s") keys.y = 0;
   });
 
-  if (exploreOpen && explore && home) {
+  if (exploreOpen) {
     exploreOpen.addEventListener("click", function (e) {
       e.stopPropagation();
-      home.hidden = true;
-      explore.hidden = false;
+      enterExplore();
     });
   }
-  if (exploreHome && explore && home) {
+  if (exploreHome) {
     exploreHome.addEventListener("click", function (e) {
       e.stopPropagation();
-      explore.hidden = true;
-      home.hidden = false;
+      leaveExplore();
+    });
+  }
+  if (toggle && audio) {
+    toggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (audio.paused) playFangs();
+      else {
+        audio.pause();
+        syncPlayer();
+      }
+    });
+  }
+  if (seek && audio) {
+    seek.addEventListener("pointerdown", function () { seeking = true; });
+    seek.addEventListener("input", function () {
+      var dur = audio.duration;
+      if (!isFinite(dur) || dur <= 0) return;
+      audio.currentTime = (Number(seek.value) / 1000) * dur;
+      syncPlayer();
+    });
+    seek.addEventListener("change", function () { seeking = false; });
+    seek.addEventListener("pointerup", function () { seeking = false; });
+  }
+  if (audio) {
+    audio.addEventListener("timeupdate", syncPlayer);
+    audio.addEventListener("loadedmetadata", syncPlayer);
+    audio.addEventListener("play", syncPlayer);
+    audio.addEventListener("pause", syncPlayer);
+    audio.addEventListener("ended", function () {
+      audio.currentTime = 0;
+      syncPlayer();
+    });
+  }
+
+  if (fineHover && bot && zoom) {
+    bot.addEventListener("pointerenter", function (e) {
+      if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      bot.classList.add("is-zoomed");
+      trackZoom(e);
+    });
+    bot.addEventListener("pointermove", function (e) {
+      if ((e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") || !bot.classList.contains("is-zoomed")) return;
+      trackZoom(e);
+    });
+    bot.addEventListener("pointerleave", function () {
+      bot.classList.remove("is-zoomed");
+      zoom.style.transformOrigin = "50% 50%";
     });
   }
 })();

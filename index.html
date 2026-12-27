@@ -36,9 +36,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet">
-  <link rel="preload" href="assets/vv-logo-only-teal-transparent.png" as="image">
   <link rel="preload" href="assets/real-3ds.png" as="image">
   <link rel="preload" href="assets/vivi-boot-wide.mp4" as="video" type="video/mp4">
+  <link rel="preload" href="assets/icon-explore.png" as="image">
   <link rel="stylesheet" href="assets/site.css">
 
   <script type="application/ld+json">
@@ -93,6 +93,7 @@
                 <img class="photo" src="assets/real-3ds.png" alt="Aqua teal Nintendo 3DS" width="2048" height="1152">
 
                 <div class="lcd bot-lcd" id="ds-menu">
+                  <div class="ds-zoom" id="ds-zoom">
                   <div class="ds-home" id="ds-home">
                     <div class="ds-status" aria-hidden="true">
                       <span class="wifi"><i></i><i></i><i></i></span>
@@ -129,34 +130,33 @@
                         <span>Archive</span>
                       </a>
                       <button class="tile tile-explore" id="explore-open" type="button" aria-label="Explore">
-                        <span class="explore-glyph" aria-hidden="true">✦</span>
+                        <img src="assets/icon-explore.png" alt="">
                         <span>Explore</span>
                       </button>
                     </nav>
                   </div>
 
                   <div class="ds-explore" id="ds-explore" hidden>
-                    <div class="explore-top">
-                      <button class="ds-back" id="explore-home" type="button">◀ HOME</button>
-                      <span>EXPLORE</span>
+                    <div class="player-top">
+                      <button class="ds-back" id="explore-home" type="button">◀ BACK</button>
+                      <span>MP3</span>
                     </div>
-                    <a class="explore-fangs" href="https://open.spotify.com/track/0QWqrYIEzzT1ttLpJmGDnh" target="_blank" rel="noopener noreferrer">
-                      <img src="archive/assets/gg/teal-drip-fangs-clear.gif" alt="">
-                      <span>
-                        <strong>fangs</strong>
-                        <em>Listen on Spotify</em>
-                      </span>
-                    </a>
-                    <div class="gif-row" aria-hidden="true">
-                      <img src="archive/assets/gg/angel-dream.gif" alt="">
-                      <img src="archive/assets/gg/teal-skull.gif" alt="">
-                      <img src="archive/assets/gg/turquoise-diamonds.gif" alt="">
-                      <img src="archive/assets/media/pin-heart.gif" alt="">
+                    <p class="player-title">ViVi Online — fangs</p>
+                    <div class="eq" id="fangs-eq" aria-hidden="true">
+                      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
                     </div>
-                    <div class="explore-links">
-                      <a href="archive/">ARCHIVE</a>
-                      <a href="blog/">BLOG</a>
+                    <div class="player-row">
+                      <button class="player-toggle" id="fangs-toggle" type="button" aria-label="Pause fangs">❚❚</button>
+                      <label class="player-seek-wrap">
+                        <span class="sr-only">Seek fangs</span>
+                        <input class="player-seek" id="fangs-seek" type="range" min="0" max="1000" value="0" step="1">
+                      </label>
                     </div>
+                    <div class="player-meta">
+                      <time id="fangs-time">0:00 / 2:20</time>
+                      <a class="player-spotify" href="https://open.spotify.com/track/0QWqrYIEzzT1ttLpJmGDnh" target="_blank" rel="noopener noreferrer">Spotify</a>
+                    </div>
+                  </div>
                   </div>
                 </div>
 
@@ -178,10 +178,11 @@
                     <video id="party" class="party" poster="assets/boot-poster.jpg" muted playsinline loop autoplay preload="auto">
                       <source src="assets/vivi-boot-wide.mp4" type="video/mp4">
                     </video>
-                    <span class="top-vv" aria-hidden="true">
-                      <img src="assets/vv-logo-only-teal-transparent.png" alt="" width="64" height="64">
-                    </span>
-                    <div class="lcd-scan" aria-hidden="true"></div>
+                    <video id="club" class="party" muted playsinline loop preload="auto" hidden>
+                      <source src="assets/explore-club.mp4" type="video/mp4">
+                    </video>
+                    <img class="party-vv" id="party-vv" src="assets/vv-halation-teal-transparent.png" alt="">
+                    <img class="explore-gif" id="explore-gif" src="archive/assets/gg/teal-drip-fangs-clear.gif" alt="" hidden>
                   </div>
                 </div>
               </div>
@@ -200,9 +201,10 @@
     </div>
 
     <button class="reset-view" id="reset-view" type="button">RESET</button>
-    <p class="hint" id="hint">drag the black stage to tilt · circle pad pans the party</p>
+    <p class="hint" id="hint">circle pad pans the top screen</p>
   </div>
 
+  <audio id="fangs-audio" src="assets/fangs.mp3" preload="auto"></audio>
   <canvas class="grain" id="grain" aria-hidden="true"></canvas>
   <div class="halation" aria-hidden="true"></div>
 
