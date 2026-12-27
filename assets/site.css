@@ -352,7 +352,8 @@ body::before {
 .pin-heart { width: 46px; height: auto; margin: -4px 0 -2px; }
 
 .dump { padding: 4px 10px 16px; }
-.rules-bottom .rules { max-width: 460px; margin: 0 auto; }
+.rules-under-join .wire { margin: 2px auto 10px; }
+.rules-under-join .rules { width: 100%; margin: 0 0 16px; }
 
 .card {
   background: var(--glass); border: 1px solid var(--teal); padding: 14px; margin: 0 0 16px;
