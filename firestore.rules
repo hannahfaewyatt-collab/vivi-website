@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public comments on ViVi's Space.
+    // Anyone can read them and add one. Nobody can edit or delete from the website;
+    // ViVi deletes bad ones in the Firebase console.
+    match /comments/{id} {
+      allow get: if true;
+      allow list: if request.query.limit <= 50;
+      allow create: if request.resource.data.keys().hasOnly(['name', 'text', 'pic', 'at'])
+        && request.resource.data.keys().hasAll(['name', 'text', 'pic', 'at'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 20
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 1 && request.resource.data.text.size() <= 200
+        // no links: that's what most spam is
+        && !request.resource.data.text.lower().matches('(?s).*(https?:|www[.]).*')
+        && !request.resource.data.name.lower().matches('(?s).*(https?:|www[.]).*')
+        && request.resource.data.pic in ['eos', 'dog', 'tiger', 'pool', 'anime', 'kitten', 'chief', 'ponies', 'angelkitty', 'cube', 'galaxy', 'lips']
+        && request.resource.data.at == request.time;
+      allow update, delete: if false;
+    }
+  }
+}
