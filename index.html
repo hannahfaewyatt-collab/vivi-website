@@ -81,13 +81,13 @@
     width: 820px;
     max-width: 100%;
     margin: 18px auto 28px;
-    background: rgba(6, 8, 14, 0.9);
-    border: 1px solid rgba(168, 140, 255, 0.42);
-    box-shadow: 0 0 0 1px rgba(0,0,0,.55), 0 18px 50px rgba(0,0,0,.55);
+    background: rgba(7, 8, 16, 0.94);
+    border: 1px solid rgba(176, 156, 255, 0.5);
+    box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 22px 56px rgba(0,0,0,.62);
   }
 
   /* ---- header + nav, old-school social network style ---- */
-  .navbar { background: var(--teal); padding: 4px 8px; font-size: 10px; font-weight: bold; text-align: center; }
+  .navbar { background: var(--teal); padding: 8px 10px; font-size: 11px; font-weight: bold; text-align: center; }
   .navbar a { color: #002a26; }
   .navbar a:hover { color: #fff; }
   .navbar span { color: #0b6a62; margin: 0 4px; }
@@ -96,10 +96,10 @@
   .cols { display: grid; grid-template-columns: 360px 1fr; gap: 18px; padding: 16px 14px 8px; }
 
   .listen {
-    margin: 14px 14px 4px;
-    padding: 14px 14px 16px;
-    border: 1px solid rgba(168,140,255,.45);
-    background: rgba(12, 10, 24, 0.92);
+    margin: 14px 16px 8px;
+    padding: 16px 16px 18px;
+    border: 1px solid rgba(176,156,255,.5);
+    background: rgba(14, 12, 28, 0.96);
   }
   .listen-kicker { margin: 0 0 4px; color: #9ad7ff; font: 16px/1 "VT323", monospace; letter-spacing: .08em; text-transform: uppercase; }
   .listen-title { margin: 0 0 12px; font: 42px/1 "UnifrakturMaguntia", serif; color: #f3e9ff; }
@@ -115,8 +115,8 @@
 
   /* ---- left column ---- */
   /* MySpace-style profile box: name plate over the banner, big pfp + details */
-  .banner { border-bottom: 2px solid var(--teal); box-shadow: 0 4px 18px rgba(45,224,200,.35); background: #000; }
-  .banner img { display: block; width: 100%; height: 190px; object-fit: cover; object-position: 50% 35%; }
+  .banner { border-bottom: 1px solid rgba(45,224,200,.45); background: #000; }
+  .banner img { display: block; width: 100%; height: 168px; object-fit: cover; object-position: 50% 35%; }
   .pbox { position: relative; margin: 48px 0 12px; padding: 0 8px 18px; border: 1px solid var(--teal); background: linear-gradient(#001f1c, #000 60%); box-shadow: 0 0 14px rgba(45,224,200,.25); z-index: 2; }
   .nameplate { display: flex; align-items: center; gap: 8px; margin: 4px 0 4px; min-height: 0; }
   .name { font: 50px/1 "UnifrakturMaguntia", serif; margin: 0; color: #9ffff2; text-shadow: 0 0 10px rgba(159,255,242,.6), 0 0 2px #fff; }
@@ -143,12 +143,12 @@
   .ctable h3 { margin: 0; padding: 3px 6px; background: var(--teal); color: #002a26; font-size: 11px; }
   .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--teal-dk); }
   .contact a {
-    display: flex; align-items: center; gap: 6px; min-height: 30px; padding: 3px 6px;
-    background: #000; color: var(--text); font-weight: bold; line-height: 1.2;
+    display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 8px;
+    background: #05080c; color: var(--text); font-weight: bold; line-height: 1.2;
   }
   .contact a:hover { background: #052a27; color: var(--pink); text-decoration: none; }
   .contact .ico { width: 20px; height: 20px; flex: none; display: grid; place-items: center; background: #04312d; border: 1px solid var(--teal); color: var(--teal-hi); font: 18px/1 "VT323", monospace; }
-  .contact a.featured { grid-column: 1 / -1; min-height: 40px; background: #0a1414 url("assets/gg/turquoise-diamonds.gif"); background-size: 150px; color: #fff; text-shadow: 0 1px 2px #000, 0 0 4px #000; font-size: 14px; }
+  .contact a.featured { grid-column: 1 / -1; min-height: 44px; background: #10241f; color: #fff; font-size: 14px; }
   .contact a.featured .ico { background: var(--pink); border-color: #fff; color: #fff; }
   .contact a.featured small { display: block; font-weight: normal; font-size: 10px; }
   .contact a.featured .new { margin-left: auto; font: 15px "VT323", monospace; background: var(--pink); color: #fff; padding: 0 4px; text-shadow: none; }
@@ -227,12 +227,9 @@
   .gb-open { text-align: center; }
   .gb-btn { font: bold 13px Verdana, sans-serif; background: var(--teal); color: #002a26; border: 2px solid #fff; padding: 9px 16px; cursor: pointer; box-shadow: 3px 3px 0 #0b6a62; }
   .gb-btn:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 #0b6a62; }
-  #gbdialog { width: min(360px, calc(100vw - 32px)); border: 2px solid var(--teal); background: #000 url("assets/gg/turquoise-diamonds.gif"); background-size: 180px; color: #fff; padding: 18px 18px 16px; text-align: center; box-shadow: 0 0 0 4px #000, 0 0 30px rgba(45,224,200,.6); }
-  #gbdialog::backdrop { background: rgba(0,0,0,.7); }
-  #gbdialog > * { position: relative; }
-  #gbdialog::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.72); }
-  #gbdialog h2 { margin: 2px 0 12px; font: 30px/1 "VT323", monospace; color: var(--teal-hi); text-shadow: 0 0 8px rgba(45,224,200,.9); }
-  .gb-fangs { display: block; width: 96px; height: auto; margin: 0 auto; mix-blend-mode: screen; animation: popin .5s ease-out both .1s; }
+  .gb-inline { padding: 12px 10px 14px; border: 1px solid var(--teal); background: #071412; text-align: center; }
+  .gb-inline h2 { margin: 2px 0 12px; font: 28px/1 "VT323", monospace; color: var(--teal-hi); }
+  .gb-fangs { display: block; width: 72px; height: auto; margin: 0 auto 8px; mix-blend-mode: screen; }
   @keyframes popin { from { transform: scale(.2) rotate(-12deg); opacity: 0; } 70% { transform: scale(1.15) rotate(4deg); opacity: 1; } to { transform: scale(1) rotate(0); } }
   #gbform { display: grid; gap: 8px; }
   #gbform input[type=email] { font: 15px Verdana, sans-serif; color: var(--text); background: #000; border: 1px solid var(--teal); padding: 9px; width: 100%; text-align: center; }
@@ -245,10 +242,16 @@
   .gbmsg { margin: 8px 0 0; min-height: 1em; color: var(--teal-hi); font-weight: bold; }
 
   /* ---- fake "scam" popup window: heaven.exe ---- */
-  #deskpop { width: min(420px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto; padding: 0 3px 3px; border: 2px outset #dfdfdf; background: #c0c0c0; box-shadow: 6px 6px 0 rgba(0,0,0,.6); animation: hvshake .45s ease-out; }
-  #deskpop { cursor: pointer; }
-  #deskpop::backdrop { background: rgba(0,0,0,.35); }
-  .dp-bar { display: flex; align-items: center; gap: 3px; margin: 0 -3px 3px; padding: 2px 3px 2px 6px; background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font: bold 11px/1.4 Tahoma, sans-serif; position: sticky; top: 0; z-index: 40; }
+  #deskpop {
+    display: block;
+    width: 100%;
+    margin: 0 0 16px;
+    padding: 0 3px 3px;
+    border: 2px outset #dfdfdf;
+    background: #c0c0c0;
+    box-shadow: 4px 4px 0 rgba(0,0,0,.45);
+  }
+  .dp-bar { display: flex; align-items: center; gap: 3px; margin: 0 -3px 3px; padding: 2px 3px 2px 6px; background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font: bold 11px/1.4 Tahoma, sans-serif; }
   .dp-bar span { flex: 1; }
   .dp-bar i, .dp-bar button { font-style: normal; width: 16px; height: 14px; display: grid; place-items: center; padding: 0; background: #c0c0c0; color: #000; border: 1px outset #fff; font: bold 9px/1 Tahoma, sans-serif; cursor: pointer; }
   #secretpop { width: min(300px, calc(100vw - 32px)); padding: 0 3px 3px; border: 2px outset #dfdfdf; background: #c0c0c0; box-shadow: 6px 6px 0 rgba(0,0,0,.6), 0 0 30px rgba(45,224,200,.6); animation: hvshake .45s ease-out; }
@@ -263,8 +266,18 @@
   #secretpop .sp-small { color: var(--muted); font-size: 11px; }
   .sp-ok { margin: 10px 3px 0; min-width: 80px; padding: 4px 12px; background: #c0c0c0; color: #000; border: 2px outset #fff; font: bold 12px Tahoma, sans-serif; }
   .sp-ok:active { border-style: inset; }
-  #heaven { width: min(340px, calc(100vw - 32px)); padding: 0; border: 2px outset #dfdfdf; background: #c0c0c0; color: #000; font: 11px Tahoma, Verdana, sans-serif; box-shadow: 6px 6px 0 rgba(0,0,0,.6); animation: hvshake .45s ease-out; }
-  #heaven::backdrop { background: rgba(0,0,0,.35); }
+  #heaven {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 16px;
+    padding: 0;
+    border: 2px outset #dfdfdf;
+    background: #c0c0c0;
+    color: #000;
+    font: 11px Tahoma, Verdana, sans-serif;
+    box-shadow: 4px 4px 0 rgba(0,0,0,.45);
+  }
   @keyframes hvshake { 0% { transform: scale(.6); } 40% { transform: scale(1.05) rotate(-2deg); } 60% { transform: rotate(2deg); } 100% { transform: none; } }
   .hv-bar img { width: 16px; height: 16px; flex: none; }
   .hv-bar { display: flex; align-items: center; gap: 4px; padding: 3px 3px 3px 4px; background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font-weight: bold; }
@@ -277,25 +290,22 @@
   .hv-text h2, .hv-text p { margin: 0; font-family: "UnifrakturMaguntia", serif; font-weight: normal; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.45), 0 0 10px rgba(0,0,0,.25); }
   .hv-text h2 { font-size: 34px; line-height: 1.05; }
   .hv-text p { font-size: 28px; }
-  .hv-flash { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font: bold 11px Tahoma, sans-serif; color: #ff0; text-shadow: 1px 1px 0 #f00; animation: blink .7s steps(2) infinite; }
+  .hv-flash { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font: bold 11px Tahoma, sans-serif; color: #ff0; text-shadow: 1px 1px 0 #f00; }
   .hv-menu { padding: 2px 6px; border-bottom: 1px solid #808080; }
   .hv-addr { display: flex; align-items: center; gap: 4px; padding: 3px 6px; }
   .hv-addr span { flex: 1; min-width: 0; background: #fff; border: 2px inset #fff; padding: 1px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #00c; }
   .hv-addr b { border: 2px outset #fff; padding: 0 5px; }
-  .hv-congrats { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px 6px 0; padding: 4px; text-align: center; font: bold 16px/1.1 Impact, "Arial Black", sans-serif; letter-spacing: .5px; color: #ff0; background: linear-gradient(90deg, #00d4c8, #1e6fe0, #00d4c8); background-size: 200% 100%; text-shadow: 2px 2px 0 #c00, 0 0 6px #000; animation: slide 1.2s linear infinite; }
+  .hv-congrats { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px 6px 0; padding: 4px; text-align: center; font: bold 16px/1.1 Impact, "Arial Black", sans-serif; letter-spacing: .5px; color: #ff0; background: linear-gradient(90deg, #00d4c8, #1e6fe0, #00d4c8); text-shadow: 2px 2px 0 #c00, 0 0 6px #000; }
   .hv-congrats span { white-space: nowrap; font-size: 15px; }
   .hv-congrats small { display: block; margin-top: 2px; font: bold 11px Tahoma, sans-serif; color: #fff; text-shadow: 1px 1px 0 #000; }
   .hv-congrats img { width: 40px; height: auto; }
   @keyframes slide { to { background-position: 200% 0; } }
-  .hv-down { text-align: center; font: bold 13px Tahoma, sans-serif; color: #c00; animation: blink .6s steps(2) infinite; padding: 2px 0 4px; }
-  .hv-arr { font-size: 22px; color: #c00; animation: nudge .5s ease-in-out infinite alternate; }
-  .hv-arr.flip { transform: scaleX(-1); animation-name: nudgeflip; }
-  @keyframes nudge { to { transform: translateX(6px); } }
-  @keyframes nudgeflip { from { transform: scaleX(-1); } to { transform: scaleX(-1) translateX(6px); } }
+  .hv-down { text-align: center; font: bold 13px Tahoma, sans-serif; color: #c00; padding: 2px 0 4px; }
+  .hv-arr { font-size: 22px; color: #c00; }
+  .hv-arr.flip { transform: scaleX(-1); }
   .hv-prog { display: flex; align-items: center; gap: 6px; padding: 0 8px 6px; font-size: 10px; }
   .hv-prog .bar { flex: 1; height: 12px; border: 2px inset #fff; background: #fff; padding: 1px; }
-  .hv-prog .bar i { display: block; height: 100%; width: 87%; background: repeating-linear-gradient(90deg, #000080 0 8px, transparent 8px 10px); animation: load 2.5s steps(10) infinite; }
-  @keyframes load { from { width: 10%; } to { width: 87%; } }
+  .hv-prog .bar i { display: block; height: 100%; width: 87%; background: repeating-linear-gradient(90deg, #000080 0 8px, transparent 8px 10px); }
   .hv-status { display: flex; justify-content: space-between; padding: 2px 6px; border-top: 1px solid #808080; font-size: 10px; }
   .hv-status span { border: 1px inset #fff; padding: 0 6px; }
   .hv-actions { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 2px 6px 8px; }
@@ -307,7 +317,7 @@
   @keyframes bounce { to { transform: translateY(4px); } }
 
   /* ViVi's Desktop: overlapping 2000s windows */
-  .wmp { position: absolute; left: 9%; top: 30%; width: 82%; z-index: 30; background: #c0c0c0; border: 2px outset #fff; box-shadow: 6px 8px 0 rgba(0,0,0,.65), 0 0 24px rgba(45,224,200,.5); padding: 0 3px 3px; animation: wmpin .5s ease-out both; }
+  .wmp { position: absolute; left: 9%; top: 30%; width: 82%; z-index: 30; background: #c0c0c0; border: 2px outset #fff; box-shadow: 6px 8px 0 rgba(0,0,0,.65); padding: 0 3px 3px; }
   @keyframes wmpin { from { transform: scale(.5) rotate(-4deg); opacity: 0; } 70% { transform: scale(1.04) rotate(1deg); opacity: 1; } to { transform: none; } }
   .wmp-bar { display: flex; align-items: center; gap: 3px; margin: 0 -3px 3px; padding: 2px 3px 2px 5px; background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font: bold 10px/1.4 Tahoma, sans-serif; }
   .wmp-bar span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -317,9 +327,8 @@
   .wmp-ctrl { display: flex; align-items: center; gap: 3px; margin-top: 3px; font: 9px Tahoma, sans-serif; }
   .wmp-ctrl b { width: 18px; height: 15px; display: grid; place-items: center; border: 1px outset #fff; font-size: 8px; }
   .wmp-ctrl .seek { flex: 1; height: 6px; border: 1px inset #fff; background: #fff; position: relative; }
-  .wmp-ctrl .seek i { position: absolute; left: 0; top: 0; bottom: 0; background: #000080; animation: seek 2.5s linear infinite; }
-  @keyframes seek { from { width: 0; } to { width: 100%; } }
-  .desktop { position: relative; aspect-ratio: 3 / 4.4; background: #001a3a url("assets/gg/cyber-bg.gif"); background-size: 180px; border: 2px inset #c0c0c0; overflow: hidden; }
+  .wmp-ctrl .seek i { position: absolute; left: 0; top: 0; bottom: 0; width: 38%; background: #000080; }
+  .desktop { position: relative; aspect-ratio: 3 / 4.4; background: #071428; border: 2px inset #c0c0c0; overflow: hidden; }
   .win { position: absolute; background: #c0c0c0; border: 2px outset #fff; box-shadow: 3px 3px 0 rgba(0,0,0,.6); padding: 0 2px 2px; }
   .win .tb { display: flex; align-items: center; gap: 4px; margin: 0 -2px 2px; padding: 1px 2px 1px 4px; background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font: bold 9px/1.4 Tahoma, sans-serif; white-space: nowrap; }
   .win .tb span { flex: 1; overflow: hidden; text-overflow: ellipsis; }
@@ -406,7 +415,9 @@
     .cols { grid-template-columns: 1fr; padding: 14px 12px 6px; gap: 16px; }
     .cols > section:last-child { padding-top: 0; }
     .navbar .hide-sm { display: none; }
-    .banner img { height: 150px; }
+    .banner img { height: 132px; }
+    .listen { margin: 12px 10px 8px; padding: 14px 12px 16px; }
+    .listen-title { font-size: 36px; }
     .profile { grid-template-columns: 148px 1fr; }
     .pfp { width: 148px; height: auto; aspect-ratio: 1320 / 1062; object-fit: contain; }
     .pin-heart { width: 62px; top: 206px; right: 4px; }
@@ -439,10 +450,6 @@
   </nav>
   <div class="marquee">new single fangs out now † swipe the floor</div>
 
-  <div class="banner">
-    <img src="assets/media/halo.gif" alt="" width="300" height="169">
-  </div>
-
   <section class="listen" id="listen" aria-label="Listen and follow ViVi Online">
     <p class="listen-kicker">new single</p>
     <h2 class="listen-title">fangs</h2>
@@ -459,6 +466,10 @@
       </div>
     </div>
   </section>
+
+  <div class="banner">
+    <img src="assets/media/halo.gif" alt="" width="300" height="169">
+  </div>
 
   <main class="cols" id="top">
     <!-- ================= LEFT ================= -->
@@ -499,6 +510,62 @@
         <tr><th>Movies</th><td>Donnie Darko, The Virgin Suicides, mid90s</td></tr>
       </table>
 
+      <section id="deskpop" aria-labelledby="dptitle">
+        <div class="dp-bar"><span id="dptitle">ViVi's Desktop</span><i aria-hidden="true">_</i><i aria-hidden="true">□</i><i aria-hidden="true">✕</i></div>
+        <div class="desktop">
+          <div class="wmp" id="wmp">
+            <div class="wmp-bar"><span>▶ vivi.wmv - Windows Media Player</span><i aria-hidden="true">_</i><i aria-hidden="true">□</i><button type="button" id="wmpx" aria-label="Close media player">✕</button></div>
+            <div class="wmp-screen"><img src="assets/media/vivi-clip.gif" alt="ViVi clip" width="300" height="187"></div>
+            <div class="wmp-ctrl" aria-hidden="true"><b>▶</b><b>❚❚</b><b>■</b><span class="seek"><i></i></span><span class="t">0:02</span></div>
+          </div>
+          <div class="win w1"><div class="tb"><span>skull_tv.mpg</span><i>✕</i></div><img src="assets/collage/skulltv.jpg" alt="" width="480" height="383"></div>
+          <div class="win w2"><div class="tb"><span>void.bmp</span><i>✕</i></div><img src="assets/collage/blackorb.jpg" alt="" width="420" height="398"></div>
+          <div class="win w4"><div class="tb"><span>AngelS.gif</span><i>✕</i></div><img src="assets/collage/angels.jpg" alt="" width="339" height="91"></div>
+          <div class="win w5"><div class="tb"><span>depart.jpg</span><i>✕</i></div><img src="assets/collage/sadangel.jpg" alt="" width="330" height="248"></div>
+          <div class="win w6"><div class="tb"><span>orb.exe</span><i>✕</i></div><img src="assets/collage/orb.jpg" alt="" width="254" height="179"></div>
+          <div class="win w7"><div class="tb"><span>README.TXT</span><i>✕</i></div><img src="assets/collage/mosh.jpg" alt="" width="480" height="266"></div>
+          <div class="win w8"><div class="tb"><span>message.txt</span><i>✕</i></div><img src="assets/collage/trumpet.jpg" alt="" width="380" height="135"></div>
+          <div class="win w9"><div class="tb"><span>CYBER</span><i>✕</i></div><img src="assets/collage/sendable.jpg" alt="" width="260" height="261"></div>
+          <div class="win w10"><div class="tb"><span>angel_dream.gif</span><i>✕</i></div><img src="assets/gg/angel-dream.gif" alt="" width="320" height="256"></div>
+          <img class="loose l2" src="assets/gg/money-chain.jpg" alt="" width="230" height="175">
+          <img class="loose l3" src="assets/gg/cyber-heart.jpg" alt="" width="100" height="100">
+          <img class="loose l4" src="assets/collage/cross.jpg" alt="" width="200" height="231">
+          <img class="loose l5" src="assets/gg/warp.gif" alt="" width="100" height="100">
+          <img class="loose cg c1" src="assets/gg/canva-skull.gif" alt="" width="153" height="147">
+          <img class="loose cg c2" src="assets/gg/canva-computer.gif" alt="" width="84" height="90">
+          <img class="loose cg c3" src="assets/gg/canva-revolver.gif" alt="" width="135" height="132">
+          <img class="loose cg c4" src="assets/gg/canva-dollar.gif" alt="" width="159" height="93">
+        </div>
+      </section>
+
+      <section id="heaven" aria-labelledby="hvtitle">
+        <div class="hv-bar">
+          <img src="assets/gg/teal-skull.gif" alt="" width="16" height="16">
+          <span>heaven.exe - Microsoft Internet Explorer</span>
+          <span class="hv-btns" aria-hidden="true"><i>_</i><i>□</i><i>✕</i></span>
+        </div>
+        <div class="hv-menu" aria-hidden="true">File&nbsp; Edit&nbsp; View&nbsp; Favorites&nbsp; Tools&nbsp; Help</div>
+        <div class="hv-addr" aria-hidden="true">Address <span>http://www.heaven-online.net/claim_ur_wings.exe</span><b>Go</b></div>
+        <div class="hv-congrats"><img class="cg" src="assets/gg/canva-dollar.gif" alt="" width="159" height="93"><span>★CONGRATULATIONS!!★<small>u are visitor #1,000,000</small></span><img class="cg" src="assets/gg/canva-dollar.gif" alt="" width="159" height="93"></div>
+        <div class="hv-body">
+          <img src="assets/media/heaven.jpg" alt="" width="612" height="348">
+          <div class="hv-text">
+            <h2 id="hvtitle">heaven is online.</h2>
+            <p>climb up ?</p>
+          </div>
+          <span class="hv-flash">!! U HAVE BEEN CHOSEN !!</span>
+        </div>
+        <div class="hv-down" aria-hidden="true">CLICK YES TO ASCEND</div>
+        <div class="hv-actions">
+          <span class="hv-arr" aria-hidden="true">➤➤</span>
+          <a class="hv-yes" href="https://open.spotify.com/track/0QWqrYIEzzT1ttLpJmGDnh" target="_blank" rel="noopener">YES ↑</a>
+          <a href="#listen">no</a>
+          <span class="hv-arr flip" aria-hidden="true">➤➤</span>
+        </div>
+        <div class="hv-prog" aria-hidden="true">downloading wings.exe… <span class="bar"><i></i></span> 87%</div>
+        <div class="hv-status" aria-hidden="true"><span>Done</span><span>🌐 Internet</span></div>
+      </section>
+
     </section>
 
     <!-- ================= RIGHT ================= -->
@@ -508,7 +575,7 @@
           <button type="button" id="play" aria-label="Play">▶</button>
           <div class="meta">
             <div class="track">ViVi — ZOMBIE <img src="assets/gg/attack-of-the-zombies.png" alt="" width="70" height="37"></div>
-            <div class="label">new single · out now</div>
+            <div class="label">previous single</div>
             <canvas class="wave" id="wave" aria-hidden="true"></canvas>
             <div class="times"><span id="tcur">0:00</span><span id="tdur">2:58</span></div>
           </div>
@@ -539,9 +606,18 @@
 
       <div class="sect" id="guestbook">
         <h3>✎ ViVi's Guestbook ✎</h3>
-        <div class="body gb-open">
-          <button type="button" class="gb-btn" data-open-gb>add me as a friend</button>
-          <p style="margin-top:10px"><button type="button" class="gb-btn" id="opendesktop">open ViVi's Desktop</button></p>
+        <div class="body gb-inline">
+          <img class="gb-fangs" src="assets/gg/teal-drip-fangs.gif" alt="" width="190" height="285">
+          <h2 id="gbtitle">sign my guest book!</h2>
+          <form id="gbform" method="POST">
+            <label for="gbemail" class="sr">email</label>
+            <input id="gbemail" name="email" type="email" required maxlength="120" placeholder="ur.email@xoxo.com" autocomplete="email">
+            <input type="hidden" name="_subject" value="new ViVi guestbook signature ♡">
+            <input type="hidden" name="_template" value="table">
+            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit" aria-label="sign it">♡</button>
+          </form>
+          <p class="gbmsg" id="gbmsg" role="status"></p>
         </div>
       </div>
 
@@ -626,90 +702,6 @@
   </footer>
 </div>
 
-<dialog id="gbdialog" aria-labelledby="gbtitle">
-  <button type="button" class="gb-x" id="gbclose" aria-label="Close">✕</button>
-  <img class="gb-fangs" src="assets/gg/teal-drip-fangs.gif" alt="" width="190" height="285">
-  <h2 id="gbtitle">sign my guest book!</h2>
-  <form id="gbform" method="POST">
-    <label for="gbemail" class="sr">email</label>
-    <input id="gbemail" name="email" type="email" required maxlength="120" placeholder="ur.email@xoxo.com" autocomplete="email">
-    <input type="hidden" name="_subject" value="new ViVi guestbook signature ♡">
-    <input type="hidden" name="_template" value="table">
-    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button type="submit" aria-label="sign it">♡</button>
-  </form>
-  <p class="gbmsg" id="gbmsg" role="status"></p>
-</dialog>
-
-<dialog id="deskpop" aria-labelledby="dptitle">
-  <div class="dp-bar"><span id="dptitle">ViVi's Desktop</span><i aria-hidden="true">_</i><i aria-hidden="true">□</i><button type="button" id="dpclose" aria-label="Close">✕</button></div>
-        <div class="desktop">
-    <div class="wmp" id="wmp">
-      <div class="wmp-bar"><span>▶ vivi.wmv - Windows Media Player</span><i aria-hidden="true">_</i><i aria-hidden="true">□</i><button type="button" id="wmpx" aria-label="Close">✕</button></div>
-      <div class="wmp-screen"><img src="assets/media/vivi-clip.gif" alt="ViVi clip" width="300" height="187"></div>
-      <div class="wmp-ctrl" aria-hidden="true"><b>▶</b><b>❚❚</b><b>■</b><span class="seek"><i></i></span><span class="t">0:02</span></div>
-    </div>
-    <div class="win w1"><div class="tb"><span>skull_tv.mpg</span><i>✕</i></div><img src="assets/collage/skulltv.jpg" alt="" width="480" height="383"></div>
-    <div class="win w2"><div class="tb"><span>void.bmp</span><i>✕</i></div><img src="assets/collage/blackorb.jpg" alt="" width="420" height="398"></div>
-    <div class="win w4"><div class="tb"><span>AngelS.gif</span><i>✕</i></div><img src="assets/collage/angels.jpg" alt="" width="339" height="91"></div>
-    <div class="win w5"><div class="tb"><span>depart.jpg</span><i>✕</i></div><img src="assets/collage/sadangel.jpg" alt="" width="330" height="248"></div>
-    <div class="win w6"><div class="tb"><span>orb.exe</span><i>✕</i></div><img src="assets/collage/orb.jpg" alt="" width="254" height="179"></div>
-    <div class="win w7"><div class="tb"><span>README.TXT</span><i>✕</i></div><img src="assets/collage/mosh.jpg" alt="" width="480" height="266"></div>
-    <div class="win w8"><div class="tb"><span>message.txt</span><i>✕</i></div><img src="assets/collage/trumpet.jpg" alt="" width="380" height="135"></div>
-    <div class="win w9"><div class="tb"><span>CYBER</span><i>✕</i></div><img src="assets/collage/sendable.jpg" alt="" width="260" height="261"></div>
-    <div class="win w10"><div class="tb"><span>angel_dream.gif</span><i>✕</i></div><img src="assets/gg/angel-dream.gif" alt="" width="320" height="256"></div>
-    <img class="loose l2" src="assets/gg/money-chain.jpg" alt="" width="230" height="175">
-    <img class="loose l3" src="assets/gg/cyber-heart.jpg" alt="" width="100" height="100">
-    <img class="loose l4" src="assets/collage/cross.jpg" alt="" width="200" height="231">
-    <img class="loose l5" src="assets/gg/warp.gif" alt="" width="100" height="100">
-    <img class="loose cg c1" src="assets/gg/canva-skull.gif" alt="" width="153" height="147">
-    <img class="loose cg c2" src="assets/gg/canva-computer.gif" alt="" width="84" height="90">
-    <img class="loose cg c3" src="assets/gg/canva-revolver.gif" alt="" width="135" height="132">
-    <img class="loose cg c4" src="assets/gg/canva-dollar.gif" alt="" width="159" height="93">
-  </div>
-</dialog>
-
-<dialog id="secretpop" aria-labelledby="sptitle">
-  <div class="dp-bar"><span>secret.exe</span><button type="button" data-sp-close aria-label="Close">✕</button></div>
-  <div class="sp-body">
-    <img class="sp-fangs" src="assets/gg/teal-drip-fangs-clear.gif" alt="">
-    <h2 id="sptitle">u found a secret</h2>
-    <p id="spline">an unreleased demo: <b>HD</b></p>
-    <p class="sp-small">shhh... this stays between us †</p>
-    <button type="button" class="sp-ok" id="splisten">▶ listen</button>
-    <button type="button" class="sp-ok" data-sp-close>OK</button>
-  </div>
-</dialog>
-
-<dialog id="heaven" aria-labelledby="hvtitle">
-  <div class="hv-bar">
-    <img src="assets/gg/teal-skull.gif" alt="" width="16" height="16">
-    <span>heaven.exe - Microsoft Internet Explorer</span>
-    <span class="hv-btns" aria-hidden="true"><i>_</i><i>□</i></span>
-    <button type="button" class="hv-x" data-hv-close aria-label="Close">✕</button>
-  </div>
-  <div class="hv-menu" aria-hidden="true">File&nbsp; Edit&nbsp; View&nbsp; Favorites&nbsp; Tools&nbsp; Help</div>
-  <div class="hv-addr" aria-hidden="true">Address <span>http://www.heaven-online.net/claim_ur_wings.exe</span><b>Go</b></div>
-  <div class="hv-congrats"><img class="cg" src="assets/gg/canva-dollar.gif" alt="" width="159" height="93"><span>★CONGRATULATIONS!!★<small>u are visitor #1,000,000</small></span><img class="cg" src="assets/gg/canva-dollar.gif" alt="" width="159" height="93"></div>
-  <div class="hv-body">
-    <img src="assets/media/heaven.jpg" alt="" width="612" height="348">
-    <div class="hv-text">
-      <h2 id="hvtitle">heaven is online.</h2>
-      <p>climb up ?</p>
-    </div>
-    <span class="hv-flash">!! U HAVE BEEN CHOSEN !!</span>
-  </div>
-  <div class="hv-down" aria-hidden="true">CLICK YES TO ASCEND</div>
-  <div class="hv-actions">
-    <span class="hv-arr" aria-hidden="true">➤➤</span>
-    <button type="button" class="hv-yes">YES ↑</button>
-    <button type="button" data-hv-close>no</button>
-    <span class="hv-arr flip" aria-hidden="true">➤➤</span>
-  </div>
-  <div class="hv-prog" aria-hidden="true">downloading wings.exe… <span class="bar"><i></i></span> 87%</div>
-  <div class="hv-status" aria-hidden="true"><span>Done</span><span>🌐 Internet</span></div>
-</dialog>
-
 <script>
   /* ============================================================
      EDIT YOUR LINKS HERE
@@ -730,11 +722,9 @@
     { label: "Email ViVi",   icon: "✉", url: "mailto:vivi.online.music@gmail.com" },
   ];
 
-  // GUESTBOOK: pops up after 4 seconds; emails get forwarded to ViVi via formsubmit.co.
+  // GUESTBOOK: inline form; emails get forwarded to ViVi via formsubmit.co.
   // After activating FormSubmit you can swap the address for the random alias they give you.
   const GUESTBOOK_ENDPOINT = "https://formsubmit.co/ajax/vivi.online.music@gmail.com";
-  // Popup timeline (ms after the page loads). Each shows once per visit and stacks on top of the last.
-  const HEAVEN_AT = 60000;               // heaven.exe, 1 minute after page load
 
   // The player plays ZOMBIE from the site's own audio file (assets/audio/zombie.m4a, mp3 fallback).
 
@@ -868,34 +858,8 @@
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch {} },
   };
-  const dlg = document.getElementById("gbdialog");
   const gb = document.getElementById("gbform");
   const gbmsg = document.getElementById("gbmsg");
-  const openGB = () => { if (!dlg.open) { gbmsg.textContent = ""; dlg.showModal(); } };
-  document.querySelectorAll("[data-open-gb], a[href='#guestbook']").forEach(el =>
-    el.addEventListener("click", e => { e.preventDefault(); openGB(); }));
-  document.getElementById("gbclose").addEventListener("click", () => dlg.close());
-  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener("close", () => { try { sessionStorage.setItem("vivi-gb-seen", "1"); } catch {} });
-
-  const hv = document.getElementById("heaven");
-  hv.querySelectorAll("[data-hv-close]").forEach(b => b.addEventListener("click", () => hv.close()));
-  hv.querySelector(".hv-yes").addEventListener("click", () => hv.close());
-  hv.addEventListener("close", () => { try { sessionStorage.setItem("vivi-hv-seen", "1"); } catch {} });
-  let hvSeen = null; try { hvSeen = sessionStorage.getItem("vivi-hv-seen"); } catch {}
-
-  const dp = document.getElementById("deskpop");
-  // Tapping anywhere on ViVi's Desktop (or around it) makes the whole popup disappear.
-  // Taps are ignored for the first 2s after it appears, so nobody closes it by accident.
-  const DESKTOP_LOCK_MS = 2000;
-  let dpOpenedAt = 0;
-  dp.addEventListener("click", () => { if (Date.now() - dpOpenedAt >= DESKTOP_LOCK_MS) dp.close(); });
-  dp.addEventListener("cancel", e => { if (Date.now() - dpOpenedAt < DESKTOP_LOCK_MS) e.preventDefault(); });
-  dp.addEventListener("close", () => { try { sessionStorage.setItem("vivi-dt-seen", "1"); } catch {} });
-
-  const openDesktop = () => { if (!dp.open) { dpOpenedAt = Date.now(); dp.showModal(); } };
-  document.getElementById("opendesktop").addEventListener("click", openDesktop);
-  if (!hvSeen) setTimeout(() => { if (!hv.open) hv.showModal(); }, HEAVEN_AT);
 
   gb.addEventListener("submit", async e => {
     e.preventDefault();
@@ -906,7 +870,6 @@
       if (!r.ok) throw new Error(r.status);
       gb.reset(); store.set("vivi-gb-signed", "1");
       gbmsg.textContent = "thx 4 signing!! ♡ byte byte kiss kiss XD";
-      setTimeout(() => dlg.close(), 2500);
     } catch {
       gbmsg.textContent = "oh noes it didn't send :( try again?";
     } finally { sbtn.disabled = false; }
@@ -917,49 +880,6 @@
     const btn2 = document.getElementById("secretbtn"), box = document.getElementById("secret");
     const au = document.getElementById("hdaudio"), pb = document.getElementById("hdplay");
     const fill = document.getElementById("hdfill"), cur = document.getElementById("hdcur"), bar = document.getElementById("hdbar");
-    // "u found a secret" pops up once per visit when they scroll down to ViVi's Rules.
-    const sp = document.getElementById("secretpop");
-    sp.querySelectorAll("[data-sp-close]").forEach(x => x.addEventListener("click", () => sp.close()));
-    sp.addEventListener("close", () => { try { sessionStorage.setItem("vivi-secret-seen", "1"); } catch {} });
-    const startHD = () => {
-      box.hidden = false; btn2.setAttribute("aria-expanded", "true");
-      { const z = document.getElementById("zombieaudio"); if (z && !z.paused) z.pause(); }
-      return au.play();
-    };
-    const listenBtn = document.getElementById("splisten"), spline = document.getElementById("spline");
-    listenBtn.addEventListener("click", () => {
-      sp.close(); startHD();
-      box.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-    // Phones only let audio start after a tap, so on the visitor's first tap anywhere
-    // (e.g. closing a popup) we silently "unlock" the HD player. Then HD can start by itself later.
-    const unlock = () => {
-      removeEventListener("pointerup", unlock, true); removeEventListener("touchend", unlock, true);
-      if (!au.paused) return;
-      au.muted = true;
-      const pr = au.play();
-      const done = () => { if (au.muted) { au.pause(); au.currentTime = 0; au.muted = false; } };
-      if (pr && pr.then) pr.then(done, () => { au.muted = false; }); else done();
-    };
-    addEventListener("pointerup", unlock, true); addEventListener("touchend", unlock, true);
-    let spSeen = null; try { spSeen = sessionStorage.getItem("vivi-secret-seen"); } catch {}
-    const rulesEl = document.getElementById("rules");
-    if (!spSeen && rulesEl && "IntersectionObserver" in window) {
-      const io = new IntersectionObserver(entries => {
-        if (!entries.some(en => en.isIntersecting)) return;
-        const show = () => {
-          if (document.querySelector("dialog[open]")) { setTimeout(show, 1000); return; } // wait for other popups
-          if (sp.open) return;
-          sp.showModal();
-          // try to start HD automatically; if the phone blocks it, keep the "▶ listen" button
-          const pr = startHD();
-          const ok = () => { spline.innerHTML = "now playing: <b>HD</b> (unreleased demo)"; listenBtn.hidden = true; };
-          if (pr && pr.then) pr.then(ok, () => {}); else ok();
-        };
-        io.disconnect(); show();
-      }, { threshold: 0.3 });
-      io.observe(rulesEl);
-    }
     btn2.addEventListener("click", () => {
       box.hidden = !box.hidden; btn2.setAttribute("aria-expanded", String(!box.hidden));
       if (!box.hidden) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -988,7 +908,7 @@
   // On touch screens there's no cursor, so flash a little pixel Windows arrow where you tap.
   addEventListener("pointerdown", e => {
     if (e.pointerType === "mouse") return;
-    const host = e.target.closest && e.target.closest("dialog[open]") || document.body;
+    const host = document.body;
     const c = document.createElement("img");
     c.src = "assets/gg/cursor-arrow.png"; c.alt = ""; c.className = "tapcur";
     c.style.left = e.clientX + "px"; c.style.top = e.clientY + "px";
