@@ -54,6 +54,7 @@
     {
      "@type": "MusicRecording",
      "name": "FANGS",
+     "url": "https://open.spotify.com/album/3QgxQeNOfoNGzbQeO89XYw",
      "byArtist": {
       "@id": "https://vivi-online.com/links/#vivi"
      }
@@ -126,6 +127,15 @@
   .drip { width: 34px; height: auto; margin: 0 0 -13px; filter: drop-shadow(0 0 5px rgba(0,217,255,.6)); } /* the -13px is the blank part under the teeth, where the drips fall */
   .drip.flip { transform: scaleX(-1); }
   .single small { display: block; margin-top: 6px; font-size: 19px; color: #9fd3d6; text-shadow: none; }
+
+  /* next show: a slim ticket strip */
+  .show { display: flex; align-items: center; gap: 14px; max-width: 520px; margin: 0 auto 14px; padding: 8px 12px; background: var(--glass); border: 1px dashed var(--pink); font: 22px/1.05 var(--pixel); color: #fff; }
+  .show[hidden] { display: none; }
+  .show:hover { text-decoration: none; border-color: #7dfffb; }
+  .show b { font-weight: normal; font-size: 26px; color: var(--pink); white-space: nowrap; }
+  .show span { flex: 1; }
+  .show small { display: block; margin-top: 3px; font-size: 17px; color: #9fd3d6; }
+  .show em { font-style: normal; font-size: 20px; color: #7dfffb; white-space: nowrap; }
 
   .hero { padding: 14px 0 20px; }
   .hero .contact, .hero .xp { max-width: 520px; margin-left: auto; margin-right: auto; }
@@ -388,6 +398,7 @@
     .cols { gap: 0; }
     .cols > section { display: contents; }
     .hero { padding: 6px 10px 18px; } .duo { display: block; }
+    .show { gap: 10px; padding: 8px 10px; font-size: 19px; } .show b { font-size: 22px; } .show small { font-size: 16px; } .show em { font-size: 18px; }
     .itable, .cols .win.nv { order: -2; }
     #music { order: -1; } #guestbook { order: 1; } #comments { order: 2; }
     .banner img { height: 170px; }
@@ -421,14 +432,19 @@
     <!-- app icons: filled in from the LINKS list near the bottom of this file -->
     <nav class="contact" id="contact" aria-label="Listen and follow"></nav>
 
-    <!-- FANGS: xp-style window. The gif and the sign both go to ViVi's Spotify; swap in the FANGS song link to open the song itself -->
+    <!-- FANGS: xp-style window. The gif and the sign both open FANGS on Spotify -->
     <div class="xp" id="fangs">
       <div class="xp-bar"><span>† fangs.wmv</span><i aria-hidden="true">_</i><i aria-hidden="true">□</i><i class="x" aria-hidden="true">✕</i></div>
-      <a class="fangs-link" href="https://open.spotify.com/artist/5wxNlRPBX9SxWxK39dIuNM" target="_blank" rel="noopener">
+      <a class="fangs-link" href="https://open.spotify.com/album/3QgxQeNOfoNGzbQeO89XYw" target="_blank" rel="noopener">
         <img class="xp-gif" src="assets/media/fangs.gif?v=4" alt="ViVi, new single FANGS out now" width="640" height="360">
         <span class="single"><img class="drip" src="assets/gg/teal-drip-fangs-clear.gif" alt="" width="145" height="262"><span>FANGS OUT NOW<small>listen on spotify ↗</small></span><img class="drip flip" src="assets/gg/teal-drip-fangs-clear.gif" alt="" width="145" height="262"></span>
       </a>
     </div>
+
+    <!-- next show. Disappears by itself after data-until. For a new show: change the link, the words and data-until -->
+    <a class="show" id="show" data-until="2027-01-10T00:00:00-08:00" href="https://partiful.com/e/NJlYgavt7wjePVUcXep0?c=fb5JODjH" target="_blank" rel="noopener">
+      <b>JAN 9</b><span>vivi live @ project 818<small>sat 7pm · the valley rox, reseda · 18+</small></span><em>tickets ↗</em>
+    </a>
 
     <div class="duo" id="duo">
     <div class="pbox">
@@ -883,6 +899,9 @@
       }).catch(() => {}); // can't reach Firebase: the page just shows the older comments
   };
   startComments();
+
+  // the show strip takes itself down once the show is over
+  (() => { const show = document.getElementById("show"); if (show && Date.now() > Date.parse(show.dataset.until)) show.hidden = true; })();
 
   // Interests sits beside the vivi box on wide screens, and under the halo gif on phones
   (() => {
