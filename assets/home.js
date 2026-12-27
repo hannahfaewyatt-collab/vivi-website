@@ -3,6 +3,18 @@
   const login = document.getElementById("login");
   if (login) login.textContent = new Date().toLocaleDateString("en-US");
 
+  const fangsSpotify = document.querySelector(".cta-spotify");
+  if (fangsSpotify) {
+    let glowTimer = 0;
+    const flashGlow = () => {
+      fangsSpotify.classList.add("is-glow");
+      clearTimeout(glowTimer);
+      glowTimer = setTimeout(() => fangsSpotify.classList.remove("is-glow"), 500);
+    };
+    fangsSpotify.addEventListener("pointerdown", flashGlow);
+    fangsSpotify.addEventListener("click", flashGlow);
+  }
+
   const songPlayer = ({ wave: waveId, box, play, audio, cur, dur, seconds, start, name, peaks }) => {
     const wave = document.getElementById(waveId);
     if (!wave) return;
