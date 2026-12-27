@@ -893,6 +893,14 @@
       at = (at + 1) % SONGS.length;
       if (at) yt.loadVideoById(SONGS[at].id); else yt.cueVideoById(SONGS[0].id); // both played: stop, ready to go again
     };
+    // During an ad YouTube says "not started" even though it is playing. If the clock is moving anyway, count it as playing so the pause buttons work
+    let clock = 0;
+    setInterval(() => {
+      if (!ready || yt.getPlayerState() !== -1) return;
+      const t = yt.getCurrentTime() || 0, ad = t > clock && t - clock < 3;
+      clock = t;
+      if (ad !== playing) { playing = ad; show(); }
+    }, 500);
     window.onYouTubeIframeAPIReady = () => {
       yt = new YT.Player("ytcover", {
         host: "https://www.youtube-nocookie.com", width: "100%", height: "100%", videoId: SONGS[0].id,
