@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <g transform="translate(0, -64)">
-    <path d="M390 395 L478 645 L566 395 L552 395 L478 605.23 L404 395 Z M458 395 L546 645 L634 395 L620 395 L546 605.23 L472 395 Z" fill="#FFFFFF"/>
-  </g>
-  <text x="522.0" y="688" text-anchor="middle" fill="#FFFFFF"
-        font-family="'VT323', monospace" font-weight="400" font-size="104"
-        letter-spacing="20">vivi</text>
-</svg>

@@ -1,0 +1,22 @@
+{
+  "image": "real-3ds.png",
+  "width": 2048,
+  "height": 1152,
+  "note": "Pixel boxes are inclusive left/top/right/bottom. Percentages use left/width and top/height of the full image. Use the LCD boxes for overlays so content stays inside the glass.",
+  "top_black_panel": {
+    "px": {"left": 764, "top": 186, "right": 1283, "bottom": 522, "width": 520, "height": 337},
+    "pct": {"left": 37.305, "top": 16.146, "width": 25.391, "height": 29.253}
+  },
+  "top_lcd": {
+    "px": {"left": 772, "top": 194, "right": 1275, "bottom": 513, "width": 504, "height": 320},
+    "pct": {"left": 37.695, "top": 16.840, "width": 24.609, "height": 27.778}
+  },
+  "bottom_black_panel": {
+    "px": {"left": 786, "top": 649, "right": 1264, "bottom": 954, "width": 479, "height": 306},
+    "pct": {"left": 38.379, "top": 56.337, "width": 23.389, "height": 26.562}
+  },
+  "bottom_lcd": {
+    "px": {"left": 795, "top": 650, "right": 1257, "bottom": 951, "width": 463, "height": 302},
+    "pct": {"left": 38.818, "top": 56.424, "width": 22.607, "height": 26.215}
+  }
+}

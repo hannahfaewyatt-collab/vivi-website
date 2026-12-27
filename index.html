@@ -30,14 +30,15 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="assets/favicon.ico" sizes="any">
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="assets/vv-logo-teal.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/vv-logo-only-teal-transparent.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&amp;family=VT323&amp;display=swap" rel="stylesheet">
-  <link rel="preload" href="assets/vv-logo-teal.svg" as="image" type="image/svg+xml">
-  <link rel="preload" href="assets/vivi-boot-party.mp4" as="video" type="video/mp4">
+  <link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/vv-logo-only-teal-transparent.png" as="image">
+  <link rel="preload" href="assets/real-3ds.png" as="image">
+  <link rel="preload" href="assets/vivi-boot-wide.mp4" as="video" type="video/mp4">
   <link rel="stylesheet" href="assets/site.css">
 
   <script type="application/ld+json">
@@ -50,15 +51,12 @@
     "image": "https://vivi-online.com/assets/og.jpg",
     "email": "vivi.online.music@gmail.com",
     "genre": ["Electroclash", "Dark Pop", "Dark Electropop", "Indie Sleaze"],
-    "foundingLocation": {
-      "@type": "Place",
-      "name": "Los Angeles"
-    },
+    "foundingLocation": { "@type": "Place", "name": "Los Angeles" },
     "sameAs": [
       "https://open.spotify.com/artist/5wxNlRPBX9SxWxK39dIuNM",
       "https://music.apple.com/us/album/zombie-single/6824446240?uo=4&app=music&at=1001lry3&ct=dashboard",
       "https://soundcloud.com/hannahhhhhhhhhhhhh",
-      "https://www.youtube.com/@Vivi.Onlinemusic",
+      "https://www.youtube.com/channel/UCQceMAzH7E44PkgUksLIlAg",
       "https://www.tiktok.com/@vivi___online1",
       "https://www.instagram.com/vivi___online/"
     ],
@@ -69,10 +67,7 @@
       "duration": "PT2M20S",
       "datePublished": "2026-12-16",
       "genre": ["Electroclash", "Dark Pop"],
-      "byArtist": {
-        "@type": "MusicGroup",
-        "name": "ViVi Online"
-      }
+      "byArtist": { "@type": "MusicGroup", "name": "ViVi Online" }
     }
   }
   </script>
@@ -91,166 +86,104 @@
 <body>
   <a class="skip" href="#channels">Skip to links</a>
 
-  <div class="sky" aria-hidden="true">
-    <div class="aurora aurora-a"></div>
-    <div class="aurora aurora-b"></div>
-    <div class="aurora aurora-c"></div>
-    <div class="beams"></div>
-    <span class="drop d1"></span>
-    <span class="drop d2"></span>
-    <span class="drop d3"></span>
-    <span class="drop d4"></span>
-    <span class="drop d5"></span>
-    <svg class="palm palm-l" viewBox="0 0 200 260" fill="none">
-      <path d="M98 250c4-70 8-120 6-168" stroke="#7dffd4" stroke-width="8" stroke-linecap="round"/>
-      <path d="M104 92c-38-8-70 10-86 38 28-8 54-6 78 8-30-2-58 10-74 34 30-12 56-12 82 2-22 8-40 24-48 46 28-18 52-22 78-10" fill="#ff2ea6" opacity=".85"/>
-      <path d="M104 88c34-18 70-10 90 16-30-4-54 4-74 22 28-8 54 0 72 20-28-6-52-2-74 14 18 12 30 30 34 50-26-20-50-26-78-18" fill="#5dffc8" opacity=".8"/>
-    </svg>
-    <svg class="palm palm-r" viewBox="0 0 200 260" fill="none">
-      <path d="M98 250c4-70 8-120 6-168" stroke="#7dffd4" stroke-width="8" stroke-linecap="round"/>
-      <path d="M104 92c-38-8-70 10-86 38 28-8 54-6 78 8-30-2-58 10-74 34 30-12 56-12 82 2-22 8-40 24-48 46 28-18 52-22 78-10" fill="#ff2ea6" opacity=".85"/>
-      <path d="M104 88c34-18 70-10 90 16-30-4-54 4-74 22 28-8 54 0 72 20-28-6-52-2-74 14 18 12 30 30 34 50-26-20-50-26-78-18" fill="#5dffc8" opacity=".8"/>
-    </svg>
+  <div class="world" aria-hidden="true">
+    <div class="grain"></div>
+    <div class="scanlines"></div>
   </div>
+  <img class="sticker st-angel" src="archive/assets/gg/angel-dream.gif" alt="" width="78" height="62">
+  <img class="sticker st-halo" src="archive/assets/media/halo.gif" alt="" width="92" height="52">
+  <img class="sticker st-skull" src="archive/assets/gg/teal-skull.gif" alt="" width="42" height="42">
+  <img class="sticker st-heart" src="archive/assets/media/pin-heart.gif" alt="" width="54" height="46">
+  <img class="sticker st-diamonds" src="archive/assets/gg/turquoise-diamonds.gif" alt="" width="72" height="72">
 
-  <div id="boot" class="boot" role="dialog" aria-modal="true" aria-label="ViVi Online boot sequence. Tap to skip." tabindex="0">
-    <div class="handheld" aria-hidden="true">
-      <div class="lid">
-        <span class="cam"></span>
-        <span class="spk spk-l"></span>
-        <span class="spk spk-r"></span>
-        <div class="bezel top-bezel">
-          <div class="screen top-screen">
-            <video id="boot-video" class="boot-video" poster="assets/boot-poster.jpg" muted playsinline loop autoplay preload="auto">
-              <source src="assets/vivi-boot-party.mp4" type="video/mp4">
-            </video>
-            <div class="scan"></div>
-            <div class="crt"></div>
-            <div class="rgb"></div>
-            <img class="boot-logo" src="assets/vv-logo-teal.svg" alt="" width="220" height="220">
-          </div>
-        </div>
-        <div class="lid-meta"><span class="pwr-led"></span><span>3D · OFF</span></div>
+  <div id="boot" class="boot" role="dialog" aria-modal="true" aria-label="ViVi Online 3DS boot. Tap to enter." tabindex="0">
+    <div class="ds">
+      <img class="ds-photo" src="assets/real-3ds.png" alt="Aqua teal Nintendo 3DS" width="2048" height="1152">
+      <div class="lcd top-lcd">
+        <video id="boot-video" class="boot-video" poster="assets/boot-poster.jpg" muted playsinline loop autoplay preload="auto">
+          <source src="assets/vivi-boot-wide.mp4" type="video/mp4">
+        </video>
+        <div class="lcd-scan"></div>
+        <div class="lcd-glitch"></div>
+        <img class="top-vv" src="assets/vv-logo-only-teal-transparent.png" alt="" width="180" height="180">
       </div>
-      <div class="hinge"></div>
-      <div class="base">
-        <div class="base-grid">
-          <div class="pad-col">
-            <div class="circle-pad"></div>
-            <div class="dpad"><i class="h"></i><i class="v"></i><i class="nub"></i></div>
-          </div>
-          <div class="bezel bot-bezel">
-            <div class="screen bot-screen">
-              <div class="mini-home">
-                <div class="mini-bar"><span>ViVi Online</span><span>heaven is online.</span></div>
-                <div class="mini-tiles">
-                  <span></span><span></span><span></span>
-                  <span></span><span></span><span></span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="btn-col">
-            <div class="abxy"><b class="x">X</b><b class="y">Y</b><b class="a">A</b><b class="b">B</b></div>
-          </div>
+      <div class="lcd bot-lcd">
+        <div>
+          <img class="bot-vv" src="assets/vv-logo-only-teal-transparent.png" alt="" width="120" height="120">
+          <p class="bot-status">ONLINE // PRESS START</p>
+          <p class="bot-enter">tap to enter</p>
         </div>
-        <div class="sys"><span>SELECT</span><span>HOME</span><span>START</span></div>
-        <span class="power-key"></span>
       </div>
     </div>
-    <p class="boot-hint">tap to skip</p>
   </div>
 
   <div class="hub">
     <header class="mast">
-      <img src="assets/vv-logo-teal-crop.png" alt="ViVi Online VV emblem in Java Teal" width="76" height="96">
-      <div>
-        <h1>ViVi Online</h1>
-        <p class="sub">electroclash · dark pop · LA</p>
-      </div>
+      <img src="assets/vv-logo-only-teal-transparent.png" alt="ViVi Online VV emblem" width="72" height="72">
+      <h1>ViVi Online</h1>
+      <p class="sub">electroclash · dark pop · LA</p>
     </header>
 
     <main>
-      <a class="featured glass" href="https://open.spotify.com/track/0QWqrYIEzzT1ttLpJmGDnh" target="_blank" rel="noopener noreferrer">
-        <span class="art" aria-hidden="true">
-          <svg viewBox="0 0 64 64" fill="none">
-            <path d="M18 40c2-10 6-18 8-22 1 8 2 16 2 24" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M46 40c-2-10-6-18-8-22-1 8-2 16-2 24" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M22 42h20" stroke="#7dffd4" stroke-width="2.4" stroke-linecap="round"/>
-            <circle cx="32" cy="48" r="2.2" fill="#fff"/>
-          </svg>
-        </span>
-        <span>
-          <p class="kicker">new single · out now</p>
-          <h2>fangs</h2>
-          <p class="cta">Listen to "fangs" on Spotify</p>
-        </span>
-        <span class="play-orb" aria-hidden="true">▶</span>
+      <a class="hero" href="https://open.spotify.com/track/0QWqrYIEzzT1ttLpJmGDnh" target="_blank" rel="noopener noreferrer">
+        <p class="kicker">NEW SINGLE // OUT NOW</p>
+        <div class="hero-row">
+          <img class="fangs-gif" src="archive/assets/gg/teal-drip-fangs-clear.gif" alt="" width="54" height="80">
+          <img class="orb" src="assets/icon-spotify.png" alt="" width="108" height="108">
+          <span>
+            <h2>fangs</h2>
+          </span>
+        </div>
+        <span class="pill">Listen to "fangs" on Spotify</span>
       </a>
 
-      <nav id="channels" class="channels" aria-label="ViVi Online links">
-        <a class="tile glass" href="https://open.spotify.com/artist/5wxNlRPBX9SxWxK39dIuNM" target="_blank" rel="noopener noreferrer">
-          <span class="ico ico-spotify" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.8"/><path d="M7.5 10.2c3.2-1 6.8-.8 9.4.8M8 13c2.6-.8 5.5-.6 7.6.7M8.6 15.6c2-.6 4.2-.4 5.8.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
-          </span>
-          <span class="label">Spotify</span>
-          <span class="hint">artist</span>
+      <img class="divider wire" src="archive/assets/media/barbed-wire.gif" alt="" width="220" height="64">
+
+      <nav id="channels" class="orbs" aria-label="ViVi Online links">
+        <a class="orb-link" href="https://open.spotify.com/artist/5wxNlRPBX9SxWxK39dIuNM" target="_blank" rel="noopener noreferrer">
+          <img src="assets/icon-spotify.png" alt="" width="92" height="92">
+          <span>Spotify</span>
         </a>
-        <a class="tile glass" href="https://music.apple.com/us/album/zombie-single/6824446240?uo=4&amp;app=music&amp;at=1001lry3&amp;ct=dashboard" target="_blank" rel="noopener noreferrer">
-          <span class="ico ico-apple" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M9 18.5a2.5 2.5 0 1 1-2.5-2.5H9V7.2l9-1.7v9.2" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="15.5" cy="16.2" r="2.4" stroke="#fff" stroke-width="1.8"/></svg>
-          </span>
-          <span class="label">Apple Music</span>
-          <span class="hint">listen</span>
+        <a class="orb-link" href="https://music.apple.com/us/album/zombie-single/6824446240?uo=4&amp;app=music&amp;at=1001lry3&amp;ct=dashboard" target="_blank" rel="noopener noreferrer">
+          <img src="assets/icon-apple-music.png" alt="" width="92" height="92">
+          <span>Apple Music</span>
         </a>
-        <a class="tile glass" href="https://soundcloud.com/hannahhhhhhhhhhhhh" target="_blank" rel="noopener noreferrer">
-          <span class="ico ico-sc" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M4 14.5v-3M6.2 16V9.5M8.4 16.5V8M10.6 16V9" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M12.2 16.2h6.1A2.7 2.7 0 0 0 21 13.6a2.7 2.7 0 0 0-2.5-2.7 3.6 3.6 0 0 0-6.9-1.1 2.8 2.8 0 0 0-.4 5.5" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          </span>
-          <span class="label">SoundCloud</span>
-          <span class="hint">tracks</span>
+        <a class="orb-link" href="https://soundcloud.com/hannahhhhhhhhhhhhh" target="_blank" rel="noopener noreferrer">
+          <img src="assets/icon-soundcloud.png" alt="" width="92" height="92">
+          <span>SoundCloud</span>
         </a>
-        <a class="tile glass" href="https://www.youtube.com/@Vivi.Onlinemusic" target="_blank" rel="noopener noreferrer">
-          <span class="ico ico-yt" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6.5" width="18" height="11" rx="3" stroke="#fff" stroke-width="1.8"/><path d="M11 10.2v3.6l3.4-1.8L11 10.2z" fill="#fff"/></svg>
-          </span>
-          <span class="label">YouTube</span>
-          <span class="hint">videos</span>
+        <a class="orb-link" href="https://www.youtube.com/channel/UCQceMAzH7E44PkgUksLIlAg" target="_blank" rel="noopener noreferrer">
+          <img src="assets/icon-youtube.png" alt="" width="92" height="92">
+          <span>YouTube</span>
         </a>
-        <a class="tile glass" href="https://www.tiktok.com/@vivi___online1" target="_blank" rel="noopener noreferrer">
-          <span class="ico ico-tt" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M14 5v9.2a3.4 3.4 0 1 1-2.4-3.25" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M14 5c.6 2.4 2.2 3.8 4.4 4.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
-          </span>
-          <span class="label">TikTok</span>
-          <span class="hint">clips</span>
+        <a class="orb-link" href="https://www.instagram.com/vivi___online/" target="_blank" rel="noopener noreferrer">
+          <img src="assets/icon-instagram.png" alt="" width="92" height="92">
+          <span>Instagram</span>
         </a>
-        <a class="tile glass" href="https://www.instagram.com/vivi___online/" target="_blank" rel="noopener noreferrer">
-          <span class="ico ico-ig" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="5" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.4" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1" fill="#fff"/></svg>
-          </span>
-          <span class="label">Instagram</span>
-          <span class="hint">photos</span>
+        <a class="orb-link" href="https://www.tiktok.com/@vivi___online1" target="_blank" rel="noopener noreferrer">
+          <img src="assets/icon-tiktok.png" alt="" width="92" height="92">
+          <span>TikTok</span>
         </a>
-        <a class="tile glass" href="mailto:vivi.online.music@gmail.com">
-          <span class="ico ico-mail" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="6" width="17" height="12" rx="2" stroke="#fff" stroke-width="1.8"/><path d="M4.2 7.2 12 13l7.8-5.8" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
-          </span>
-          <span class="label">Email / Booking</span>
-          <span class="hint">write me</span>
+        <a class="orb-link" href="archive/">
+          <img src="assets/icon-archive.png" alt="" width="92" height="92">
+          <span>Archive</span>
         </a>
       </nav>
 
-      <p class="bio"><strong>ViVi Online</strong> is Hannah Fae Wyatt — electroclash, dark pop, and indie sleaze from Los Angeles. New single <strong>fangs</strong> is out now.</p>
+      <p class="bio">ViVi Online is Hannah Fae Wyatt — electroclash, dark pop, and indie sleaze from Los Angeles. New single fangs is out now.</p>
+      <img class="divider" src="archive/assets/gg/cross-divider.gif" alt="" width="360" height="128">
     </main>
   </div>
 
   <footer class="dock">
     <div class="dock-inner">
-      <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <span class="badge">heaven is online.</span>
-      <time class="clock" id="clock" datetime="">--:--</time>
-      <a class="archive-link" href="archive/">archive</a>
-      <button class="replay" id="replay" type="button" aria-label="Replay boot animation" title="Replay boot">⏻</button>
+      <a class="mail" href="mailto:vivi.online.music@gmail.com">booking</a>
+      <a class="archive-link" href="archive/">
+        <img src="assets/icon-archive.png" alt="" width="28" height="28">
+        archive
+      </a>
+      <button class="replay" id="replay" type="button">REPLAY 3DS BOOT</button>
     </div>
   </footer>
 
