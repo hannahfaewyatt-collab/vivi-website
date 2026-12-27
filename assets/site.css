@@ -432,6 +432,16 @@ body::before {
 .rules-under-join .wire { margin: 2px auto 10px; }
 .rules-under-join .rules { width: 100%; margin: 0 0 16px; }
 
+.concert-crowd {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 0 14px;
+  border: 1px solid var(--teal);
+  background: #000;
+  box-shadow: 0 0 14px rgba(88, 184, 180, .25);
+}
 .card {
   background: var(--glass); border: 1px solid var(--teal); padding: 14px; margin: 0 0 16px;
 }
