@@ -315,6 +315,69 @@ body::before {
 .join-form input[type=email] { font: 16px var(--body); color: var(--text); background: #000; border: 1px solid var(--teal); padding: 10px; width: 100%; text-align: center; min-height: 44px; }
 .join-form button { min-height: 44px; font: 22px/1 var(--pixel); background: var(--teal); color: #06141c; border: 2px solid #fff; cursor: pointer; }
 .gbmsg { margin: 8px 0 0; min-height: 1em; color: var(--teal-hi); font-weight: bold; }
+
+#join.sect {
+  margin-top: 10px;
+  margin-bottom: 22px;
+  background: #00f0d8;
+  border: 2px solid #d5fffd;
+  color: #021614;
+  box-shadow:
+    0 0 8px #00f0d8,
+    0 0 20px rgba(0, 240, 216, .8),
+    0 0 36px rgba(28, 242, 222, .5);
+  animation: gb-bounce 1.7s ease-in-out infinite;
+}
+#join.sect h2 {
+  background: #1cf2de;
+  color: #021614;
+  border-color: #043832;
+  text-shadow: none;
+}
+#join.sect .body,
+#join.sect p,
+#join.sect .gbmsg {
+  color: #021614;
+  font-weight: 700;
+}
+#join .join-form input[type=email] {
+  color: #021614;
+  background: #f4fffe;
+  border: 2px solid #043832;
+  font-weight: 700;
+}
+#join .join-form input[type=email]::placeholder {
+  color: #0a4f48;
+  opacity: 1;
+  font-weight: 700;
+}
+#join .join-form button {
+  background: #021614;
+  color: #00f0d8;
+  border: 2px solid #043832;
+  box-shadow: 3px 3px 0 #04665c;
+  font-weight: 700;
+}
+#join .join-form button:hover,
+#join .join-form button:focus-visible {
+  background: #043832;
+  color: #1cf2de;
+}
+#join .join-form button:disabled {
+  opacity: .7;
+}
+@keyframes gb-bounce {
+  0%, 100% { transform: translateY(0); }
+  28% { transform: translateY(-12px); }
+  46% { transform: translateY(-3px); }
+  62% { transform: translateY(-8px); }
+}
+#join:hover,
+#join:focus-within,
+#join:active {
+  animation: none;
+  transform: none;
+}
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 .wmp { position: absolute; left: 9%; top: 30%; width: 82%; z-index: 30; background: #c0c0c0; border: 2px outset #fff; box-shadow: 6px 8px 0 rgba(0,0,0,.65); padding: 0 3px 3px; }
@@ -416,6 +479,7 @@ input, textarea { cursor: text; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   video.loop-vid { display: none !important; }
   img.loop-fallback { display: block !important; }
+  #join.sect { transform: none; }
 }
 img.loop-fallback { display: none; width: 100%; height: auto; background: #000; }
 .banner img.loop-fallback { height: 245px; object-fit: cover; }
