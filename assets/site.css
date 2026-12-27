@@ -435,6 +435,25 @@ body::before {
   background: #000;
   box-shadow: 0 0 14px rgba(88, 184, 180, .25);
 }
+.music-page { display: flex; flex-direction: column; align-items: center; }
+.music-player {
+  width: min(720px, 100%);
+  margin: 18px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.music-player iframe {
+  display: block;
+  width: 100%;
+  height: 560px;
+  border: 0;
+  border-radius: 12px;
+  background: #121212;
+  box-shadow: 0 0 18px rgba(88, 184, 180, .28);
+}
+.music-archive { margin: 0; text-align: center; }
 .card {
   background: var(--glass); border: 1px solid var(--teal); padding: 14px; margin: 0 0 16px;
 }
@@ -475,6 +494,7 @@ input, textarea { cursor: text; }
   .contact {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .music-player iframe { height: 520px; }
   .icon { min-height: 88px; }
 }
 

@@ -7,7 +7,7 @@ The homepage lives at `/`. Instagram and TikTok bio links that still point at `/
 ## Pages
 
 - `/` homepage
-- `/music/` FANGS and ZOMBIE
+- `/music/` Spotify player and SoundCloud archive
 - `/shows/` live dates
 - `/links/` redirects to `/`
 
