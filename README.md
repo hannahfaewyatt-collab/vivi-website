@@ -16,8 +16,4 @@ Streaming and social URLs live as static anchors in `index.html`, so crawlers an
 
 GitHub Pages deploys from `main` via `.github/workflows/pages.yml`.
 
-Canonical, Open Graph, sitemap, and robots URLs currently use:
-
-`https://hannahfaewyatt-collab.github.io/vivi-website/`
-
-After `vivi-online.com` is registered and the CNAME is set, switch those absolute URLs to `https://vivi-online.com/`.
+The custom domain is `vivi-online.com`. The deployed root includes a `CNAME` file with that hostname, and canonical, Open Graph, sitemap, and robots URLs use `https://vivi-online.com/`.

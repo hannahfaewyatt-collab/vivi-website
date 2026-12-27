@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hannahfaewyatt-collab.github.io/vivi-website/sitemap.xml
+Sitemap: https://vivi-online.com/sitemap.xml
