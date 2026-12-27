@@ -11,6 +11,23 @@
   gtag('js', new Date());
   gtag('config', 'G-66W5H2P6KW');
 </script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3116690602016368');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=3116690602016368&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <title>ViVi's Space | ViVi music: FANGS, ZOMBIE &amp; all links</title>
 <link rel="canonical" href="https://vivi-online.com/links/">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
@@ -1204,7 +1221,9 @@
       if (!a) return;
       const url = outboundUrl(a);
       if (!url) return;
-      track("outbound_click", { link_label: labelFor(a), link_url: url, transport_type: "beacon" });
+      const label = labelFor(a);
+      track("outbound_click", { link_label: label, link_url: url, transport_type: "beacon" });
+      if (typeof fbq === "function") fbq("trackCustom", "OutboundClick", { label, url });
     }, true);
     const gb = document.getElementById("gbform");
     if (gb) gb.addEventListener("submit", () => track("guestbook_submit", { form_name: "guestbook" }));
