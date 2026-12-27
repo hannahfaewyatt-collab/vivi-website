@@ -204,8 +204,8 @@
   const tunes = document.getElementById("tunes");
   if (tunes) {
     const SONGS = [
-      { id: "zRwLf5d7dYs", name: "PureSnow - Rock Bottom" },
-      { id: "m_ZeOmmE_ec", name: "Crystal Castles - Vanished" },
+      { id: "zRwLf5d7dYs", name: "PureSnow - Rock Bottom", cropTopic: true },
+      { id: "m_ZeOmmE_ec", name: "Crystal Castles - Vanished", cropTopic: true },
     ];
     const play = document.getElementById("tuneplay");
     const mute = document.getElementById("tunemute");
@@ -215,6 +215,7 @@
     const boot = async () => {
       if (ready) return;
       cover.innerHTML = "";
+      tunes.classList.toggle("crop-topic", !!SONGS[at].cropTopic);
       await loadYT();
       yt = new YT.Player("ytcover", {
         host: "https://www.youtube-nocookie.com", width: "100%", height: "100%", videoId: SONGS[0].id,
@@ -225,7 +226,11 @@
             playing = data === 1;
             play.textContent = playing ? "❚❚" : "▶";
             play.setAttribute("aria-label", playing ? "Pause music" : "Play music");
-            if (data === 0) { at = (at + 1) % SONGS.length; yt.loadVideoById(SONGS[at].id); }
+            if (data === 0) {
+              at = (at + 1) % SONGS.length;
+              tunes.classList.toggle("crop-topic", !!SONGS[at].cropTopic);
+              yt.loadVideoById(SONGS[at].id);
+            }
           },
         },
       });
