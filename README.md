@@ -1,19 +1,21 @@
-# Vivi Website
+# ViVi Online
 
-The Vivi website project.
+Official site for ViVi Online, served at [https://vivi-online.com/](https://vivi-online.com/).
 
-## Open in Claude Code
+The OG MySpace profile lives at the site root. Old Instagram bio links to `/links/` redirect to `/`.
 
-From an Ubuntu terminal, type:
+## Local preview
 
 ```
-Vivi
+python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-This runs `cd ~/vivi && claude --dangerously-skip-permissions` (the shortcut is defined in `~/.bashrc`).
+Then open `http://127.0.0.1:8765/`.
 
-## Link in bio (`/links`)
+## Links
 
-`links/index.html` is a free, MySpace-style link-in-bio page for Instagram.
-Edit the `LINKS` list near the bottom of the file and paste in real URLs (buttons with an empty `url` are hidden).
-Once the site is hosted, use `https://<your-domain>/links/` as the Instagram bio link.
+Edit the `LINKS` list near the bottom of `index.html`. Buttons with an empty `url` stay hidden.
+
+## Custom domain
+
+GitHub Pages uses the root `CNAME` file (`vivi-online.com`). `.github/workflows/pages.yml` deploys the repository root.
