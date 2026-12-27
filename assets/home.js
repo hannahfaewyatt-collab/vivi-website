@@ -104,7 +104,7 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch {} },
   };
 
-  const GUESTBOOK_ENDPOINT = "https://formsubmit.co/ajax/vivi.online.music@gmail.com";
+  const GUESTBOOK_ENDPOINT = "https://formsubmit.co/ajax/v@vivi-online.com";
   const gb = document.getElementById("gbform");
   const gbmsg = document.getElementById("gbmsg");
   if (gb) {
