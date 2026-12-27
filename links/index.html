@@ -325,6 +325,16 @@
   .wmp-bar { display: flex; align-items: center; gap: 3px; margin: 0 -3px 3px; padding: 2px 3px 2px 5px; background: var(--bar); color: #fff; font: 15px/1.1 var(--pixel); }
   .wmp-bar span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .wmp-bar i { font-style: normal; width: 15px; height: 13px; display: grid; place-items: center; padding: 0; background: #c0c0c0; color: #000; border: 1px outset #fff; font: bold 9px/1 var(--body); cursor: pointer; }
+  /* ZOMBIE video under the rules: same window, pops up when you scroll to it */
+  .mv { position: relative; left: auto; top: auto; z-index: auto; width: 100%; max-width: 360px; margin: 16px auto 14px; opacity: 0; animation: none; color: #000; }
+  .mv.pop { opacity: 1; animation: wmpin .5s ease-out both; }
+  .mv[hidden] { display: none; }
+  .mv .wmp-screen { aspect-ratio: 16 / 9; }
+  .mv .wmp-screen iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .mv .wmp-ctrl button { width: 34px; height: 28px; display: grid; place-items: center; padding: 0; background: #c0c0c0; color: #000; border: 2px outset #fff; font: 11px/1 var(--body); cursor: pointer; }
+  .mv .wmp-ctrl button:active { border-style: inset; }
+  .mv .wmp-ctrl .seek i { animation: none; width: 0; }
+  .mv .wmp-ctrl .t { min-width: 30px; text-align: right; }
   .wmp-screen { background: #000; border: 2px inset #fff; }
   .wmp-screen img { display: block; width: 100%; height: auto; }
   .wmp-ctrl { display: flex; align-items: center; gap: 3px; margin-top: 3px; font: 12px var(--body); }
@@ -359,9 +369,9 @@
   .desktop .c4 { left: 4%;  top: 66%; width: 22%; z-index: 9; }
   .deskwin { color: #000; max-width: 460px; margin: 14px auto 18px; text-align: left; padding: 0 3px 3px; background: #c0c0c0; border: 2px outset #fff; box-shadow: 3px 3px 0 rgba(0,0,0,.6); isolation: isolate; }
   /* the red ✕ on the vivi.wmv window; the other ✕ buttons are plain gray */
-  .deskwin .redx { display: grid; place-items: center; width: 34px; height: 28px; margin: 1px 0; padding: 0; background: #e0112b; color: #fff; border: 2px outset #ff9aa5; font: bold 18px/1 var(--body); cursor: pointer; }
-  .deskwin .redx:hover { background: #ff2b45; box-shadow: 0 0 10px #ff2b45; }
-  .deskwin .redx:active { border-style: inset; }
+  :is(.deskwin, .mv) .redx { display: grid; place-items: center; width: 34px; height: 28px; margin: 1px 0; padding: 0; background: #e0112b; color: #fff; border: 2px outset #ff9aa5; font: bold 18px/1 var(--body); cursor: pointer; }
+  :is(.deskwin, .mv) .redx:hover { background: #ff2b45; box-shadow: 0 0 10px #ff2b45; }
+  :is(.deskwin, .mv) .redx:active { border-style: inset; }
   .deskwin .grayx { display: grid; place-items: center; width: 22px; height: 18px; padding: 0; background: #c0c0c0; color: #000; border: 1px outset #fff; font: bold 12px/1 var(--body); cursor: pointer; }
   .deskwin .grayx:active { border-style: inset; }
   .win { position: absolute; background: #c0c0c0; border: 2px outset #fff; box-shadow: 3px 3px 0 rgba(0,0,0,.6); padding: 0 2px 2px; }
@@ -542,7 +552,7 @@
             </tr>
             <tr>
               <td class="who"><a href="#comments">HD</a><img class="sqpfp" src="assets/media/pfp-heels.jpg" alt="" width="200" height="200"></td>
-              <td><div class="date">Dec 10 2026 3:03 AM</div>zombie made me eat my brains lowkkk</td>
+              <td><div class="date">Dec 10 2026 3:03 AM</div>zombie had me eating my brains, lowkkk</td>
             </tr>
             <tr>
               <td class="who"><a href="#comments">BubbleGum</a><img class="sqpfp" src="assets/media/pfp-creeper.jpg" alt="" width="200" height="200"></td>
@@ -562,6 +572,12 @@
           <li>no lurking!! sign my guestbook or i'll know :3</li>
           <li>be nice or get bitten 🦇</li>
         </ol>
+      </div>
+      <!-- ZOMBIE music video, played from ViVi's YouTube. For another video, change data-video -->
+      <div class="wmp mv" id="mv" data-video="lfNmM3NLfO4" role="region" aria-label="ZOMBIE music video">
+        <div class="wmp-bar"><span>▶ ZOMBIE.wmv - Windows Media Player</span><i aria-hidden="true">_</i><i aria-hidden="true">□</i><button type="button" class="redx" id="mvclose" aria-label="Close video">✕</button></div>
+        <div class="wmp-screen"><div id="mvscreen"></div></div>
+        <div class="wmp-ctrl"><button type="button" id="mvplay" aria-label="Play video">▶</button><button type="button" id="mvpause" aria-label="Pause video">❚❚</button><button type="button" id="mvstop" aria-label="Stop video">■</button><span class="seek" aria-hidden="true"><i id="mvseek"></i></span><span class="t" id="mvtime" aria-hidden="true">0:00</span></div>
       </div>
   </section>
 
@@ -910,8 +926,9 @@
     const rules = document.getElementById("rulesbox"), book = document.getElementById("guestbook"), main = document.querySelector("main.cols");
     // ViVi's Rules (and its barbed wire) sits under the guestbook on wide screens, and below the comments on phones
     const place = () => {
-      if (phone.matches) { home.prepend(table); main.after(rules); }
-      else { duo.append(table); book.after(rules); }
+      if (phone.matches) home.prepend(table); else duo.append(table);
+      if (rules.querySelector("iframe")) return; // moving a loaded video would restart it (turning a phone sideways does this)
+      if (phone.matches) main.after(rules); else book.after(rules);
     };
     place(); phone.addEventListener("change", place);
   })();
@@ -949,7 +966,11 @@
       [play, mini].forEach(b => { b.textContent = playing ? "❚❚" : "▶"; b.setAttribute("aria-label", playing ? "Pause music" : "Play music"); });
       mini.hidden = !ready || inView || !playing;
     };
-    const toggle = () => { if (!ready) return; remember(!playing); if (playing) yt.pauseVideo(); else yt.playVideo(); };
+    // the ZOMBIE video: when it starts, all music stops; when music starts, it stops
+    const mv = $("mv"); let film, filmReady = false, filmOn = false, filmClock = 0;
+    const stopFilm = () => { if (filmReady) film.pauseVideo(); };
+    const hush = () => { quiet(); if (ready) yt.pauseVideo(); document.querySelectorAll("audio").forEach(a => a.pause()); };
+    const toggle = () => { if (!ready) return; remember(!playing); if (playing) yt.pauseVideo(); else { stopFilm(); yt.playVideo(); } };
     play.addEventListener("click", toggle); mini.addEventListener("click", toggle);
     mute.addEventListener("click", () => {
       if (!ready) return;
@@ -960,18 +981,19 @@
     // first click or tap anywhere starts it, unless they clicked something with its own sound, or a link that leaves
     const first = e => {
       if (!ready || playing || !want) return;
-      if (e.target.closest && e.target.closest("#player, #tunes, #tunemini, a[target=_blank]")) return;
+      if (e.target.closest && e.target.closest("#player, #tunes, #tunemini, #mv, a[target=_blank]")) return;
       yt.playVideo();
     };
     ["click", "keydown"].forEach(t => document.addEventListener(t, first));
     const quiet = () => ["click", "keydown"].forEach(t => document.removeEventListener(t, first));
     // ZOMBIE starts: this stops
-    document.addEventListener("play", () => { quiet(); if (ready) yt.pauseVideo(); }, true);
+    document.addEventListener("play", () => { quiet(); stopFilm(); if (ready) yt.pauseVideo(); }, true);
     // touching any part of a player (play, waveform, volume, its spotify link) pauses the music from the others
     document.addEventListener("pointerdown", e => {
       const box = e.target.closest && e.target.closest("#music, #tunes, #tunemini");
       if (!box) return;
       const mine = box.matches("#tunes, #tunemini");
+      stopFilm();
       if (!mine) { quiet(); if (ready) yt.pauseVideo(); }
       else document.querySelectorAll("audio").forEach(a => a.pause());
     });
@@ -988,15 +1010,45 @@
       clock = t;
       if (ad !== playing) { playing = ad; show(); }
     }, 500);
+    const makeFilm = () => {
+      if (film || !window.YT || !YT.Player || mv.hidden) return;
+      film = new YT.Player("mvscreen", {
+        host: "https://www.youtube-nocookie.com", width: "100%", height: "100%", videoId: mv.dataset.video,
+        playerVars: { playsinline: 1, rel: 0, iv_load_policy: 3 },
+        events: {
+          onReady: () => { filmReady = true; film.getIframe().title = "ViVi - ZOMBIE music video"; },
+          onStateChange: ({ data }) => { filmOn = data === 1 || data === 3; if (filmOn) hush(); },
+        },
+      });
+    };
+    // clicking right on the video: hush at once, even if an ad plays first
+    addEventListener("blur", () => setTimeout(() => { if (filmReady && document.activeElement === film.getIframe()) hush(); }));
+    $("mvplay").addEventListener("click", () => { if (filmReady) { hush(); film.playVideo(); } });
+    $("mvpause").addEventListener("click", stopFilm);
+    $("mvstop").addEventListener("click", () => { if (filmReady) { film.pauseVideo(); film.seekTo(0, true); } });
+    $("mvclose").addEventListener("click", () => { stopFilm(); mv.hidden = true; });
+    setInterval(() => {
+      if (!filmReady || mv.hidden) return;
+      const t = film.getCurrentTime() || 0, d = film.getDuration() || 0;
+      if (film.getPlayerState() === -1) { const ad = t > filmClock && t - filmClock < 3; if (ad && !filmOn) hush(); filmOn = ad; }
+      filmClock = t;
+      $("mvseek").style.width = d ? Math.min(100, t / d * 100) + "%" : "0";
+      $("mvtime").textContent = Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
+    }, 500);
+    // load it shortly before it scrolls into view, then pop it up
+    let near = false;
+    new IntersectionObserver(([en]) => { if (en.isIntersecting) { near = true; makeFilm(); } }, { rootMargin: "600px" }).observe(mv);
+    new IntersectionObserver(([en]) => { if (en.isIntersecting) mv.classList.add("pop"); }, { threshold: .15 }).observe(mv);
     window.onYouTubeIframeAPIReady = () => {
+      if (near) makeFilm();
       yt = new YT.Player("ytcover", {
         host: "https://www.youtube-nocookie.com", width: "100%", height: "100%", videoId: SONGS[0].id,
         playerVars: { controls: 0, disablekb: 1, playsinline: 1, rel: 0, iv_load_policy: 3 },
         events: {
-          onReady: () => { ready = true; yt.getIframe().title = "Music player"; yt.setVolume(+vol.value); show(); if (want && [...document.querySelectorAll("audio")].every(a => a.paused)) yt.playVideo(); },
+          onReady: () => { ready = true; yt.getIframe().title = "Music player"; yt.setVolume(+vol.value); show(); if (want && !filmOn && [...document.querySelectorAll("audio")].every(a => a.paused)) yt.playVideo(); },
           onStateChange: ({ data }) => {
             playing = data === 1 || (playing && data === 3);
-            if (data === 1) { quiet(); document.querySelectorAll("audio").forEach(a => a.pause()); }
+            if (data === 1) { quiet(); stopFilm(); document.querySelectorAll("audio").forEach(a => a.pause()); }
             if (data === 0) next();
             show();
           },
