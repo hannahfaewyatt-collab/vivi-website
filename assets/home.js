@@ -92,19 +92,44 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch {} },
   };
 
-  const GUESTBOOK_ENDPOINT = "https://formsubmit.co/ajax/v@vivi-online.com";
+  const GUESTBOOK_ENDPOINT = "https://app.kit.com/forms/10392173/subscriptions";
   const gb = document.getElementById("gbform");
   const gbmsg = document.getElementById("gbmsg");
   if (gb) {
+    const sbtn = gb.querySelector("button");
+    const honey = gb.querySelector("[name=_honey]");
+    const guard = document.getElementById("gbguard");
+    const guardFrame = document.getElementById("gbguardframe");
+    const guardLink = document.getElementById("gbguardlink");
+    const signed = () => {
+      if (guard) guard.hidden = true;
+      gb.reset(); store.set("vivi-gb-signed", "1");
+      gbmsg.textContent = "thx 4 signing!! ♡ check ur inbox to confirm. byte byte kiss kiss XD";
+    };
+    addEventListener("message", (ev) => {
+      if (!guard || guard.hidden) return;
+      if (ev.origin !== "https://app.kit.com" && ev.origin !== "https://app.convertkit.com") return;
+      if (ev.data && ev.data.name === "ckjs:guard:confirmed") signed();
+    });
     gb.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const sbtn = gb.querySelector("button");
+      if (honey && honey.value) { signed(); return; }
       sbtn.disabled = true; gbmsg.textContent = "sending… ♡";
+      if (guard) guard.hidden = true;
       try {
-        const r = await fetch(GUESTBOOK_ENDPOINT, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(gb) });
-        if (!r.ok) throw new Error(r.status);
-        gb.reset(); store.set("vivi-gb-signed", "1");
-        gbmsg.textContent = "thx 4 signing!! ♡ byte byte kiss kiss XD";
+        const payload = new FormData();
+        payload.set("email_address", (gb.email_address.value || "").trim());
+        const r = await fetch(GUESTBOOK_ENDPOINT, { method: "POST", headers: { Accept: "application/json" }, body: payload });
+        const data = await r.json().catch(() => ({}));
+        if (data.status === "success") { signed(); return; }
+        if (data.status === "quarantined" && data.url && guard && guardFrame) {
+          guardFrame.src = data.url;
+          if (guardLink) guardLink.href = data.url;
+          guard.hidden = false;
+          gbmsg.textContent = "one more step!! complete the security check to join ♡";
+          return;
+        }
+        throw new Error(data.status || r.status);
       } catch {
         gbmsg.textContent = "oh noes it didn't send :( try again?";
       } finally { sbtn.disabled = false; }

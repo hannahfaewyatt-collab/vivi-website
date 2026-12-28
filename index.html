@@ -223,15 +223,17 @@ src="https://www.facebook.com/tr?id=3116690602016368&ev=PageView&noscript=1"
         <h2>✎ Join / Guestbook ✎</h2>
         <div class="body gb-open">
           <p>sign up for more</p>
-          <form class="join-form" id="gbform" method="POST">
+          <form class="join-form" id="gbform" method="POST" action="https://app.kit.com/forms/10392173/subscriptions">
             <label for="gbemail" class="sr">email</label>
-            <input id="gbemail" name="email" type="email" required maxlength="120" placeholder="ur.email@xoxo.com" autocomplete="email">
-            <input type="hidden" name="_subject" value="new ViVi guestbook signature ♡">
-            <input type="hidden" name="_template" value="table">
+            <input id="gbemail" name="email_address" type="email" required maxlength="120" placeholder="ur.email@xoxo.com" autocomplete="email">
             <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button type="submit">sign my guestbook</button>
           </form>
           <p class="gbmsg" id="gbmsg" role="status"></p>
+          <div class="gbguard" id="gbguard" hidden>
+            <iframe id="gbguardframe" title="security check"></iframe>
+            <p class="gbguard-help">if the check doesn't load, <a id="gbguardlink" href="https://app.kit.com" target="_blank" rel="noopener">open it here</a></p>
+          </div>
         </div>
       </div>
 

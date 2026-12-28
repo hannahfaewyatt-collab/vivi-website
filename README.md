@@ -13,7 +13,7 @@ The homepage lives at `/`. Instagram and TikTok bio links that still point at `/
 
 ## Guestbook
 
-Email signups in the Join section go to ViVi through FormSubmit (`formsubmit.co`).
+Email signups in the Join section go to ViVi's Kit form (`ViVi Online Guestbook`, form ID `10392173`).
 
 ## Public comments
 
